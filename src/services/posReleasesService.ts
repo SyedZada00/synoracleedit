@@ -29,7 +29,6 @@ export interface PosRelease {
 
 export interface PosReleasesPayload {
   releases: PosRelease[];
-  totalPublishedCount: number;
   fetchedAt: number;
   fromCache: boolean;
 }
@@ -37,9 +36,8 @@ export interface PosReleasesPayload {
 const GITHUB_OWNER = 'ayanisrar12';
 const GITHUB_REPO = 'POS-Releases';
 const POS_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
-const RELEASES_PER_PAGE = 100;
 
-const CACHE_KEY = 'synoracle_pos_releases_v2';
+const CACHE_KEY = 'synoracle_pos_releases_v3';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 let memoryCache: PosReleasesPayload | null = null;
@@ -236,41 +234,29 @@ export async function fetchPosReleases(options?: {
   }
 
   inFlightRequest = (async () => {
-    const rawReleases: GitHubApiRelease[] = [];
-    let page = 1;
-    let pageHasMore = true;
-    while (pageHasMore) {
-      const pageResponse = await fetch(
-        `${POS_RELEASES_API_URL}?per_page=${RELEASES_PER_PAGE}&page=${page}`,
-        {
-          headers: {
-            Accept: 'application/vnd.github+json',
-          },
-        }
-      );
-      if (!pageResponse.ok) {
-        if (pageResponse.status === 403 || pageResponse.status === 429) {
-          throw new PosReleaseFetchError(
-            'The downloads service is temporarily busy. Please try again shortly.',
-            pageResponse.status
-          );
-        }
+    const response = await fetch(`${POS_RELEASES_API_URL}?per_page=1`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+      },
+    });
+    if (!response.ok) {
+      if (response.status === 403 || response.status === 429) {
         throw new PosReleaseFetchError(
-          `Unable to retrieve downloads (HTTP ${pageResponse.status}).`,
-          pageResponse.status
+          'The downloads service is temporarily busy. Please try again shortly.',
+          response.status
         );
       }
-      const pageReleases = (await pageResponse.json()) as GitHubApiRelease[];
-      rawReleases.push(...pageReleases);
-      pageHasMore = pageReleases.length === RELEASES_PER_PAGE;
-      page += 1;
+      throw new PosReleaseFetchError(
+        `Unable to retrieve downloads (HTTP ${response.status}).`,
+        response.status
+      );
     }
 
+    const rawReleases = (await response.json()) as GitHubApiRelease[];
     const releases = rawReleases.filter((release) => !release.draft).map(normalizeRelease);
 
     const payload: PosReleasesPayload = {
       releases,
-      totalPublishedCount: releases.length,
       fetchedAt: Date.now(),
       fromCache: false,
     };
