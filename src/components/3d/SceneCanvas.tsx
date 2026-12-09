@@ -14,7 +14,6 @@ export function SceneCanvas() {
     subscribeViewportActive,
   } = useScene();
   const initialPresetRef = useRef(preset);
-  const currentPresetRef = useRef(preset);
   const [contextLost, setContextLost] = useState(false);
 
   // Mount WebGLRenderer once at root, letting initial HTML boot paint first
@@ -26,28 +25,14 @@ export function SceneCanvas() {
     let handle: NeuralSceneHandle | null = null;
     const rafId = requestAnimationFrame(() => {
       if (cancelled || !mountRef.current) return;
-      void mountNeuralCoreScene(
+      handle = mountNeuralCoreScene(
         mountRef.current,
         initialPresetRef.current,
         () => setContextLost(true),
         () => setContextLost(false)
-      )
-        .then((sceneHandle) => {
-          if (cancelled) {
-            sceneHandle.dispose();
-            return;
-          }
-          handle = sceneHandle;
-          sceneHandle.updateConfig(currentPresetRef.current, getEnergyBoost());
-          sceneHandle.setEnergy(getEnergyBoost());
-          handleRef.current = sceneHandle;
-        })
-        .catch((error: unknown) => {
-          if (!cancelled) {
-            console.error('Failed to initialize the Synoracle 3D scene.', error);
-            setContextLost(true);
-          }
-        });
+      );
+      handle.setEnergy(getEnergyBoost());
+      handleRef.current = handle;
     });
 
     const unsubscribeEnergy = subscribeEnergy((energy) => {
@@ -82,7 +67,6 @@ export function SceneCanvas() {
   ]);
 
   useEffect(() => {
-    currentPresetRef.current = preset;
     handleRef.current?.updateConfig(preset, getEnergyBoost());
   }, [preset, getEnergyBoost]);
 

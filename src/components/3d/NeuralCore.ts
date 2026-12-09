@@ -85,10 +85,6 @@ function resolvePixelRatio(tier: QualityTier, isMobile: boolean, steppedDown = f
   return Math.min(nativeDpr, tier === 'balanced' ? 1.5 : 1.75);
 }
 
-function yieldToMain(): Promise<void> {
-  return new Promise((resolve) => window.setTimeout(resolve, 0));
-}
-
 function createStageHaloTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement('canvas');
@@ -149,12 +145,12 @@ function fibonacciSpherePoint(index: number, total: number, radius: number, out:
   );
 }
 
-export async function mountNeuralCoreScene(
+export function mountNeuralCoreScene(
   container: HTMLElement,
   initialPreset: ScenePresetConfig,
   onContextLost?: () => void,
   onContextRestored?: () => void
-): Promise<NeuralSceneHandle> {
+): NeuralSceneHandle {
   const isSoftwareGl = detectSoftwareWebGL();
   const prefersReducedMotion =
     typeof window !== 'undefined' &&
@@ -167,7 +163,6 @@ export async function mountNeuralCoreScene(
   let cachedHeight = container.clientHeight || window.innerHeight;
   let cachedIsMobile = cachedWidth < 768;
   let cachedIsNarrow = cachedWidth < 1024;
-  const shouldYieldForDesktop = cachedWidth >= 1024;
   let cachedMaxScroll = Math.max(
     1,
     document.documentElement.scrollHeight - window.innerHeight
@@ -200,7 +195,6 @@ export async function mountNeuralCoreScene(
 
   const camera = new THREE.PerspectiveCamera(42, cachedWidth / cachedHeight, 0.1, 100);
   camera.position.set(0, 0, initialPreset.cameraDistance);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // Master Nano-Particle Digital Globe Assembly
   const globeGroup = new THREE.Group();
@@ -347,7 +341,6 @@ export async function mountNeuralCoreScene(
 
   const nanoPoints = new THREE.Points(nanoGeo, nanoMat);
   globeGroup.add(nanoPoints);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 2. PRECISION DIGITAL LATITUDE/LONGITUDE GRID LINES
@@ -403,7 +396,6 @@ export async function mountNeuralCoreScene(
   });
   const digitalGrid = new THREE.LineSegments(gridGeo, gridMat);
   globeGroup.add(digitalGrid);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 3. INTERCONNECTED HUB NETWORK, CURVED GREAT-CIRCLE ARCS & GLOWING NODES
@@ -586,7 +578,6 @@ export async function mountNeuralCoreScene(
   });
   const hubNodes = new THREE.Points(hubGeo, hubMat);
   globeGroup.add(hubNodes);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 4. TRAVELLING DATA PACKETS ALONG ARCS (GPU-Interpolated Great-Circle Flow)
@@ -653,7 +644,6 @@ export async function mountNeuralCoreScene(
   });
   const dataPackets = new THREE.Points(packetGeo, packetMat);
   globeGroup.add(dataPackets);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 5. CODING-INSPIRED ORBITING MICRO-FRAGMENTS (Procedural Texture Atlas)
@@ -723,7 +713,6 @@ export async function mountNeuralCoreScene(
   });
   const codeFragments = new THREE.Points(codeGeo, codeMat);
   globeGroup.add(codeFragments);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 6. ATMOSPHERIC FRESNEL SHELL + FINE ORBITAL TELEMETRY RINGS
@@ -780,7 +769,6 @@ export async function mountNeuralCoreScene(
   const ring2Mesh = new THREE.Mesh(ring2Geo, ring2Mat);
   ring2Mesh.rotation.set(-Math.PI * 0.28, Math.PI * 0.42, 0);
   globeGroup.add(ring2Mesh);
-  if (shouldYieldForDesktop) await yieldToMain();
 
   // =========================================================================
   // 7. AMBIENT DEEP-SPACE DUST & VOLUMETRIC STAGE HALO
@@ -826,10 +814,6 @@ export async function mountNeuralCoreScene(
   });
   const dustField = new THREE.Points(dustGeo, dustMat);
   scene.add(dustField);
-  if (shouldYieldForDesktop) {
-    await yieldToMain();
-    await renderer.compileAsync(scene, camera);
-  }
 
   // =========================================================================
   // INTERACTIVE POINTER, TOUCH, SCROLL & ADAPTIVE QUALITY ENGINE

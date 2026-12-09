@@ -237,18 +237,12 @@ function AppContent() {
       <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip text-slate-100">
         <Navbar currentPath={currentPath} onNavigate={navigate} />
 
-        <Suspense
-          fallback={
-            <main className="flex-1 min-w-0">
-              <SynoracleLogoLoader variant="route" />
-            </main>
-          }
-        >
-          <main className="flex-1 min-w-0">
-            <div
-              key={currentPath}
-              className={`${animatedRoute === currentPath ? 'syn-page-enter' : ''} min-w-0`}
-            >
+        <main className="flex-1 min-w-0">
+          <div
+            key={currentPath}
+            className={`${animatedRoute === currentPath ? 'syn-page-enter' : ''} min-w-0`}
+          >
+            <Suspense fallback={<SynoracleLogoLoader variant="route" />}>
               {currentPath === '/' && <HomePage onNavigate={navigate} />}
 
               {currentPath === '/about' && <AboutPage onNavigate={navigate} />}
@@ -278,11 +272,11 @@ function AppContent() {
                   onClearSelectedPlan={clearSearch}
                 />
               )}
-            </div>
-          </main>
+            </Suspense>
+          </div>
+        </main>
 
-          <Footer currentPath={currentPath} onNavigate={navigate} />
-        </Suspense>
+        <Footer currentPath={currentPath} onNavigate={navigate} />
         <ScrollToTopButton />
       </div>
     </SceneProvider>
