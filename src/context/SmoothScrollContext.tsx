@@ -1,9 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (
@@ -17,65 +13,56 @@ interface SmoothScrollContextValue {
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null);
 
-function shouldUseDesktopLenis(): boolean {
-  if (typeof window === 'undefined') return false;
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = window.matchMedia?.('(pointer: fine)').matches;
-  const isDesktopWidth = window.innerWidth >= 1024;
-  return Boolean(!reducedMotion && finePointer && isDesktopWidth);
-}
-
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    let resizeObserver: ResizeObserver | null = null;
     let currentLenis: Lenis | null = null;
-    let tickerAttached = false;
-    let refreshTimer = 0;
+    let rafId = 0;
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const finePointerQuery = window.matchMedia('(pointer: fine)');
 
-    gsap.ticker.lagSmoothing(0);
-
-    const tickerCallback = (timeSec: number) => {
-      if (!currentLenis || document.hidden) return;
-      currentLenis.raf(timeSec * 1000);
-    };
-
-    const attachTicker = () => {
-      if (!tickerAttached && currentLenis && !document.hidden) {
-        gsap.ticker.add(tickerCallback);
-        tickerAttached = true;
+    const stopRaf = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
       }
     };
 
-    const detachTicker = () => {
-      if (tickerAttached) {
-        gsap.ticker.remove(tickerCallback);
-        tickerAttached = false;
+    const startRaf = () => {
+      if (!rafId && currentLenis && !document.hidden) {
+        rafId = window.requestAnimationFrame(raf);
       }
+    };
+
+    const raf = (time: number) => {
+      if (!currentLenis || document.hidden) {
+        rafId = 0;
+        return;
+      }
+      currentLenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
     };
 
     const mountLenis = () => {
       if (currentLenis) return;
       const lenis = new Lenis({
-        lerp: 0.07,
+        lerp: 0.1,
         smoothWheel: true,
         syncTouch: false,
-        wheelMultiplier: 0.88,
+        wheelMultiplier: 0.9,
+        respectReducedMotion: false,
         autoRaf: false,
       });
 
-      lenis.on('scroll', ScrollTrigger.update);
       currentLenis = lenis;
       lenisRef.current = lenis;
-      attachTicker();
-      ScrollTrigger.refresh();
+      startRaf();
     };
 
     const unmountLenis = () => {
-      detachTicker();
+      stopRaf();
       if (currentLenis) {
-        currentLenis.off('scroll', ScrollTrigger.update);
         currentLenis.destroy();
         currentLenis = null;
         lenisRef.current = null;
@@ -83,51 +70,30 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     };
 
     const syncEnvironment = () => {
-      if (shouldUseDesktopLenis()) {
+      if (desktopQuery.matches && finePointerQuery.matches) {
         mountLenis();
       } else {
         unmountLenis();
-        ScrollTrigger.refresh();
       }
     };
 
     const handleVisibility = () => {
       if (document.hidden) {
-        detachTicker();
-      } else if (currentLenis) {
-        attachTicker();
+        stopRaf();
+      } else {
+        startRaf();
       }
     };
 
     syncEnvironment();
-
-    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mqPointer = window.matchMedia('(pointer: fine)');
-    const mqDesktop = window.matchMedia('(min-width: 1024px)');
-
-    mqReduced.addEventListener('change', syncEnvironment);
-    mqPointer.addEventListener('change', syncEnvironment);
-    mqDesktop.addEventListener('change', syncEnvironment);
+    desktopQuery.addEventListener('change', syncEnvironment);
+    finePointerQuery.addEventListener('change', syncEnvironment);
     document.addEventListener('visibilitychange', handleVisibility);
 
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => {
-        currentLenis?.resize();
-        window.clearTimeout(refreshTimer);
-        refreshTimer = window.setTimeout(() => {
-          ScrollTrigger.refresh();
-        }, 120);
-      });
-      resizeObserver.observe(document.body);
-    }
-
     return () => {
-      window.clearTimeout(refreshTimer);
       unmountLenis();
-      resizeObserver?.disconnect();
-      mqReduced.removeEventListener('change', syncEnvironment);
-      mqPointer.removeEventListener('change', syncEnvironment);
-      mqDesktop.removeEventListener('change', syncEnvironment);
+      desktopQuery.removeEventListener('change', syncEnvironment);
+      finePointerQuery.removeEventListener('change', syncEnvironment);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, []);
@@ -172,7 +138,6 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
   const resize = useCallback(() => {
     lenisRef.current?.resize();
-    ScrollTrigger.refresh();
   }, []);
 
   const getScrollY = useCallback(() => {
