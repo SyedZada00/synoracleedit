@@ -63,9 +63,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       />
 
       {/* Sticky 5-Stage Brand Storytelling: Discover -> Imagine -> Build -> Transform -> Connect */}
-      <Suspense fallback={<SynoracleLogoLoader variant="section" label="Loading narrative stage" />}>
-        <ScrollStorytellingSection onNavigate={onNavigate} />
-      </Suspense>
+      <div className="lg:min-h-[2503px] xl:min-h-[2347px]">
+        <Suspense fallback={<SynoracleLogoLoader variant="section" label="Loading narrative stage" />}>
+          <ScrollStorytellingSection onNavigate={onNavigate} />
+        </Suspense>
+      </div>
 
       {/* Core Subscription Benefits Bento */}
       <section className="relative border-b border-violet-500/15 bg-[#060412]/55 py-16 lg:py-24">
@@ -127,9 +129,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* Enterprise Animated Statistics Dashboard */}
-      <Suspense fallback={<SynoracleLogoLoader variant="section" label="Loading telemetry metrics" />}>
-        <AnimatedStatisticsSection onNavigate={onNavigate} />
-      </Suspense>
+      <div className="lg:min-h-[1143px] xl:min-h-[1100px]">
+        <Suspense fallback={<SynoracleLogoLoader variant="section" label="Loading telemetry metrics" />}>
+          <AnimatedStatisticsSection onNavigate={onNavigate} />
+        </Suspense>
+      </div>
 
       {/* Interactive Featured Solutions Showcase */}
       <section className="relative border-b border-violet-500/15 bg-[#060412]/45 py-16 lg:py-24">

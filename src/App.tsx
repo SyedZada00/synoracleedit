@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
@@ -189,28 +189,15 @@ function AppContent() {
   const { currentPath, searchParams, navigate, clearSearch } = useRouter();
   const { resize } = useSmoothScroll();
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
-  const [sceneReady, setSceneReady] = useState(false);
+  const previousRouteRef = useRef(currentPath);
+  const [animatedRoute, setAnimatedRoute] = useState<AppRoute | null>(null);
 
-  // Keep the mobile globe immediate while deferring desktop WebGL until after first paint.
   useEffect(() => {
-    setSceneReady(false);
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
-    let timerId = 0;
-    const syncScene = () => {
-      window.clearTimeout(timerId);
-      if (!desktopQuery.matches) {
-        setSceneReady(true);
-      } else {
-        timerId = window.setTimeout(() => setSceneReady(true), 2500);
-      }
-    };
-
-    syncScene();
-    desktopQuery.addEventListener('change', syncScene);
-    return () => {
-      window.clearTimeout(timerId);
-      desktopQuery.removeEventListener('change', syncScene);
-    };
+    if (previousRouteRef.current === currentPath) return;
+    previousRouteRef.current = currentPath;
+    setAnimatedRoute(currentPath);
+    const timerId = window.setTimeout(() => setAnimatedRoute(null), 220);
+    return () => window.clearTimeout(timerId);
   }, [currentPath]);
 
   // Sync route metadata and Lenis dimensions after route switches.
@@ -244,15 +231,24 @@ function AppContent() {
   return (
     <SceneProvider currentPath={currentPath}>
       <Suspense fallback={null}>
-        {sceneReady && <SceneCanvas />}
+        <SceneCanvas />
       </Suspense>
 
       <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip text-slate-100">
         <Navbar currentPath={currentPath} onNavigate={navigate} />
 
-        <main className="flex-1 min-w-0">
-          <div key={currentPath} className="syn-page-enter min-w-0">
-            <Suspense fallback={<SynoracleLogoLoader variant="route" />}>
+        <Suspense
+          fallback={
+            <main className="flex-1 min-w-0">
+              <SynoracleLogoLoader variant="route" />
+            </main>
+          }
+        >
+          <main className="flex-1 min-w-0">
+            <div
+              key={currentPath}
+              className={`${animatedRoute === currentPath ? 'syn-page-enter' : ''} min-w-0`}
+            >
               {currentPath === '/' && <HomePage onNavigate={navigate} />}
 
               {currentPath === '/about' && <AboutPage onNavigate={navigate} />}
@@ -282,11 +278,11 @@ function AppContent() {
                   onClearSelectedPlan={clearSearch}
                 />
               )}
-            </Suspense>
-          </div>
-        </main>
+            </div>
+          </main>
 
-        <Footer currentPath={currentPath} onNavigate={navigate} />
+          <Footer currentPath={currentPath} onNavigate={navigate} />
+        </Suspense>
         <ScrollToTopButton />
       </div>
     </SceneProvider>
