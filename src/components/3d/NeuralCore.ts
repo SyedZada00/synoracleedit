@@ -27,8 +27,8 @@ export interface NeuralSceneHandle {
 }
 
 type QualityTier = 'high' | 'balanced' | 'low';
-const SYN_PALETTE_HEX = ['#4f46e5', '#6366f1', '#7c3aed', '#8b5cf6', '#a78bfa', '#22d3ee'];
-const STORY_STAGE_ACCENTS = ['#6366f1', '#7c3aed', '#8b5cf6', '#4f46e5', '#22d3ee'];
+const SYN_PALETTE_HEX = ['#4f46e5', '#6366f1', '#7c3aed', '#8b5cf6', '#a78bfa', '#00c896'];
+const STORY_STAGE_ACCENTS = ['#4f46e5', '#00c896', '#3b82f6', '#f59e0b', '#7c3aed'];
 
 function detectSoftwareWebGL(): boolean {
   try {
@@ -103,7 +103,7 @@ export function mountNeuralCoreScene(
   renderer.shadowMap.enabled = false; renderer.domElement.style.display = 'block'; renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
   container.appendChild(renderer.domElement);
 
-  const scene = new Scene(); scene.background = new Color('#030208'); scene.fog = new FogExp2('#030208', 0.042);
+  const scene = new Scene(); scene.background = new Color('#080711'); scene.fog = new FogExp2('#080711', 0.042);
   const camera = new PerspectiveCamera(42, cachedWidth / cachedHeight, 0.1, 100); camera.position.set(0, 0, initialPreset.cameraDistance);
   const globeGroup = new Group(); globeGroup.position.set(1.55, 0.08, 0); scene.add(globeGroup);
 

@@ -9,14 +9,14 @@ const html = document.documentElement;
 const body = document.body;
 const root = document.getElementById('root');
 
-html.style.backgroundColor = '#030208';
+html.style.backgroundColor = '#080711';
 html.style.colorScheme = 'dark';
-body.style.backgroundColor = '#030208';
+body.style.backgroundColor = '#080711';
 body.style.margin = '0';
 body.style.minHeight = '100%';
 
 if (root) {
-  root.style.backgroundColor = '#030208';
+  root.style.backgroundColor = '#080711';
   root.style.minHeight = '100dvh';
   createRoot(root).render(<App />);
 } else {

@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
 type Listener = (matches: boolean) => void;
 
@@ -43,13 +43,12 @@ export function useIsMobileViewport(): boolean {
 }
 
 export function useCanHoverTilt(): boolean {
-  // Simply checks if the device has a mouse (not a touchscreen)
   if (typeof window === 'undefined') return false;
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 }
 
 /* ============================================================
-   LazyMount
+   LazyMount (Zero-latency availability — never blocks content)
    ============================================================ */
 interface LazyMountProps {
   children: ReactNode;
@@ -60,42 +59,18 @@ interface LazyMountProps {
 
 export function LazyMount({
   children,
-  rootMargin = '200px',
   id,
   className = '',
 }: LazyMountProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [shouldRender, setShouldRender] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldRender(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setShouldRender(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [rootMargin]);
-
   return (
-    <div ref={ref} id={id} className={className}>
-      {shouldRender ? children : null}
+    <div id={id} className={className}>
+      {children}
     </div>
   );
 }
 
 /* ============================================================
-   RevealBlock (Native CSS)
+   RevealBlock (Always visible — zero opacity:0 scroll trap)
    ============================================================ */
 interface RevealBlockProps {
   children: ReactNode;
@@ -107,43 +82,12 @@ interface RevealBlockProps {
 export function RevealBlock({
   children,
   className = '',
-  delay = 0,
-  yOffset = 22,
 }: RevealBlockProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isVisible ? 'opacity-100 translate-y-0' : `opacity-0 translate-y-[${yOffset}px]`
-      } ${className}`}
-      style={{ transitionDelay: `${delay}s` }}
-    >
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 /* ============================================================
-   ScrollStaggerGroup & Item (Native CSS)
+   ScrollStaggerGroup & Item (Always visible — zero opacity:0 trap)
    ============================================================ */
 interface ScrollStaggerGroupProps {
   children: ReactNode;
@@ -161,39 +105,11 @@ export function ScrollStaggerItem({
   children: ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '0px 0px -10% 0px' }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[18px]'
-      } ${className}`}
-    >
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 /* ============================================================
-   TiltCard3D (Kept simple, only runs on desktop)
+   TiltCard3D (Subtle compositor hover elevation on desktop)
    ============================================================ */
 interface TiltCard3DProps {
   children: ReactNode;
@@ -201,5 +117,11 @@ interface TiltCard3DProps {
 }
 
 export function TiltCard3D({ children, className = '' }: TiltCard3DProps) {
-  return <div className={className}>{children}</div>;
+  return (
+    <div
+      className={`transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:-translate-y-0.5 ${className}`}
+    >
+      {children}
+    </div>
+  );
 }

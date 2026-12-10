@@ -12,20 +12,20 @@ const FOOTER_COLUMNS: Array<{
   links: Array<{ label: string; path: AppRoute }>;
 }> = [
   {
-    heading: 'Platform',
+    heading: 'Products & Web',
     links: [
       { label: 'Home', path: '/' },
-      { label: 'Features', path: '/features' },
-      { label: 'Pricing', path: '/pricing' },
-      { label: 'Download', path: '/download' },
+      { label: 'Synoracle POS', path: '/download' },
+      { label: 'Platform Features', path: '/features' },
+      { label: 'Pricing Plans', path: '/pricing' },
     ],
   },
   {
-    heading: 'Solutions',
+    heading: 'Services & Solutions',
     links: [
       { label: 'All Solutions', path: '/solutions' },
-      { label: 'POS & Inventory', path: '/solutions' },
-      { label: 'Ledger & BI', path: '/features' },
+      { label: 'Website Development', path: '/contact' },
+      { label: 'Custom Software', path: '/contact' },
     ],
   },
   {
@@ -75,15 +75,15 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-violet-500/15 bg-[#020106]/95 pt-14 pb-8 sm:pt-16 sm:pb-10">
-      {/* Subtle atmospheric indigo-violet floor radiance (pure radial falloff, zero CSS blur) */}
+    <footer className="relative z-10 overflow-hidden border-t border-violet-500/15 bg-[#05040C]/98 pt-14 pb-8 sm:pt-16 sm:pb-10">
+      {/* Subtle atmospheric indigo-emerald floor radiance (pure radial falloff, zero CSS blur) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-6 left-1/2 h-64 w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.2)_0%,rgba(79,70,229,0.1)_46%,transparent_72%)] opacity-60"
+        className="pointer-events-none absolute bottom-6 left-1/2 h-64 w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(124,58,237,0.18)_0%,rgba(0,200,150,0.08)_46%,transparent_72%)] opacity-60"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Top Row: Reference-3 3-Column Navigation Directory + Release Updates Form */}
+        {/* Top Row: 3-Column Navigation Directory + Product Updates Form */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <nav
             aria-label="Footer navigation"
@@ -96,7 +96,10 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
                 </h3>
                 <ul className="mt-4 space-y-2.5 text-sm">
                   {col.links.map((link) => {
-                    const isActive = currentPath === link.path && link.label !== 'POS & Inventory' && link.label !== 'Ledger & BI';
+                    const isActive =
+                      currentPath === link.path &&
+                      link.label !== 'Website Development' &&
+                      link.label !== 'Custom Software';
                     return (
                       <li key={link.label}>
                         <a
@@ -105,7 +108,7 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
                           aria-current={isActive ? 'page' : undefined}
                           className={`inline-block transition-colors whitespace-nowrap ${
                             isActive
-                              ? 'font-semibold text-violet-300'
+                              ? 'font-semibold text-[#00C896]'
                               : 'text-slate-200/90 hover:text-violet-300'
                           }`}
                         >
@@ -119,20 +122,20 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
             ))}
           </nav>
 
-          {/* Right Column: Reference-3 Newsletter / Product Updates Capture */}
+          {/* Right Column: Product Updates Capture */}
           <div className="min-w-0 lg:col-span-5">
             <h3 className="font-display text-lg font-semibold text-white sm:text-xl">
               Stay Ahead With Synoracle Updates
             </h3>
             <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
-              Subscribe for cloud release highlights, multi-branch capability notes, and quarterly
-              architecture briefings.
+              Subscribe for Synoracle POS launch news, web engineering releases, and product
+              announcements.
             </p>
 
             {subscribedEmail ? (
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-400/35 bg-[#0A071A]/90 px-4 py-3 text-xs text-violet-200">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#00C896]/35 bg-[#0A071A]/90 px-4 py-3 text-xs text-emerald-100">
                 <div className="flex items-center gap-2 min-w-0">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00C896]" aria-hidden="true" />
                   <span className="truncate">
                     Subscribed with <strong className="text-white">{subscribedEmail}</strong>
                   </span>

@@ -15,24 +15,56 @@ import { BillingCycle, PlanId } from '../types/subscription';
 import { MagneticButton } from './MagneticButton';
 import { RevealBlock } from './MotionPrimitives';
 
+export type InquiryTopic = 'pos' | 'web' | 'custom' | 'plans';
+
 interface ContactSalesSectionProps {
   defaultBillingCycle: BillingCycle;
   selectedPlanId?: PlanId | null;
   selectedCycle?: BillingCycle | null;
   onClearSelectedPlan?: () => void;
+  selectedTopic?: InquiryTopic;
+  onChangeTopic?: (topic: InquiryTopic) => void;
+  sectionId?: string;
 }
+
+const INQUIRY_TOPICS: Array<{ id: InquiryTopic; label: string; accentClass: string }> = [
+  {
+    id: 'pos',
+    label: 'Synoracle POS',
+    accentClass: 'border-[#00C896]/60 bg-[#00C896]/15 text-[#00C896]',
+  },
+  {
+    id: 'web',
+    label: 'Website Development',
+    accentClass: 'border-blue-400/60 bg-blue-500/15 text-blue-300',
+  },
+  {
+    id: 'custom',
+    label: 'Custom Software',
+    accentClass: 'border-amber-400/60 bg-amber-500/15 text-amber-300',
+  },
+  {
+    id: 'plans',
+    label: 'Subscription Plans',
+    accentClass: 'border-violet-400/60 bg-violet-500/20 text-violet-200',
+  },
+];
 
 export function ContactSalesSection({
   defaultBillingCycle,
   selectedPlanId = null,
   selectedCycle = null,
   onClearSelectedPlan,
+  selectedTopic = 'pos',
+  onChangeTopic,
+  sectionId = 'contact-sales',
 }: ContactSalesSectionProps) {
   const effectiveCycle = selectedCycle ?? defaultBillingCycle;
   const activePlan = selectedPlanId
     ? PLAN_TIERS.find((p) => p.id === selectedPlanId) ?? null
     : null;
 
+  const [topic, setTopic] = useState<InquiryTopic>(selectedPlanId ? 'plans' : selectedTopic);
   const [fullName, setFullName] = useState('');
   const [workEmail, setWorkEmail] = useState('');
   const [companyName, setCompanyName] = useState('');
@@ -43,6 +75,14 @@ export function ContactSalesSection({
   const [requirements, setRequirements] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!selectedPlanId) {
+      setTopic(selectedTopic);
+    } else {
+      setTopic('plans');
+    }
+  }, [selectedTopic, selectedPlanId]);
 
   useEffect(() => {
     setBillingPreference(selectedCycle ?? defaultBillingCycle);
@@ -57,6 +97,11 @@ export function ContactSalesSection({
       setBranchCount('');
     }
   }, [selectedPlanId, selectedCycle, defaultBillingCycle]);
+
+  const handleTopicSelect = (nextTopic: InquiryTopic) => {
+    setTopic(nextTopic);
+    onChangeTopic?.(nextTopic);
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -73,9 +118,10 @@ export function ContactSalesSection({
       return;
     }
 
+    const topicLabel = INQUIRY_TOPICS.find((t) => t.id === topic)?.label ?? 'General Inquiry';
     const planSummary = activePlan
       ? `[Selected Plan: ${activePlan.name} — ${billingPreference.toUpperCase()}] `
-      : '';
+      : `[Topic: ${topicLabel}] `;
 
     const result = subscriptionService.submitSalesInquiry({
       fullName: fullName.trim(),
@@ -138,8 +184,8 @@ export function ContactSalesSection({
 
   return (
     <section
-      id="contact-sales"
-      className="overflow-x-clip border-t border-violet-500/15 py-14 lg:py-20"
+      id={sectionId}
+      className="overflow-x-clip border-t border-violet-500/15 bg-[#080711]/90 py-14 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="syn-glass relative overflow-hidden rounded-3xl p-5 sm:p-10 lg:p-12">
@@ -150,7 +196,7 @@ export function ContactSalesSection({
                 <div className="syn-glass-featured mb-7 rounded-2xl p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300">
-                      <Sparkles className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#00C896]" aria-hidden="true" />
                       <span>Selected Subscription Tier</span>
                     </div>
                     {onClearSelectedPlan && (
@@ -171,7 +217,7 @@ export function ContactSalesSection({
                       Synoracle {activePlan.name}
                     </h3>
                     {selectedMonthlyRate !== null ? (
-                      <span className="font-mono-tabular text-lg font-bold text-cyan-300">
+                      <span className="font-mono-tabular text-lg font-bold text-[#00C896]">
                         ${selectedMonthlyRate}/mo
                       </span>
                     ) : (
@@ -190,26 +236,57 @@ export function ContactSalesSection({
                 </div>
               )}
 
-              <p className="text-sm font-medium text-violet-300">
-                {activePlan ? 'Subscription Onboarding & Sales' : 'Enterprise & Custom Sales'}
+              <p className="text-xs font-semibold tracking-wide text-[#00C896] sm:text-sm">
+                {activePlan ? 'Subscription Onboarding & Sales' : 'Project & Product Inquiry'}
               </p>
-              <h2 className="mt-2 font-display text-[clamp(1.6rem,4.5vw,2.4rem)] font-bold tracking-tight text-white [text-wrap:balance]">
+              <h2 className="mt-2 font-display text-[clamp(1.6rem,4.5vw,2.45rem)] font-bold tracking-tight text-white [text-wrap:balance]">
                 {activePlan
                   ? `Activate your ${activePlan.name} deployment`
-                  : 'Scope a tailored Synoracle deployment'}
+                  : 'Let’s build your next software or web solution'}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Need branch onboarding, custom ERP bridges, or dedicated VPC hosting? Connect
-                directly with our solutions architects and billing desk.
+              <p className="mt-3 text-sm leading-relaxed text-[#E8E8F0]/80 sm:text-base">
+                Explore Synoracle POS for your business, discuss website or e-commerce
+                development, or request a custom software solution tailored to your workflows.
               </p>
+
+              {!activePlan && (
+                <div className="mt-6">
+                  <p className="text-xs font-medium text-slate-400">What are you looking for?</p>
+                  <div
+                    role="tablist"
+                    aria-label="Inquiry focus"
+                    className="mt-2.5 flex flex-wrap gap-2"
+                  >
+                    {INQUIRY_TOPICS.map((item) => {
+                      const isSelected = topic === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={isSelected}
+                          onClick={() => handleTopicSelect(item.id)}
+                          className={`min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+                            isSelected
+                              ? item.accentClass
+                              : 'border-violet-500/20 bg-[#0B0819]/85 text-slate-300 hover:border-violet-400/45 hover:text-white'
+                          }`}
+                        >
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               <div className="mt-8 space-y-5 border-t border-violet-500/15 pt-7 text-sm">
                 <div className="flex items-start gap-3.5">
-                  <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-violet-400" aria-hidden="true" />
+                  <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-[#00C896]" aria-hidden="true" />
                   <div>
-                    <div className="font-semibold text-white">Custom Architecture Scoping</div>
+                    <div className="font-semibold text-white">POS, Web &amp; Custom Scoping</div>
                     <div className="mt-0.5 text-xs text-slate-400">
-                      Line-item proposal and provisioning delivered within 1 business day.
+                      Clear technical scope, rollout guidance, or plan onboarding within 1 business day.
                     </div>
                   </div>
                 </div>
@@ -225,7 +302,7 @@ export function ContactSalesSection({
                 <div className="flex items-start gap-3.5">
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-violet-400" aria-hidden="true" />
                   <div>
-                    <div className="font-semibold text-white">Enterprise &amp; Billing Desk</div>
+                    <div className="font-semibold text-white">Sales &amp; Project Desk</div>
                     <div className="mt-0.5 text-xs text-slate-400 break-all">
                       enterprise@synoracle.example
                     </div>
@@ -421,7 +498,13 @@ export function ContactSalesSection({
                     <span>
                       {activePlan
                         ? `Request ${activePlan.name} Activation`
-                        : 'Request Enterprise Proposal'}
+                        : topic === 'pos'
+                          ? 'Request Synoracle POS Inquiry'
+                          : topic === 'web'
+                            ? 'Request Website Proposal'
+                            : topic === 'custom'
+                              ? 'Request Custom Software Scoping'
+                              : 'Submit Sales Inquiry'}
                     </span>
                   </MagneticButton>
                 </form>

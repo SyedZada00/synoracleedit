@@ -30,7 +30,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const isContactActive = currentPath === '/contact';
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-violet-500/15 bg-[#030208]/95">
+    <header className="sticky top-0 z-40 w-full border-b border-violet-500/15 bg-[#080711]/95">
       <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-5 sm:px-6 lg:px-8">
         {/* Zone 1: Official Synoracle Logo */}
         <a
@@ -65,7 +65,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 {isActive &&
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#22D3EE] shadow-[0_0_10px_rgba(124,58,237,0.7)]"
+                    className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#00C896] shadow-[0_0_10px_rgba(0,200,150,0.55)]"
                   />}
               </a>
             );
@@ -80,7 +80,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             aria-current={isContactActive ? 'page' : undefined}
             className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all sm:min-h-[40px] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
               isContactActive
-                ? 'border border-cyan-400/60 bg-violet-600/35 text-white shadow-[0_0_20px_rgba(124,58,237,0.35)]'
+                ? 'border border-[#00C896]/60 bg-violet-600/35 text-white shadow-[0_0_20px_rgba(124,58,237,0.35)]'
                 : 'syn-btn-primary text-white'
             }`}
           >
@@ -110,7 +110,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         aria-hidden={!mobileOpen}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-violet-500/15 bg-[#060412]/98 px-4 py-4">
+          <div className="border-t border-violet-500/15 bg-[#080711]/98 px-4 py-4">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => {
                 const isActive = currentPath === item.path;
@@ -123,13 +123,13 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                     aria-current={isActive ? 'page' : undefined}
                     className={`flex min-h-[44px] items-center justify-between rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'border border-violet-400/40 bg-violet-500/20 text-white'
+                        ? 'border border-[#00C896]/45 bg-violet-500/18 text-white'
                         : 'text-slate-200 hover:bg-violet-500/10 hover:text-violet-200'
                     }`}
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="text-[11px] font-semibold text-violet-300">Active</span>
+                      <span className="text-[11px] font-semibold text-[#00C896]">Active</span>
                     )}
                   </a>
                 );
@@ -143,7 +143,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                   aria-current={isContactActive ? 'page' : undefined}
                   className={`flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all ${
                     isContactActive
-                      ? 'border border-cyan-400/60 bg-violet-600/35 text-white'
+                      ? 'border border-[#00C896]/60 bg-violet-600/35 text-white'
                       : 'syn-btn-primary text-white'
                   }`}
                 >

@@ -79,7 +79,7 @@ export function SceneCanvas() {
       aria-hidden="true"
       data-scene-route={preset.route}
       data-scene-preset={preset.label}
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030208]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#080711]"
     >
       <div ref={mountRef} className="h-full w-full" />
 
@@ -93,22 +93,22 @@ export function SceneCanvas() {
           <linearGradient id="syn-arc-tl" x1="0" y1="0" x2="420" y2="260" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.1" />
             <stop offset="55%" stopColor="#7C3AED" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#030208" stopOpacity="0" />
+            <stop offset="100%" stopColor="#080711" stopOpacity="0" />
           </linearGradient>
           <linearGradient id="syn-arc-br" x1="1440" y1="900" x2="960" y2="600" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#8B5CF6" stopOpacity="0.65" />
-            <stop offset="100%" stopColor="#030208" stopOpacity="0" />
+            <stop offset="0%" stopColor="#00C896" stopOpacity="0.18" />
+            <stop offset="50%" stopColor="#7C3AED" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="#080711" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d="M-40 240 C 170 210, 320 120, 440 -30" stroke="url(#syn-arc-tl)" strokeWidth="2" />
         <path d="M1480 650 C 1240 660, 1060 760, 920 930" stroke="url(#syn-arc-br)" strokeWidth="2" />
       </svg>
 
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,2,8,0.82)_0%,rgba(3,2,8,0.34)_46%,rgba(3,2,8,0.02)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(8,7,17,0.82)_0%,rgba(8,7,17,0.34)_46%,rgba(8,7,17,0.02)_100%)]" />
 
       {contextLost && (
-        <div className="absolute inset-0 flex items-center justify-center bg-[#030208]/95">
+        <div className="absolute inset-0 flex items-center justify-center bg-[#080711]/95">
           <img
             src="/assets/synoracle-banner.webp"
             alt="Synoracle Technologies brand visual"
