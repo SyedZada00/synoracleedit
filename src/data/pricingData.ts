@@ -1,3 +1,4 @@
+
 import {
   BenefitItem,
   ComparisonRow,
@@ -7,149 +8,152 @@ import {
   WhySynoracleItem,
 } from '../types/subscription';
 
-export const YEARLY_DISCOUNT_PERCENT = 15;
+export const YEARLY_DISCOUNT_PERCENT = 0;
 
-export const PLAN_TIERS: PlanTier[] = [
+// Installation charge is separate from the monthly subscription.
+type PricingPlan = PlanTier & {
+  installationCharge: number;
+};
+
+export const PLAN_TIERS: PricingPlan[] = [
   {
     id: 'starter',
-    name: 'Starter',
-    tagline: 'Essential cloud operations for single-branch teams.',
-    audience: 'Small businesses',
-    monthlyPrice: 79,
-    yearlyMonthlyEquivalent: 67, // 15% off $79 -> $67.15 rounded cleanly to $67
-    yearlyTotal: 804,
-    annualSavingsAmount: 144,
-    limits: {
-      users: 'Up to 5 users',
-      branches: '1 branch included',
-      supportSla: 'Standard email & ticket (24h)',
-    },
-    features: [
-      'Core billing, inventory & invoice automation',
-      'Role-based access for up to 5 users',
-      'Single-branch storefront & stock ledger',
-      'Standard daily financial & stock reports',
-      'Daily encrypted backups (30-day retention)',
-      'Standard customer support',
-    ],
-    ctaLabel: 'Select Starter Plan',
-  },
-  {
-    id: 'professional',
-    name: 'Professional',
-    tagline: 'Multi-branch sync, live analytics, and priority support.',
-    audience: 'Growing businesses',
-    monthlyPrice: 189,
-    yearlyMonthlyEquivalent: 161, // 15% off $189 -> $160.65 rounded cleanly to $161
-    yearlyTotal: 1932,
-    annualSavingsAmount: 336,
-    highlighted: true,
-    highlightLabel: 'Most Popular',
-    limits: {
-      users: 'Up to 25 users',
-      branches: 'Up to 5 branches included',
-      supportSla: 'Priority 24/7 chat & phone (< 2h)',
-    },
-    features: [
-      'Full ERP, POS, procurement & payroll suite',
-      'Multi-branch stock transfers & shared ledgers',
-      'Live executive BI & margin forecasting',
-      'REST API, webhooks & accounting sync',
-      'Hourly incremental backups (90-day retention)',
-      'Priority onboarding & migration care',
-    ],
-    ctaLabel: 'Select Professional Plan',
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    tagline: 'Custom architecture, unlimited scale, and dedicated SLA.',
-    audience: 'Large organizations',
-    monthlyPrice: null,
+    name: 'Silver',
+    tagline: 'Essential POS management for everyday business operations.',
+    audience: 'Small and single-location businesses',
+
+    monthlyPrice: 3000,
+    installationCharge: 4000,
     yearlyMonthlyEquivalent: null,
     yearlyTotal: null,
     annualSavingsAmount: null,
+
     limits: {
-      users: 'Custom unlimited seats',
-      branches: 'Unlimited multi-region branches',
-      supportSla: 'Dedicated architect (15-min SLA)',
+      users: '1 manager account',
+      branches: 'Not specified',
+      supportSla: 'Email and WhatsApp support',
     },
+
     features: [
-      'Custom module engineering & workflow rules',
-      'Dedicated cloud cluster or private VPC',
-      'Custom ERP, SQL & payment gateway bridges',
-      'SAML 2.0 SSO, audit trails & custom policies',
-      'Geo-redundant backups (365-day vault)',
-      '24/7 hotline & quarterly architecture reviews',
+      '2 POS terminals',
+      'Manager account',
+      'Email and WhatsApp support',
+      'Daily automated backups',
+      'Offline POS support',
+      'Standard sales reports',
+      'Advanced analytics dashboard',
     ],
-    ctaLabel: 'Contact Sales',
+
+    ctaLabel: 'Choose Silver',
+  },
+  {
+    id: 'professional',
+    name: 'Gold',
+    tagline: 'Advanced POS management for growing businesses.',
+    audience: 'Growing and multi-branch businesses',
+
+    monthlyPrice: 6000,
+    installationCharge: 5000,
+    yearlyMonthlyEquivalent: null,
+    yearlyTotal: null,
+    annualSavingsAmount: null,
+
+    highlighted: true,
+    highlightLabel: 'Recommended',
+
+    limits: {
+      users: 'Dedicated owner and manager accounts',
+      branches: 'Up to 3 branches',
+      supportSla: 'Priority support (4-hour response)',
+    },
+
+    features: [
+      'Up to 3 branches',
+      'Unlimited POS terminals',
+      'Dedicated owner permissions and management app',
+      'Dedicated manager account',
+      'Priority support (4-hour response)',
+      'Custom analytics dashboard',
+      'WhatsApp marketing tool',
+      'API integration',
+    ],
+
+    ctaLabel: 'Choose Gold',
   },
 ];
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    id: 'users',
-    category: 'Number of users',
-    metric: 'Active staff & admin seats',
-    starter: 'Up to 5 users',
-    professional: 'Up to 25 users',
-    enterprise: 'Custom / Unlimited seats',
+    id: 'terminals',
+    category: 'POS Terminals',
+    metric: 'Number of POS terminals',
+    starter: '2 terminals',
+    professional: 'Unlimited terminals',
+    enterprise: '—',
   },
   {
     id: 'branches',
-    category: 'Number of branches',
-    metric: 'Operational locations & warehouses',
-    starter: '1 branch',
-    professional: 'Up to 5 branches',
-    enterprise: 'Unlimited branches & regions',
+    category: 'Branches',
+    metric: 'Supported business locations',
+    starter: 'Not specified',
+    professional: 'Up to 3 branches',
+    enterprise: '—',
   },
   {
-    id: 'features-core',
-    category: 'Software features',
-    metric: 'Core operations, invoicing & inventory',
-    starter: 'Essential suite',
-    professional: 'Full multi-branch suite + HRMS',
-    enterprise: 'Full suite + custom modules',
-  },
-  {
-    id: 'features-workflows',
-    category: 'Software features',
-    metric: 'Approval rules & role matrix',
-    starter: 'Standard roles',
-    professional: 'Custom branch permissions',
-    enterprise: 'Granular SSO & policy engine',
-  },
-  {
-    id: 'analytics',
-    category: 'Reports and analytics',
-    metric: 'Reporting & forecasting dashboards',
-    starter: 'Daily & monthly reports',
-    professional: 'Live BI & margin forecasts',
-    enterprise: 'Custom SQL/BI warehouse feeds',
+    id: 'accounts',
+    category: 'Account Management',
+    metric: 'Manager and owner access',
+    starter: 'Manager account',
+    professional: 'Dedicated owner and manager accounts',
+    enterprise: '—',
   },
   {
     id: 'support',
-    category: 'Customer support',
-    metric: 'Channels & response SLA',
-    starter: 'Email & ticket (24h SLA)',
-    professional: 'Priority 24/7 (< 2h SLA)',
-    enterprise: 'Dedicated architect (15-min SLA)',
+    category: 'Customer Support',
+    metric: 'Support channels and response',
+    starter: 'Email and WhatsApp support',
+    professional: 'Priority support (4-hour response)',
+    enterprise: '—',
+  },
+  {
+    id: 'backup',
+    category: 'Data Backup',
+    metric: 'Automated backups',
+    starter: 'Daily automated backups',
+    professional: 'Not specified',
+    enterprise: '—',
+  },
+  {
+    id: 'offline',
+    category: 'Offline Operations',
+    metric: 'POS offline availability',
+    starter: 'Supported',
+    professional: 'Not specified',
+    enterprise: '—',
+  },
+  {
+    id: 'analytics',
+    category: 'Analytics',
+    metric: 'Reports and analytics dashboard',
+    starter: 'Standard sales reports and advanced analytics dashboard',
+    professional: 'Custom analytics dashboard',
+    enterprise: '—',
+  },
+  {
+    id: 'marketing',
+    category: 'Marketing',
+    metric: 'WhatsApp marketing tools',
+    starter: 'Not included',
+    professional: 'Included',
+    enterprise: '—',
   },
   {
     id: 'integrations',
     category: 'Integrations',
-    metric: 'APIs & external connectors',
-    starter: 'CSV import/export & tax templates',
-    professional: 'REST API, webhooks & accounting sync',
-    enterprise: 'Custom ERP, SAP & bespoke bridges',
-  },
-  {
-    id: 'backup',
-    category: 'Data backup',
-    metric: 'Automated backup & retention',
-    starter: 'Daily backups (30 days)',
-    professional: 'Hourly backups (90 days)',
-    enterprise: 'Real-time geo-redundant (365 days)',
+    metric: 'API integration',
+    starter: 'Not included',
+    professional: 'Included',
+    enterprise: '—',
   },
 ];
 
@@ -159,70 +163,70 @@ export const SUBSCRIPTION_BENEFITS: BenefitItem[] = [
     number: '01',
     title: 'Predictable Recurring Spend',
     description:
-      'Replace upfront server costs with clear monthly or annual pricing and 15% yearly savings.',
-    outcome: '15% annual discount',
+      'Choose a predictable monthly subscription with transparent installation charges.',
+    outcome: 'Clear monthly pricing',
   },
   {
     id: 'continuous-releases',
     number: '02',
-    title: 'Zero-Downtime Updates',
+    title: 'Continuous Improvements',
     description:
-      'Security patches, tax rules, and platform upgrades roll out automatically in the background.',
-    outcome: 'Weekly improvements included',
+      'Keep your business software updated as the platform evolves.',
+    outcome: 'Ongoing improvements',
   },
   {
     id: 'instant-scaling',
     number: '03',
-    title: 'Instant Branch Scaling',
+    title: 'Business Growth',
     description:
-      'Add storefronts, warehouses, or user seats anytime directly inside your Synoracle workspace.',
-    outcome: 'Provision in < 3 minutes',
+      'Choose a package that matches your business requirements.',
+    outcome: 'Flexible package options',
   },
   {
     id: 'managed-security',
     number: '04',
-    title: 'Managed Cloud Continuity',
+    title: 'Business Continuity',
     description:
-      'TLS encryption, isolated tenant storage, and point-in-time recovery keep ledgers safe.',
-    outcome: '99.98% uptime guarantee',
+      'Access the backup and operational capabilities included in your selected POS package.',
+    outcome: 'Package-based support',
   },
 ];
 
 export const WHY_SYNORACLE_ITEMS: WhySynoracleItem[] = [
   {
     id: 'unified-ledger',
-    title: 'One Core Across Every Branch',
-    metric: '42% faster',
-    metricContext: 'Month-end financial close',
+    title: 'Simplified Business Operations',
+    metric: 'Silver & Gold',
+    metricContext: 'Two POS subscription packages',
     description:
-      'Synchronize POS sales, warehouse stock, payroll, and tax-ready ledgers in real time.',
+      'Choose the POS package that matches your business requirements.',
     span: 'wide',
   },
   {
     id: 'built-for-speed',
-    title: 'Sub-Second Sync Speed',
-    metric: '< 180ms',
-    metricContext: 'Average regional API response',
+    title: 'Flexible POS Setup',
+    metric: '2 Plans',
+    metricContext: 'Silver and Gold',
     description:
-      'Built for peak retail checkouts and distribution hubs with zero counter lag.',
+      'Select the package with the terminals, accounts and services your business needs.',
     span: 'standard',
   },
   {
     id: 'transparent-billing',
-    title: 'Zero Lock-In Architecture',
-    metric: '100% portable',
-    metricContext: 'Full CSV/JSON ledger export',
+    title: 'Transparent Pricing',
+    metric: 'Monthly',
+    metricContext: 'Subscription billing',
     description:
-      'Switch billing cycles, adjust tiers, or export complete historical records anytime.',
+      'View your monthly subscription and one-time installation charges separately.',
     span: 'standard',
   },
   {
     id: 'gateway-ready',
-    title: 'Audit-Ready Billing Control',
-    metric: '7-day + 48h',
-    metricContext: 'Advance renewal notices',
+    title: 'Room to Grow',
+    metric: 'Gold',
+    metricContext: 'Multi-branch package',
     description:
-      'Download itemized HTML invoices, configure renewal alerts, and control subscription billing seamlessly.',
+      'Choose Gold for the listed multi-branch and additional management capabilities.',
     span: 'wide',
   },
 ];
@@ -260,38 +264,38 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'billing-cycles',
-    question: 'How do Monthly and Yearly subscription plans work?',
+    question: 'How much does each POS package cost?',
     answer:
-      'Choose flexible month-to-month billing or switch to Yearly for an automatic 15% discount. Both include managed hosting, updates, and automated backups.',
+      'Silver costs Rs. 3,000 per month with a one-time installation charge of Rs. 4,000. Gold costs Rs. 6,000 per month with a one-time installation charge of Rs. 5,000.',
+  },
+  {
+    id: 'installation',
+    question: 'Are installation charges recurring?',
+    answer:
+      'No. Installation charges are one-time charges, separate from the monthly subscription.',
   },
   {
     id: 'upgrade-downgrade',
-    question: 'Can we upgrade or downgrade our plan later?',
+    question: 'Can I upgrade from Silver to Gold?',
     answer:
-      'Yes. Upgrade from Starter to Professional anytime through our billing desk or Contact Sales with prorated adjustments for your next renewal.',
+      'Contact Synoracle to discuss upgrading your POS package and the applicable arrangements.',
   },
   {
-    id: 'no-lifetime',
-    question: 'Does Synoracle offer one-time purchases or lifetime licenses?',
+    id: 'silver-package',
+    question: 'What is included in the Silver package?',
     answer:
-      'No. Synoracle operates strictly on recurring cloud subscriptions so every customer continuously receives security patches, compliance updates, and live support.',
+      'Silver includes 2 POS terminals, a manager account, email and WhatsApp support, daily automated backups, offline POS support, standard sales reports and an advanced analytics dashboard.',
   },
   {
-    id: 'enterprise-pricing',
-    question: 'How is Enterprise pricing calculated?',
+    id: 'gold-package',
+    question: 'What is included in the Gold package?',
     answer:
-      'Enterprise quotes are scoped around active user seats, branch count, custom integrations, and dedicated VPC requirements—delivered within one business day.',
-  },
-  {
-    id: 'cancellation-data',
-    question: 'What happens if we cancel our subscription?',
-    answer:
-      'Schedule cancellation anytime through our billing desk with zero exit fees. Access continues through your paid period with full invoice and data export.',
+      'Gold includes up to 3 branches, unlimited POS terminals, dedicated owner permissions and management app, a dedicated manager account, priority support with a 4-hour response, custom analytics dashboard, WhatsApp marketing tool and API integration.',
   },
   {
     id: 'payment-security',
-    question: 'How are payments and renewal alerts handled?',
+    question: 'How can I get started?',
     answer:
-      'Synoracle is structured for tokenized PCI-DSS checkout gateways and sends automatic renewal reminders 7 days and 48 hours before each billing date.',
+      'Contact the Synoracle team to discuss your business requirements, select a suitable package and arrange installation.',
   },
 ];
