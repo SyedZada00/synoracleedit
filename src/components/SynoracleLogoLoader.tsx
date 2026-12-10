@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'motion/react';
 import { SynoracleSymbolSvg } from './SynoracleSymbolSvg';
 
 interface SynoracleLogoLoaderProps {
@@ -16,22 +15,16 @@ export function SynoracleLogoLoader({
   variant = 'route',
   label = 'Loading Synoracle',
 }: SynoracleLogoLoaderProps) {
-  const prefersReducedMotion = Boolean(useReducedMotion());
-
   const heightClasses =
     variant === 'route'
       ? 'min-h-[58vh] py-20'
       : 'min-h-[340px] py-14 border-b border-violet-500/15';
 
   return (
-    <motion.div
+    <div
       role="status"
       aria-live="polite"
       aria-label={label}
-      initial={prefersReducedMotion ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={prefersReducedMotion ? undefined : { opacity: 0, transition: { duration: 0.22 } }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className={`relative flex w-full flex-col items-center justify-center overflow-hidden px-4 ${heightClasses}`}
     >
       <div className="relative flex items-center justify-center">
@@ -42,16 +35,11 @@ export function SynoracleLogoLoader({
         />
 
         {/* Pure Vector Synoracle Hexagon-S Symbol ONLY */}
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 flex items-center justify-center"
-        >
+        <div className="syn-logo-loader-mark relative z-10 flex items-center justify-center">
           <SynoracleSymbolSvg className="h-16 w-16 sm:h-20 sm:w-20" glow />
-        </motion.div>
+        </div>
       </div>
       <span className="sr-only">{label}</span>
-    </motion.div>
+    </div>
   );
 }

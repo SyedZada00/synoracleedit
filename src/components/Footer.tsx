@@ -1,5 +1,4 @@
 import { FormEvent, useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, CheckCircle2, Mail, PhoneCall } from 'lucide-react';
 import { AppRoute } from '../hooks/useRouter';
 
@@ -42,7 +41,6 @@ const FOOTER_COLUMNS: Array<{
 const UPDATES_STORAGE_KEY = 'synoracle_release_updates_email_v1';
 
 export function Footer({ currentPath, onNavigate }: FooterProps) {
-  const prefersReducedMotion = useReducedMotion();
   const [imgError, setImgError] = useState(false);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
@@ -180,11 +178,7 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
         </div>
 
         {/* Centerpiece Reference-3 Monumental Genuine Synoracle Trademark Showcase */}
-        <motion.div
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className="relative mt-12 border-t border-violet-500/10 pt-10 pb-6 sm:mt-16 sm:pt-14 sm:pb-8"
         >
           <a
@@ -224,7 +218,7 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
               )}
             </div>
           </a>
-        </motion.div>
+        </div>
 
         {/* Bottom Copyright & Contact Bar */}
         <div className="flex flex-col justify-between gap-4 border-t border-violet-500/15 pt-6 text-xs text-slate-400 md:flex-row md:items-center">

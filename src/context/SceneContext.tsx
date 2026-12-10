@@ -310,10 +310,6 @@ export function useScene(): SceneContextValue {
   return ctx;
 }
 
-/**
- * Registers an element with SceneContext so WebGL rendering automatically pauses when
- * all registered globe showcase regions leave the viewport.
- */
 export function useGlobeViewportZone(
   zoneId: string,
   ref: React.RefObject<HTMLElement | null>

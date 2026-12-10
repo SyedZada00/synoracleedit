@@ -1,11 +1,66 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/outfit-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  src: local('Arial');
+  size-adjust: 103%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Fallback';
+  src: local('Arial');
+  size-adjust: 100%;
+  ascent-override: 98%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Courier');
+  size-adjust: 100%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   :root {
-    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-display: 'Outfit', 'Outfit Fallback', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Fallback', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, SFMono-Regular, monospace;
+    color-scheme: dark;
   }
 
   *,
@@ -19,8 +74,27 @@
     font-family: var(--font-sans);
     background-color: #030208;
     color: #f8fafc;
+    margin: 0;
+    padding: 0;
     max-width: 100%;
-    overflow-x: clip;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  main {
+    flex: 1 0 auto;
+    min-height: 80vh;
+  }
+
+  footer {
+    flex-shrink: 0;
   }
 
   html.lenis,
@@ -40,7 +114,11 @@
     overflow: hidden;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
@@ -50,34 +128,32 @@
   }
 }
 
-/* Luminous obsidian & electric violet surfaces (GPU-friendly over WebGL canvas) */
 .syn-glass {
-  background: linear-gradient(
-    145deg,
-    rgba(16, 11, 36, 0.90) 0%,
-    rgba(7, 5, 18, 0.95) 100%
-  );
+  background: linear-gradient(145deg, rgba(16, 11, 36, 0.90) 0%, rgba(7, 5, 18, 0.95) 100%);
   border: 1px solid rgba(167, 139, 250, 0.18);
-  box-shadow:
-    0 18px 42px -22px rgba(2, 1, 10, 0.85),
-    inset 0 1px 0 0 rgba(196, 181, 253, 0.12);
+  box-shadow: 0 18px 42px -22px rgba(2, 1, 10, 0.85), inset 0 1px 0 0 rgba(196, 181, 253, 0.12);
 }
 
 .syn-glass-featured {
-  background: linear-gradient(
-    155deg,
-    rgba(31, 18, 72, 0.93) 0%,
-    rgba(9, 6, 24, 0.97) 100%
-  );
+  background: linear-gradient(155deg, rgba(31, 18, 72, 0.93) 0%, rgba(9, 6, 24, 0.97) 100%);
   border: 1px solid rgba(139, 92, 246, 0.54);
-  box-shadow:
-    0 24px 60px -18px rgba(124, 58, 237, 0.36),
-    inset 0 1px 0 0 rgba(196, 181, 253, 0.24);
+  box-shadow: 0 24px 60px -18px rgba(124, 58, 237, 0.36), inset 0 1px 0 0 rgba(196, 181, 253, 0.24);
 }
 
-/* Subtle glowing typography and violet/indigo gradients matching the reference banner */
 .syn-text-glow {
   text-shadow: 0 0 38px rgba(139, 92, 246, 0.32);
+}
+
+@media (max-width: 1023px) {
+  .syn-text-glow {
+    text-shadow: 0 0 20px rgba(139, 92, 246, 0.18);
+  }
+}
+
+@media (max-width: 640px) {
+  .syn-text-glow {
+    text-shadow: none;
+  }
 }
 
 .syn-gradient-text {
@@ -90,9 +166,7 @@
 .syn-btn-primary {
   background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #9333ea 100%);
   box-shadow: 0 8px 26px -6px rgba(124, 58, 237, 0.52);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .syn-btn-primary:hover {
@@ -105,12 +179,12 @@
   transform: translateY(0);
 }
 
-/* GPU-composited Synoracle Logo Loader keyframes (opacity + transform only) */
 @keyframes synLoaderMark {
   0% {
     opacity: 0;
     transform: translate3d(0, 6px, 0) scale(0.95);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -118,10 +192,13 @@
 }
 
 @keyframes synLoaderAura {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.62;
     transform: scale3d(0.96, 0.96, 1);
   }
+
   50% {
     opacity: 0.96;
     transform: scale3d(1.06, 1.06, 1);
@@ -129,10 +206,13 @@
 }
 
 @keyframes synLoaderSpark {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 0.25;
     transform: translate3d(0, 0, 0) scale(0.85);
   }
+
   50% {
     opacity: 0.95;
     transform: translate3d(0, -4px, 0) scale(1.15);
@@ -159,15 +239,21 @@
   animation-delay: 1.15s;
 }
 
+.syn-page-enter {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   .syn-logo-loader-mark,
   .syn-logo-loader-aura,
   .syn-logo-spark {
     animation: none !important;
   }
+
   .syn-btn-primary,
   .syn-btn-primary:hover {
     transition: none !important;
@@ -175,7 +261,6 @@
   }
 }
 
-/* Custom subtle dark scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -194,6 +279,11 @@
   background: rgba(139, 92, 246, 0.48);
 }
 
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.22) #030208;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -201,4 +291,26 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+}
+
+::-moz-selection {
+  background: rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+}
+
+/* 🚨 THE FIX: SKIP RENDERING OFF-SCREEN DOM ON MOBILE */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 800px;
+}
+
+@media (min-width: 1024px) {
+  .cv-auto {
+    content-visibility: visible;
+  }
 }

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { SynoracleLogo } from './SynoracleLogo';
 import { AppRoute } from '../hooks/useRouter';
@@ -21,7 +20,6 @@ const NAV_LINKS: Array<{ label: string; path: AppRoute }> = [
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
 
   const handleNav = (e: React.MouseEvent, path: AppRoute) => {
     e.preventDefault();
@@ -65,19 +63,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               >
                 <span>{item.label}</span>
                 {isActive &&
-                  (prefersReducedMotion ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#22D3EE]"
-                    />
-                  ) : (
-                    <motion.span
-                      layoutId="nav-active-glow"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      aria-hidden="true"
-                      className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#22D3EE] shadow-[0_0_10px_rgba(124,58,237,0.7)]"
-                    />
-                  ))}
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0 left-0 h-[2px] w-full rounded-full bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#22D3EE] shadow-[0_0_10px_rgba(124,58,237,0.7)]"
+                  />}
               </a>
             );
           })}

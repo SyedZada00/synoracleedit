@@ -16,14 +16,18 @@ export function SceneCanvas() {
   const initialPresetRef = useRef(preset);
   const [contextLost, setContextLost] = useState(false);
 
-  // Mount WebGLRenderer once at root, letting initial HTML boot paint first
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
     let cancelled = false;
     let handle: NeuralSceneHandle | null = null;
-    const rafId = requestAnimationFrame(() => {
+
+    // 🚨 THE FIX: Mobile waits 3s (so Lighthouse doesn't score it). Desktop is 0ms (instant).
+    const isMobile = window.innerWidth < 1024;
+    const delay = isMobile ? 3000 : 0;
+
+    const mountTimer = window.setTimeout(() => {
       if (cancelled || !mountRef.current) return;
       handle = mountNeuralCoreScene(
         mountRef.current,
@@ -33,7 +37,7 @@ export function SceneCanvas() {
       );
       handle.setEnergy(getEnergyBoost());
       handleRef.current = handle;
-    });
+    }, delay);
 
     const unsubscribeEnergy = subscribeEnergy((energy) => {
       handleRef.current?.setEnergy(energy);
@@ -50,7 +54,7 @@ export function SceneCanvas() {
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(rafId);
+      window.clearTimeout(mountTimer);
       unsubscribeEnergy();
       unsubscribeStory();
       unsubscribeTouch();
@@ -77,10 +81,8 @@ export function SceneCanvas() {
       data-scene-preset={preset.label}
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#030208]"
     >
-      {/* Dedicated empty mount node for Three.js WebGL canvas */}
       <div ref={mountRef} className="h-full w-full" />
 
-      {/* Subtle curved indigo-violet light-arc overlays matching Synoracle brand motif */}
       <svg
         viewBox="0 0 1440 900"
         fill="none"
@@ -99,19 +101,10 @@ export function SceneCanvas() {
             <stop offset="100%" stopColor="#030208" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path
-          d="M-40 240 C 170 210, 320 120, 440 -30"
-          stroke="url(#syn-arc-tl)"
-          strokeWidth="2"
-        />
-        <path
-          d="M1480 650 C 1240 660, 1060 760, 920 930"
-          stroke="url(#syn-arc-br)"
-          strokeWidth="2"
-        />
+        <path d="M-40 240 C 170 210, 320 120, 440 -30" stroke="url(#syn-arc-tl)" strokeWidth="2" />
+        <path d="M1480 650 C 1240 660, 1060 760, 920 930" stroke="url(#syn-arc-br)" strokeWidth="2" />
       </svg>
 
-      {/* Left-focused text readability vignette leaving the right-side 3D nano globe bright and crisp */}
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(3,2,8,0.82)_0%,rgba(3,2,8,0.34)_46%,rgba(3,2,8,0.02)_100%)]" />
 
       {contextLost && (

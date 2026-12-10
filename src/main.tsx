@@ -1,5 +1,25 @@
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(<App />);
+// ── Belt-and-suspenders dark paint BEFORE React mounts ────────────────
+// Even if index.html's inline <style> is stripped by a proxy or CDN,
+// these inline styles guarantee no white frame.
+const html = document.documentElement;
+const body = document.body;
+const root = document.getElementById('root');
+
+html.style.backgroundColor = '#030208';
+html.style.colorScheme = 'dark';
+body.style.backgroundColor = '#030208';
+body.style.margin = '0';
+body.style.minHeight = '100%';
+
+if (root) {
+  root.style.backgroundColor = '#030208';
+  root.style.minHeight = '100dvh';
+  createRoot(root).render(<App />);
+} else {
+  // Extremely unlikely, but fail loud rather than silently painting white
+  console.error('[bootstrap] #root not found in document');
+}

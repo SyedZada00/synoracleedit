@@ -1,0 +1,16 @@
+# Synoracle
+
+> Synoracle is a unified cloud software platform for retail POS, inventory, branch operations, and subscription management.
+
+## Core Pages
+
+- [Home](https://synoracle.com/): Overview of Synoracle retail software.
+- [Features](https://synoracle.com/features): Platform capabilities, APIs, and automated continuity.
+- [Pricing](https://synoracle.com/pricing): Subscription plans and billing details.
+- [Solutions](https://synoracle.com/solutions): Modular cloud software for POS, finance, and workforce.
+- [FAQ](https://synoracle.com/faq): Billing, scaling, and support clarity.
+
+## Documentation
+
+- [About](https://synoracle.com/about): Engineering unified cloud software for modern multi-branch businesses.
+- [Download](https://synoracle.com/download): POS software installers for supported devices.

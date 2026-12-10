@@ -1,5 +1,9 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (
@@ -17,84 +21,35 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    let currentLenis: Lenis | null = null;
-    let rafId = 0;
-    const desktopQuery = window.matchMedia('(min-width: 1024px)');
-    const finePointerQuery = window.matchMedia('(pointer: fine)');
+    // 1. Initialize Lenis with YOUR desired settings
+    const lenis = new Lenis({
+      lerp: 0.075,
+      smoothWheel: true,
+      wheelMultiplier: 1.0,
+      syncTouch: false,
+      syncTouchLerp: 0.075,
+      touchMultiplier: 1.2,
+      autoRaf: false, 
+      // 🚨 THE FIX: Force Lenis to stay smooth even if OS has Reduce Motion ON
+      respectReducedMotion: false, 
+    });
 
-    const stopRaf = () => {
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
+    lenisRef.current = lenis;
+
+    // 2. Keep ScrollTrigger perfectly synced with Lenis
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // 3. Drive Lenis using GSAP's ticker (single RAF loop, buttery smooth)
+    const tickerCallback = (time: number) => {
+      lenis.raf(time * 1000);
     };
-
-    const startRaf = () => {
-      if (!rafId && currentLenis && !document.hidden) {
-        rafId = window.requestAnimationFrame(raf);
-      }
-    };
-
-    const raf = (time: number) => {
-      if (!currentLenis || document.hidden) {
-        rafId = 0;
-        return;
-      }
-      currentLenis.raf(time);
-      rafId = window.requestAnimationFrame(raf);
-    };
-
-    const mountLenis = () => {
-      if (currentLenis) return;
-      const lenis = new Lenis({
-        lerp: 0.1,
-        smoothWheel: true,
-        syncTouch: false,
-        wheelMultiplier: 0.9,
-        respectReducedMotion: false,
-        autoRaf: false,
-      });
-
-      currentLenis = lenis;
-      lenisRef.current = lenis;
-      startRaf();
-    };
-
-    const unmountLenis = () => {
-      stopRaf();
-      if (currentLenis) {
-        currentLenis.destroy();
-        currentLenis = null;
-        lenisRef.current = null;
-      }
-    };
-
-    const syncEnvironment = () => {
-      if (desktopQuery.matches && finePointerQuery.matches) {
-        mountLenis();
-      } else {
-        unmountLenis();
-      }
-    };
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        stopRaf();
-      } else {
-        startRaf();
-      }
-    };
-
-    syncEnvironment();
-    desktopQuery.addEventListener('change', syncEnvironment);
-    finePointerQuery.addEventListener('change', syncEnvironment);
-    document.addEventListener('visibilitychange', handleVisibility);
+    gsap.ticker.add(tickerCallback);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      unmountLenis();
-      desktopQuery.removeEventListener('change', syncEnvironment);
-      finePointerQuery.removeEventListener('change', syncEnvironment);
-      document.removeEventListener('visibilitychange', handleVisibility);
+      gsap.ticker.remove(tickerCallback);
+      lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
