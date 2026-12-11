@@ -75,7 +75,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
       {/* SECTION 7 — CONTACT / PROJECT INQUIRY */}
       <ContactSalesSection
-        defaultBillingCycle="yearly"
+        defaultBillingCycle="monthly"
         selectedTopic={inquiryTopic}
         onChangeTopic={setInquiryTopic}
         sectionId="contact-inquiry"

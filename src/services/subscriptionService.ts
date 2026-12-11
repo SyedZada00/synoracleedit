@@ -1,4 +1,4 @@
-import { PLAN_TIERS } from '../data/pricingData';
+import { PLAN_TIERS, YEARLY_DISCOUNT_PERCENT } from '../data/pricingData';
 import {
   BillingCycle,
   CheckoutHandoffPayload,
@@ -17,13 +17,13 @@ const DEFAULT_SUBSCRIPTION: CustomerSubscription = {
   companyName: 'Meridian Commerce Ltd.',
   contactEmail: 'billing@meridiancommerce.example',
   planId: 'professional',
-  billingCycle: 'yearly',
+  billingCycle: 'monthly',
   status: 'active',
   startDate: '2026-01-15',
   nextRenewalDate: '2027-01-15',
   cancelAtPeriodEnd: false,
   activeUsers: 18,
-  activeBranches: 4,
+  activeBranches: 3,
   reminders: {
     sevenDaysBeforeEmail: true,
     twoDaysBeforeAlert: true,
@@ -34,10 +34,10 @@ const DEFAULT_SUBSCRIPTION: CustomerSubscription = {
       id: 'pay_01',
       invoiceNumber: 'INV-2026-0115',
       date: '2026-01-15',
-      planName: 'Professional (Yearly)',
-      billingCycle: 'yearly',
-      amount: 1932,
-      currency: 'USD',
+      planName: 'Gold (Monthly)',
+      billingCycle: 'monthly',
+      amount: 6000,
+      currency: 'PKR',
       status: 'Paid',
       paymentReference: 'GW-REF-90421A',
     },
@@ -45,10 +45,10 @@ const DEFAULT_SUBSCRIPTION: CustomerSubscription = {
       id: 'pay_02',
       invoiceNumber: 'INV-2025-1215',
       date: '2025-12-15',
-      planName: 'Starter (Monthly)',
+      planName: 'Silver (Monthly)',
       billingCycle: 'monthly',
-      amount: 79,
-      currency: 'USD',
+      amount: 3000,
+      currency: 'PKR',
       status: 'Paid',
       paymentReference: 'GW-REF-78104B',
     },
@@ -56,10 +56,10 @@ const DEFAULT_SUBSCRIPTION: CustomerSubscription = {
       id: 'pay_03',
       invoiceNumber: 'INV-2025-1115',
       date: '2025-11-15',
-      planName: 'Starter (Monthly)',
+      planName: 'Silver (Monthly)',
       billingCycle: 'monthly',
-      amount: 79,
-      currency: 'USD',
+      amount: 3000,
+      currency: 'PKR',
       status: 'Paid',
       paymentReference: 'GW-REF-66219C',
     },
@@ -81,10 +81,18 @@ function addPeriodToDate(isoDate: string, cycle: BillingCycle): string {
 
 export function getPlanAmount(planId: PlanId, cycle: BillingCycle): number {
   const plan = PLAN_TIERS.find((p) => p.id === planId);
-  if (!plan || plan.monthlyPrice === null || plan.yearlyTotal === null) {
+  if (!plan || plan.monthlyPrice === null) {
     return 0;
   }
-  return cycle === 'yearly' ? plan.yearlyTotal : plan.monthlyPrice;
+  if (cycle === 'yearly' && plan.yearlyTotal !== null) {
+    return plan.yearlyTotal;
+  }
+  return plan.monthlyPrice;
+}
+
+export function getPlanInstallationCharge(planId: PlanId): number {
+  const plan = PLAN_TIERS.find((p) => p.id === planId);
+  return plan?.installationCharge ?? 0;
 }
 
 /**
@@ -124,15 +132,18 @@ export const subscriptionService = {
     billingCycle: BillingCycle,
     accountId: string
   ): CheckoutHandoffPayload {
-    const estimatedAmountUsd = getPlanAmount(planId, billingCycle);
+    const estimatedAmountPkr = getPlanAmount(planId, billingCycle);
+    const installationChargePkr = getPlanInstallationCharge(planId);
     return {
       planId,
       billingCycle,
       accountId,
       returnUrl: `${window.location.origin}/?portal=active&checkout=ready`,
       cancelUrl: `${window.location.origin}/#pricing`,
-      estimatedAmountUsd,
-      discountAppliedPercent: billingCycle === 'yearly' ? 15 : 0,
+      currency: 'PKR',
+      estimatedAmountPkr,
+      installationChargePkr,
+      discountAppliedPercent: billingCycle === 'yearly' ? YEARLY_DISCOUNT_PERCENT : 0,
     };
   },
 
@@ -157,7 +168,7 @@ export const subscriptionService = {
       })`,
       billingCycle: nextCycle,
       amount,
-      currency: 'USD',
+      currency: 'PKR',
       status: 'Scheduled',
       paymentReference: 'PENDING-GATEWAY-AUTH',
     };
@@ -263,13 +274,13 @@ export const subscriptionService = {
     <tbody>
       <tr>
         <td>Synoracle ${record.planName} Subscription</td>
-        <td>${record.billingCycle === 'yearly' ? 'Annual (15% Savings)' : 'Monthly'}</td>
+        <td>${record.billingCycle === 'yearly' ? `Yearly (${YEARLY_DISCOUNT_PERCENT}% Savings)` : 'Monthly'}</td>
         <td>${record.paymentReference}</td>
-        <td class="right">$${record.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+        <td class="right">Rs. ${record.amount.toLocaleString('en-PK')}</td>
       </tr>
       <tr class="total-row">
         <td colspan="3">Total (${record.currency})</td>
-        <td class="right">$${record.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+        <td class="right">Rs. ${record.amount.toLocaleString('en-PK')}</td>
       </tr>
     </tbody>
   </table>

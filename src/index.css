@@ -84,6 +84,7 @@
     margin: 0;
     padding: 0;
     max-width: 100%;
+    overflow-x: clip;
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

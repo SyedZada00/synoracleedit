@@ -153,7 +153,7 @@ export function ContactSalesSection({
         })`,
         billingCycle: billingPreference,
         amount,
-        currency: 'USD',
+        currency: 'PKR',
         status: 'Scheduled',
         paymentReference: 'PENDING-PROVISIONING',
       },
@@ -177,7 +177,7 @@ export function ContactSalesSection({
 
   const selectedMonthlyRate =
     activePlan && activePlan.monthlyPrice !== null
-      ? billingPreference === 'yearly'
+      ? billingPreference === 'yearly' && activePlan.yearlyMonthlyEquivalent !== null
         ? activePlan.yearlyMonthlyEquivalent
         : activePlan.monthlyPrice
       : null;
@@ -193,10 +193,10 @@ export function ContactSalesSection({
             {/* Left Column: Selected Plan Summary + Sales Value Proposition */}
             <div className="min-w-0 lg:col-span-5">
               {activePlan && (
-                <div className="syn-glass-featured mb-7 rounded-2xl p-5">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="syn-glass-featured mb-7 rounded-2xl p-4 sm:p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-violet-300">
-                      <Sparkles className="h-3.5 w-3.5 text-[#00C896]" aria-hidden="true" />
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#00C896]" aria-hidden="true" />
                       <span>Selected Subscription Tier</span>
                     </div>
                     {onClearSelectedPlan && (
@@ -204,7 +204,7 @@ export function ContactSalesSection({
                         type="button"
                         onClick={onClearSelectedPlan}
                         aria-label="Clear selected plan"
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-slate-300 transition-colors hover:bg-violet-500/20 hover:text-white cursor-pointer"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium text-slate-300 transition-colors hover:bg-violet-500/20 hover:text-white cursor-pointer"
                       >
                         <X className="h-3 w-3" aria-hidden="true" />
                         <span>Clear</span>
@@ -213,12 +213,16 @@ export function ContactSalesSection({
                   </div>
 
                   <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <h3 className="font-display text-lg font-bold text-white sm:text-xl">
                       Synoracle {activePlan.name}
                     </h3>
-                    {selectedMonthlyRate !== null ? (
+                    {billingPreference === 'yearly' && activePlan.yearlyTotal !== null ? (
                       <span className="font-mono-tabular text-lg font-bold text-[#00C896]">
-                        ${selectedMonthlyRate}/mo
+                        Rs. {activePlan.yearlyTotal.toLocaleString('en-PK')}/year
+                      </span>
+                    ) : selectedMonthlyRate !== null ? (
+                      <span className="font-mono-tabular text-lg font-bold text-[#00C896]">
+                        Rs. {selectedMonthlyRate.toLocaleString('en-PK')}/month
                       </span>
                     ) : (
                       <span className="font-mono-tabular text-sm font-semibold text-violet-200">
@@ -227,10 +231,16 @@ export function ContactSalesSection({
                     )}
                   </div>
 
+                  {typeof activePlan.installationCharge === 'number' && (
+                    <p className="font-mono-tabular mt-1 text-xs font-medium text-violet-200">
+                      + Rs. {activePlan.installationCharge.toLocaleString('en-PK')} one-time installation charge
+                    </p>
+                  )}
+
                   <p className="mt-1 text-xs text-slate-300">
                     {activePlan.limits.users} · {activePlan.limits.branches}
-                    {billingPreference === 'yearly' && activePlan.yearlyTotal !== null
-                      ? ` · $${activePlan.yearlyTotal.toLocaleString('en-US')}/yr (${YEARLY_DISCOUNT_PERCENT}% off)`
+                    {billingPreference === 'yearly' && activePlan.yearlyTotal !== null && activePlan.annualSavingsAmount !== null
+                      ? ` · Save Rs. ${activePlan.annualSavingsAmount.toLocaleString('en-PK')} (${YEARLY_DISCOUNT_PERCENT}% off Rs. ${((activePlan.monthlyPrice ?? 0) * 12).toLocaleString('en-PK')})`
                       : ''}
                   </p>
                 </div>
@@ -266,7 +276,7 @@ export function ContactSalesSection({
                           role="tab"
                           aria-selected={isSelected}
                           onClick={() => handleTopicSelect(item.id)}
-                          className={`min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+                          className={`max-w-full min-h-[38px] rounded-xl border px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-normal min-[360px]:whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                             isSelected
                               ? item.accentClass
                               : 'border-violet-500/20 bg-[#0B0819]/85 text-slate-300 hover:border-violet-400/45 hover:text-white'
@@ -314,7 +324,7 @@ export function ContactSalesSection({
             {/* Right Column: Validated Scoping & Subscription Request Form */}
             <div className="min-w-0 lg:col-span-7">
               {submittedRef ? (
-                <div className="flex h-full flex-col justify-center rounded-2xl border border-violet-500/35 bg-[#0A071A]/95 p-8 text-center">
+                <div className="flex h-full flex-col justify-center rounded-2xl border border-violet-500/35 bg-[#0A071A]/95 p-5 text-center sm:p-8">
                   <CheckCircle2
                     className="mx-auto h-11 w-11 text-violet-300"
                     aria-hidden="true"
@@ -322,30 +332,30 @@ export function ContactSalesSection({
                   <h3 className="mt-4 font-display text-2xl font-bold text-white">
                     {activePlan ? `${activePlan.name} request received` : 'Enterprise request received'}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-300">
+                  <p className="mt-2 text-sm text-slate-300 break-words">
                     Thank you, <span className="font-semibold text-white">{fullName}</span>. Our
                     solutions team will contact{' '}
-                    <span className="text-violet-300">{workEmail}</span> with onboarding and
+                    <span className="text-violet-300 break-all">{workEmail}</span> with onboarding and
                     checkout details for <span className="text-white">{companyName}</span>.
                   </p>
                   <p className="font-mono-tabular mt-4 text-xs text-slate-400">
                     Reference ID: {submittedRef}
                   </p>
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
                     {activePlan && activePlan.id !== 'enterprise' && (
                       <button
                         type="button"
                         onClick={handleDownloadQuotePreview}
-                        className="syn-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
+                        className="syn-btn-primary inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold text-white cursor-pointer sm:w-auto"
                       >
-                        <Download className="h-4 w-4" aria-hidden="true" />
+                        <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                         <span>Download Quote Invoice</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={resetForm}
-                      className="rounded-lg border border-violet-500/30 bg-[#120D28] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-violet-400/60 cursor-pointer"
+                      className="min-h-[42px] w-full rounded-lg border border-violet-500/30 bg-[#120D28] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-violet-400/60 cursor-pointer sm:w-auto"
                     >
                       Submit Another Inquiry
                     </button>
@@ -355,7 +365,7 @@ export function ContactSalesSection({
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="space-y-4 rounded-2xl border border-violet-500/20 bg-[#070513]/95 p-5 sm:p-7"
+                  className="space-y-4 rounded-2xl border border-violet-500/20 bg-[#070513]/95 p-4 sm:p-7"
                 >
                   {error && (
                     <div
@@ -423,8 +433,8 @@ export function ContactSalesSection({
                     </div>
                   </div>
 
-                  <div className="grid gap-4 sm:grid-cols-3">
-                    <div>
+                  <div className="grid gap-4 md:grid-cols-3">
+                    <div className="min-w-0">
                       <label htmlFor="sales-users" className="block text-xs font-medium text-slate-300">
                         Estimated Users
                       </label>
@@ -432,7 +442,7 @@ export function ContactSalesSection({
                         id="sales-users"
                         value={teamSize}
                         onChange={(e) => setTeamSize(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
                       >
                         <option value="" disabled>
                           Select estimated users
@@ -444,7 +454,7 @@ export function ContactSalesSection({
                         <option>500+ users</option>
                       </select>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="sales-branches" className="block text-xs font-medium text-slate-300">
                         Branches
                       </label>
@@ -452,7 +462,7 @@ export function ContactSalesSection({
                         id="sales-branches"
                         value={branchCount}
                         onChange={(e) => setBranchCount(e.target.value)}
-                        className="mt-1.5 w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
                       >
                         <option value="" disabled>
                           Select branch count
@@ -464,7 +474,7 @@ export function ContactSalesSection({
                         <option>50+ branches</option>
                       </select>
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <label htmlFor="sales-cycle" className="block text-xs font-medium text-slate-300">
                         Billing Preference
                       </label>
@@ -472,10 +482,12 @@ export function ContactSalesSection({
                         id="sales-cycle"
                         value={billingPreference}
                         onChange={(e) => setBillingPreference(e.target.value as BillingCycle)}
-                        className="mt-1.5 w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
+                        className="mt-1.5 min-h-[42px] w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3 py-2.5 text-sm text-white focus:border-violet-400 focus:outline-none"
                       >
-                        <option value="yearly">Yearly (15% savings)</option>
-                        <option value="monthly">Monthly</option>
+                        <option value="monthly">Monthly (PKR)</option>
+                        <option value="yearly">
+                          {YEARLY_DISCOUNT_PERCENT > 0 ? `Yearly (${YEARLY_DISCOUNT_PERCENT}% savings)` : 'Yearly'}
+                        </option>
                       </select>
                     </div>
                   </div>

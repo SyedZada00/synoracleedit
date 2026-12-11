@@ -16,9 +16,9 @@ interface CardEmber {
 }
 
 const STAGE_VISUALS: Record<PlanId, { backdrop: string; hexOuter: string; hexInner: string; hexGlow: string; rayTint: string; Icon: typeof Layers; }> = {
-  starter: { backdrop: 'linear-gradient(145deg, rgba(67, 56, 202, 0.34) 0%, rgba(30, 27, 75, 0.55) 48%, rgba(9, 7, 22, 0.92) 100%)', hexOuter: 'linear-gradient(150deg, rgba(165, 180, 252, 0.42), rgba(49, 46, 129, 0.72))', hexInner: 'linear-gradient(150deg, rgba(30, 27, 75, 0.92), rgba(15, 12, 36, 0.96))', hexGlow: '0 14px 36px -6px rgba(79, 70, 229, 0.45)', rayTint: 'rgba(165, 180, 252, 0.14)', Icon: Layers },
-  professional: { backdrop: 'linear-gradient(145deg, rgba(167, 139, 250, 0.52) 0%, rgba(99, 102, 241, 0.46) 44%, rgba(24, 15, 58, 0.94) 100%)', hexOuter: 'linear-gradient(150deg, rgba(237, 233, 254, 0.72), rgba(124, 58, 237, 0.85))', hexInner: 'linear-gradient(150deg, rgba(79, 70, 229, 0.65), rgba(34, 21, 84, 0.92))', hexGlow: '0 18px 46px -6px rgba(139, 92, 246, 0.65)', rayTint: 'rgba(224, 231, 255, 0.22)', Icon: Sparkles },
-  enterprise: { backdrop: 'linear-gradient(145deg, rgba(124, 58, 237, 0.42) 0%, rgba(46, 16, 101, 0.54) 50%, rgba(10, 7, 24, 0.92) 100%)', hexOuter: 'linear-gradient(150deg, rgba(196, 181, 253, 0.48), rgba(76, 29, 149, 0.76))', hexInner: 'linear-gradient(150deg, rgba(46, 16, 101, 0.92), rgba(16, 9, 36, 0.96))', hexGlow: '0 14px 36px -6px rgba(124, 58, 237, 0.48)', rayTint: 'rgba(196, 181, 253, 0.16)', Icon: ShieldCheck },
+  starter: { backdrop: 'linear-gradient(145deg, rgba(168, 165, 232, 0.34) 0%, rgba(49, 46, 129, 0.52) 48%, rgba(18, 17, 34, 0.94) 100%)', hexOuter: 'linear-gradient(150deg, rgba(232, 232, 240, 0.56), rgba(79, 70, 229, 0.75))', hexInner: 'linear-gradient(150deg, rgba(20, 23, 41, 0.94), rgba(15, 12, 36, 0.98))', hexGlow: '0 14px 36px -6px rgba(168, 165, 232, 0.35)', rayTint: 'rgba(197, 201, 245, 0.16)', Icon: Layers },
+  professional: { backdrop: 'linear-gradient(145deg, rgba(201, 82, 236, 0.48) 0%, rgba(109, 40, 217, 0.54) 44%, rgba(22, 5, 67, 0.95) 100%)', hexOuter: 'linear-gradient(150deg, rgba(246, 223, 184, 0.8), rgba(167, 46, 240, 0.85))', hexInner: 'linear-gradient(150deg, rgba(79, 70, 229, 0.72), rgba(22, 5, 67, 0.96))', hexGlow: '0 18px 46px -6px rgba(201, 82, 236, 0.6)', rayTint: 'rgba(246, 223, 184, 0.22)', Icon: Sparkles },
+  enterprise: { backdrop: 'linear-gradient(145deg, rgba(245, 158, 11, 0.32) 0%, rgba(33, 22, 38, 0.72) 50%, rgba(16, 12, 10, 0.95) 100%)', hexOuter: 'linear-gradient(150deg, rgba(251, 191, 36, 0.56), rgba(125, 93, 176, 0.75))', hexInner: 'linear-gradient(150deg, rgba(23, 17, 10, 0.95), rgba(20, 14, 28, 0.98))', hexGlow: '0 14px 36px -6px rgba(245, 158, 11, 0.35)', rayTint: 'rgba(253, 230, 138, 0.16)', Icon: ShieldCheck },
 };
 
 function createGlowSprite(coreColor: string, haloColor: string, dim = 28): HTMLCanvasElement {
@@ -57,10 +57,10 @@ export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPla
     let width = Math.max(100, wrapper.offsetWidth + padX * 2); let height = Math.max(100, wrapper.offsetHeight + padY * 2);
 
     const sprites: Record<CardEmber['kind'], HTMLCanvasElement> = {
-      ash: createGlowSprite('rgba(226, 232, 240, 0.95)', 'rgba(148, 163, 184, 0.25)', 20),
-      blue: createGlowSprite('rgba(96, 165, 250, 1)', 'rgba(59, 130, 246, 0.45)', 26),
-      cyan: createGlowSprite('rgba(103, 232, 249, 1)', 'rgba(34, 211, 238, 0.48)', 28),
-      glow: createGlowSprite('rgba(224, 242, 254, 1)', 'rgba(34, 211, 238, 0.58)', 34),
+      ash: createGlowSprite('rgba(232, 232, 240, 0.95)', 'rgba(168, 165, 232, 0.28)', 20),
+      blue: createGlowSprite('rgba(168, 165, 232, 1)', 'rgba(79, 70, 229, 0.45)', 26),
+      cyan: createGlowSprite('rgba(221, 167, 255, 1)', 'rgba(167, 46, 240, 0.48)', 28),
+      glow: createGlowSprite('rgba(246, 223, 184, 1)', 'rgba(245, 158, 11, 0.45)', 34),
     };
 
     const resize = () => {
@@ -114,88 +114,137 @@ export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPla
           <p className="mt-3 text-sm text-slate-300 sm:text-base">Managed cloud hosting, automated backups, and security updates included on every tier.</p>
 
           <div className="mt-7 flex flex-col items-center gap-3 sm:mt-8">
-            <div role="group" aria-label="Billing frequency" className="flex w-full max-w-[332px] items-center gap-1 rounded-xl border border-violet-500/25 bg-[#090616] p-1 shadow-inner sm:inline-flex sm:w-auto sm:max-w-none sm:p-1.5">
-              <button type="button" onClick={() => onChangeBillingCycle('monthly')} aria-pressed={billingCycle === 'monthly'} className={`flex-1 rounded-lg px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-initial sm:px-5 sm:py-2.5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${billingCycle === 'monthly' ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md' : 'text-slate-300 hover:text-white'}`}>
+            <div role="group" aria-label="Billing frequency" className="flex w-full max-w-[348px] items-center gap-1 rounded-xl border border-violet-500/25 bg-[#090616] p-1 shadow-inner sm:inline-flex sm:w-auto sm:max-w-none sm:p-1.5">
+              <button type="button" onClick={() => onChangeBillingCycle('monthly')} aria-pressed={billingCycle === 'monthly'} className={`flex-1 rounded-lg px-2 py-2 text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer min-[375px]:px-3.5 min-[375px]:text-xs sm:flex-initial sm:px-5 sm:py-2.5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${billingCycle === 'monthly' ? 'bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white shadow-md' : 'text-slate-300 hover:text-white'}`}>
                 <span className="sm:hidden">Monthly</span><span className="hidden sm:inline">Monthly Subscription</span>
               </button>
-              <button type="button" onClick={() => onChangeBillingCycle('yearly')} aria-pressed={billingCycle === 'yearly'} className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all whitespace-nowrap cursor-pointer sm:flex-initial sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${billingCycle === 'yearly' ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md' : 'text-slate-300 hover:text-white'}`}>
+              <button type="button" onClick={() => onChangeBillingCycle('yearly')} aria-pressed={billingCycle === 'yearly'} className={`inline-flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer min-[375px]:gap-1.5 min-[375px]:px-3.5 min-[375px]:text-xs sm:flex-initial sm:gap-2 sm:px-5 sm:py-2.5 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${billingCycle === 'yearly' ? 'bg-gradient-to-r from-[#4F46E5] via-[#7C3AED] to-[#a72ef0] text-white shadow-md' : 'text-slate-300 hover:text-white'}`}>
                 <span className="sm:hidden">Yearly</span><span className="hidden sm:inline">Yearly Subscription</span>
-                <span className="font-mono-tabular text-[11px] font-semibold text-violet-200 sm:text-xs">Save {YEARLY_DISCOUNT_PERCENT}%</span>
+                {YEARLY_DISCOUNT_PERCENT > 0 && (
+                  <span className="font-mono-tabular text-[10px] font-semibold text-[#F6DFB8] min-[375px]:text-[11px] sm:text-xs">Save {YEARLY_DISCOUNT_PERCENT}%</span>
+                )}
               </button>
             </div>
-            <p className="text-xs text-violet-300/95">{billingCycle === 'yearly' ? `Yearly active — ${YEARLY_DISCOUNT_PERCENT}% discount applied to Starter and Professional.` : `Switch to Yearly Subscription to save ${YEARLY_DISCOUNT_PERCENT}% annually.`}</p>
+            <p className="text-xs text-[#DDA7FF]/95">
+              {YEARLY_DISCOUNT_PERCENT > 0
+                ? billingCycle === 'yearly'
+                  ? `Yearly active — ${YEARLY_DISCOUNT_PERCENT}% discount applied to Silver and Gold subscriptions (installation charges remain unchanged).`
+                  : `Switch to Yearly Subscription to save ${YEARLY_DISCOUNT_PERCENT}% annually.`
+                : 'Monthly POS subscription in PKR (Rs.) · One-time installation charge applies separately.'}
+            </p>
           </div>
         </RevealBlock>
 
         <div ref={gridWrapperRef} className="relative mt-12 sm:mt-16">
           {!prefersReducedMotion && <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2" />}
 
-          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:items-center lg:gap-4 xl:gap-6">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 lg:items-center lg:gap-5 xl:gap-6">
             {PLAN_TIERS.map((plan, index) => {
               const isEnterprise = plan.id === 'enterprise'; const isHighlighted = Boolean(plan.highlighted);
               const stage = STAGE_VISUALS[plan.id]; const StageIcon = stage.Icon;
-              const displayedMonthly = billingCycle === 'yearly' ? plan.yearlyMonthlyEquivalent : plan.monthlyPrice;
+              const displayedMonthly =
+                billingCycle === 'yearly' && plan.yearlyMonthlyEquivalent !== null
+                  ? plan.yearlyMonthlyEquivalent
+                  : plan.monthlyPrice;
 
               return (
-                <div key={plan.id} className={`animate-fade-slide-up relative flex min-w-0 ${isHighlighted ? 'z-20 lg:-my-4 lg:scale-[1.03]' : 'z-10 lg:my-2'}`} style={{ animationDelay: `${index * 0.1}s` }}>
+                <div key={plan.id} className={`animate-fade-slide-up relative flex min-w-0 ${isHighlighted ? 'z-20 lg:-my-4 lg:scale-[1.02] xl:scale-[1.03]' : 'z-10 lg:my-2'}`} style={{ animationDelay: `${index * 0.1}s` }}>
                   <TiltCard3D className="rounded-3xl">
-                    <article className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-3.5 transition-[border-color,box-shadow] duration-200 sm:p-4 ${isHighlighted ? 'syn-glass-featured border-violet-400/65 shadow-[0_32px_80px_-18px_rgba(124,58,237,0.52)] hover:border-violet-300/85' : 'syn-glass border-violet-500/20 hover:border-violet-400/50 hover:shadow-[0_24px_60px_-18px_rgba(79,70,229,0.34)]'}`}>
-                      {isHighlighted && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-8 h-48 opacity-85 transition-opacity duration-300 group-hover:opacity-100" style={{ background: 'radial-gradient(ellipse at 50% 95%, rgba(139, 92, 246, 0.62) 0%, rgba(79, 70, 229, 0.32) 45%, transparent 76%)' }} />}
+                    <article className={`group relative flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-3xl p-3.5 transition-[border-color,box-shadow] duration-200 sm:p-4 ${isHighlighted ? 'border border-[#c952ec]/65 bg-gradient-to-b from-[#1A084E]/95 via-[#130738]/96 to-[#090616]/98 shadow-[0_32px_80px_-18px_rgba(167,46,240,0.48)] hover:border-[#F6DFB8]/75' : isEnterprise ? 'syn-glass-amber hover:border-amber-400/55 hover:shadow-[0_24px_60px_-18px_rgba(245,158,11,0.24)]' : 'border border-[#A8A5E8]/28 bg-[#121122]/92 hover:border-[#A8A5E8]/60 hover:shadow-[0_24px_60px_-18px_rgba(79,70,229,0.34)]'}`}>
+                      {isHighlighted && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -bottom-8 h-48 opacity-85 transition-opacity duration-300 group-hover:opacity-100" style={{ background: 'radial-gradient(ellipse at 50% 95%, rgba(201, 82, 236, 0.52) 0%, rgba(79, 70, 229, 0.3) 45%, transparent 76%)' }} />}
                       
                       <div>
-                        <div className="relative flex h-40 w-full items-center justify-center overflow-hidden rounded-2xl border border-violet-300/15 sm:h-44" style={{ background: stage.backdrop }}>
+                        <div className="relative flex h-40 w-full items-center justify-center overflow-hidden rounded-2xl border border-white/15 sm:h-44" style={{ background: stage.backdrop }}>
                           <span aria-hidden="true" className="pointer-events-none absolute -top-12 -left-8 h-56 w-24 rotate-[24deg] transition-transform duration-500 group-hover:translate-x-2" style={{ background: `linear-gradient(90deg, transparent 0%, ${stage.rayTint} 50%, transparent 100%)` }} />
                           <span aria-hidden="true" className="pointer-events-none absolute -top-12 left-10 h-56 w-14 rotate-[24deg] transition-transform duration-500 group-hover:translate-x-3" style={{ background: `linear-gradient(90deg, transparent 0%, ${stage.rayTint} 50%, transparent 100%)` }} />
                           
                           {isHighlighted && plan.highlightLabel && (
-                            <span className="absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded-md border border-violet-200/35 bg-[#0B071E]/80 px-2.5 py-1 text-[11px] font-semibold text-violet-100 shadow-sm">
-                              <Sparkles className="h-3 w-3 text-cyan-300" aria-hidden="true" />{plan.highlightLabel}
+                            <span className="absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded-md border border-[#F6DFB8]/40 bg-[#160543]/85 px-2.5 py-1 text-[11px] font-semibold text-[#F6DFB8] shadow-sm">
+                              <Sparkles className="h-3 w-3 text-[#c952ec]" aria-hidden="true" />{plan.highlightLabel}
                             </span>
                           )}
 
                           <div className="relative z-10 flex h-20 w-20 items-center justify-center transition-transform duration-300 group-hover:scale-105 sm:h-24 sm:w-24" style={{ clipPath: 'polygon(50% 2%, 94% 26%, 94% 74%, 50% 98%, 6% 74%, 6% 26%)', background: stage.hexOuter, boxShadow: stage.hexGlow }}>
                             <div className="flex h-[88%] w-[88%] items-center justify-center" style={{ clipPath: 'polygon(50% 2%, 94% 26%, 94% 74%, 50% 98%, 6% 74%, 6% 26%)', background: stage.hexInner }}>
-                              <StageIcon className={`h-7 w-7 sm:h-8 sm:w-8 ${isHighlighted ? 'text-violet-100' : 'text-violet-300'}`} aria-hidden="true" />
+                              <StageIcon className={`h-7 w-7 sm:h-8 sm:w-8 ${isHighlighted ? 'text-[#F6DFB8]' : isEnterprise ? 'text-amber-300' : 'text-[#C5C9F5]'}`} aria-hidden="true" />
                             </div>
                           </div>
                         </div>
 
-                        {isHighlighted && <div aria-hidden="true" className="pointer-events-none -mt-1 h-9 w-full opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(196, 181, 253, 0.34) 1px, transparent 1px)', backgroundSize: '8px 8px', WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%)', maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%)' }} />}
+                        {isHighlighted && <div aria-hidden="true" className="pointer-events-none -mt-1 h-9 w-full opacity-60" style={{ backgroundImage: 'radial-gradient(rgba(246, 223, 184, 0.34) 1px, transparent 1px)', backgroundSize: '8px 8px', WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%)', maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.95) 0%, transparent 100%)' }} />}
 
                         <div className={`px-2.5 sm:px-3.5 ${isHighlighted ? 'pt-1' : 'pt-5'}`}>
-                          <p className="text-xs font-medium text-violet-300">{plan.audience}</p>
+                          <p className={`text-xs font-semibold ${isHighlighted ? 'text-[#c952ec]' : isEnterprise ? 'text-amber-300' : 'text-[#A8A5E8]'}`}>{plan.audience}</p>
                           <h3 className="mt-1 font-display text-2xl font-bold text-white sm:text-[1.65rem]">{plan.name}</h3>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-300">{plan.tagline}</p>
+                          <p className="mt-2 text-sm leading-relaxed text-[#E8E8F0]/80">{plan.tagline}</p>
 
-                          <div className="mt-5 border-y border-violet-500/15 py-4">
+                          <div className={`mt-5 border-y py-4 ${isEnterprise ? 'border-amber-400/18' : 'border-violet-500/15'}`}>
                             {!isEnterprise && displayedMonthly !== null ? (
                               <div key={`${plan.id}-${billingCycle}`} className="animate-fade-in">
-                                <div className="flex flex-wrap items-baseline gap-2">
-                                  <span className="font-mono-tabular text-3xl font-bold tracking-tight text-white sm:text-4xl">${displayedMonthly}</span>
-                                  <span className="text-sm text-slate-400">/ month</span>
-                                  {billingCycle === 'yearly' && plan.monthlyPrice !== null && <span className="font-mono-tabular ml-1 text-sm text-slate-500 line-through">${plan.monthlyPrice}</span>}
-                                </div>
-                                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300">
-                                  {billingCycle === 'yearly' && plan.yearlyTotal !== null ? (
-                                    <><span className="font-mono-tabular font-medium text-violet-300">${plan.yearlyTotal.toLocaleString('en-US')}/yr billed annually</span><span aria-hidden="true">·</span><span className="text-slate-300">Save ${plan.annualSavingsAmount}/yr</span></>
-                                  ) : (<span>Billed monthly · Cancel anytime</span>)}
-                                </div>
+                                {billingCycle === 'yearly' && plan.yearlyTotal !== null ? (
+                                  <>
+                                    <div className="flex flex-wrap items-baseline gap-2">
+                                      <span className="font-mono-tabular text-2xl font-bold tracking-tight text-white min-[360px]:text-3xl sm:text-4xl">
+                                        Rs. {plan.yearlyTotal.toLocaleString('en-PK')}
+                                      </span>
+                                      <span className="text-sm text-slate-400">/ year</span>
+                                      {plan.monthlyPrice !== null && (
+                                        <span className="font-mono-tabular ml-1 text-sm text-slate-500 line-through">
+                                          Rs. {(plan.monthlyPrice * 12).toLocaleString('en-PK')}
+                                        </span>
+                                      )}
+                                    </div>
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-300">
+                                      <span className={`font-mono-tabular font-medium ${isHighlighted ? 'text-[#DDA7FF]' : 'text-[#C5C9F5]'}`}>
+                                        Rs. {displayedMonthly.toLocaleString('en-PK')}/mo equivalent
+                                      </span>
+                                      {plan.annualSavingsAmount !== null && (
+                                        <>
+                                          <span aria-hidden="true">·</span>
+                                          <span className="font-semibold text-[#F6DFB8]">
+                                            Save Rs. {plan.annualSavingsAmount.toLocaleString('en-PK')} ({YEARLY_DISCOUNT_PERCENT}% off)
+                                          </span>
+                                        </>
+                                      )}
+                                    </div>
+                                  </>
+                                ) : (
+                                  <>
+                                    <div className="flex flex-wrap items-baseline gap-2">
+                                      <span className="font-mono-tabular text-2xl font-bold tracking-tight text-white min-[360px]:text-3xl sm:text-4xl">
+                                        Rs. {displayedMonthly.toLocaleString('en-PK')}
+                                      </span>
+                                      <span className="text-sm text-slate-400">/ month</span>
+                                    </div>
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400">
+                                      <span>Monthly subscription (PKR)</span>
+                                    </div>
+                                  </>
+                                )}
+                                {typeof plan.installationCharge === 'number' && (
+                                  <div className="mt-2 flex flex-wrap items-baseline gap-1.5 text-xs sm:text-sm">
+                                    <span className={`font-mono-tabular font-semibold ${isHighlighted ? 'text-[#F6DFB8]' : 'text-[#A8A5E8]'}`}>
+                                      + Rs. {plan.installationCharge.toLocaleString('en-PK')}
+                                    </span>
+                                    <span className="text-slate-300">one-time installation charge</span>
+                                  </div>
+                                )}
                               </div>
                             ) : (
-                              <div><div className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Custom Quote</div><p className="mt-1.5 text-xs text-slate-300">Scoped monthly or yearly contract by seats &amp; branches</p></div>
+                              <div><div className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">Custom Quote</div><p className="mt-1.5 text-xs text-amber-200/80">Scoped monthly or yearly contract by seats &amp; branches</p></div>
                             )}
                           </div>
 
                           <div className="mt-4 space-y-2 text-xs text-slate-300">
-                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Users</span><span className="font-medium text-white text-right">{plan.limits.users}</span></div>
-                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Branches</span><span className="font-medium text-white text-right">{plan.limits.branches}</span></div>
-                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Support</span><span className="font-medium text-violet-200 text-right">{plan.limits.supportSla}</span></div>
+                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Users</span><span className="min-w-0 font-medium text-white text-right break-words">{plan.limits.users}</span></div>
+                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Branches</span><span className="min-w-0 font-medium text-white text-right break-words">{plan.limits.branches}</span></div>
+                            <div className="flex items-start justify-between gap-3"><span className="text-slate-400 shrink-0">Support</span><span className={`min-w-0 font-medium text-right break-words ${isHighlighted ? 'text-[#F6DFB8]' : isEnterprise ? 'text-amber-300' : 'text-[#C5C9F5]'}`}>{plan.limits.supportSla}</span></div>
                           </div>
 
-                          <ul className="mt-5 space-y-2.5 border-t border-violet-500/15 pt-4">
+                          <ul className={`mt-5 space-y-2.5 border-t pt-4 ${isEnterprise ? 'border-amber-400/18' : 'border-violet-500/15'}`}>
                             {plan.features.map((feat) => (
-                              <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-200">
-                                <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isHighlighted ? 'text-cyan-300' : 'text-violet-400'}`} aria-hidden="true" />
+                              <li key={feat} className="flex items-start gap-2.5 text-sm text-[#E8E8F0]">
+                                <Check className={`mt-0.5 h-4 w-4 shrink-0 ${isHighlighted ? 'text-[#F6DFB8]' : isEnterprise ? 'text-amber-300' : 'text-[#A8A5E8]'}`} aria-hidden="true" />
                                 <span className="min-w-0 break-words">{feat}</span>
                               </li>
                             ))}
@@ -205,11 +254,11 @@ export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPla
 
                       <div className="relative z-10 mt-7 px-2.5 pb-2 sm:px-3.5">
                         {isEnterprise ? (
-                          <button type="button" onClick={onContactSales} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-violet-400/30 bg-[#0D0920]/95 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:border-violet-300/70 hover:bg-[#171135] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400">
+                          <button type="button" onClick={onContactSales} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-[#17110A]/95 px-5 py-2.5 text-sm font-semibold text-amber-100 transition-all hover:border-amber-300/75 hover:bg-[#23180C] hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
                             <span>{plan.ctaLabel}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                           </button>
                         ) : (
-                          <button type="button" onClick={() => onSelectPlan(plan)} className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${isHighlighted ? 'bg-gradient-to-r from-[#F8FAFC] via-[#EDE9FE] to-[#DDD6FE] text-[#09051A] shadow-[0_12px_30px_-6px_rgba(167,139,250,0.65)] hover:brightness-105' : 'border border-violet-400/25 bg-[#0D0920]/95 text-white hover:border-violet-300/65 hover:bg-[#171135]'}`}>
+                          <button type="button" onClick={() => onSelectPlan(plan)} className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${isHighlighted ? 'bg-gradient-to-r from-[#FBF7F0] via-[#F4EEFF] to-[#E6C792] text-[#120D2A] shadow-[0_12px_30px_-6px_rgba(201,82,236,0.5)] hover:brightness-105' : 'border border-[#A8A5E8]/40 bg-[#141729]/95 text-white hover:border-[#C5C9F5] hover:bg-[#1E2240]'}`}>
                             <span>{plan.ctaLabel}</span><ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                           </button>
                         )}

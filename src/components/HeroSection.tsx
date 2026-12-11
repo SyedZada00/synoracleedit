@@ -195,28 +195,28 @@ export function HeroSection({
               </MagneticButton>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-violet-500/20 pt-6 sm:mt-9 sm:gap-6 sm:pt-7">
-              <div>
-                <div className="font-display text-sm font-semibold text-[#00C896] sm:text-base">
+            <div className="mt-8 grid grid-cols-1 gap-3.5 border-t border-violet-500/20 pt-6 min-[360px]:grid-cols-3 min-[360px]:gap-2.5 sm:mt-9 sm:gap-6 sm:pt-7">
+              <div className="min-w-0">
+                <div className="font-display text-sm font-semibold text-[#00C896] min-[360px]:text-xs sm:text-base">
                   Synoracle POS
                 </div>
-                <div className="mt-1 text-[11px] text-[#E8E8F0]/70 sm:text-xs">
+                <div className="mt-0.5 text-[11px] leading-snug text-[#E8E8F0]/70 sm:mt-1 sm:text-xs">
                   Upcoming flagship launch
                 </div>
               </div>
-              <div>
-                <div className="font-display text-sm font-semibold text-white sm:text-base">
+              <div className="min-w-0">
+                <div className="font-display text-sm font-semibold text-white min-[360px]:text-xs sm:text-base">
                   Web Platforms
                 </div>
-                <div className="mt-1 text-[11px] text-[#E8E8F0]/70 sm:text-xs">
+                <div className="mt-0.5 text-[11px] leading-snug text-[#E8E8F0]/70 sm:mt-1 sm:text-xs">
                   Business &amp; e-commerce
                 </div>
               </div>
-              <div>
-                <div className="font-display text-sm font-semibold text-violet-300 sm:text-base">
+              <div className="min-w-0">
+                <div className="font-display text-sm font-semibold text-violet-300 min-[360px]:text-xs sm:text-base">
                   Custom Software
                 </div>
-                <div className="mt-1 text-[11px] text-[#E8E8F0]/70 sm:text-xs">
+                <div className="mt-0.5 text-[11px] leading-snug text-[#E8E8F0]/70 sm:mt-1 sm:text-xs">
                   Tailored engineering
                 </div>
               </div>
@@ -234,15 +234,15 @@ export function HeroSection({
             onTouchMove={handleTouchMove}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={handleTouchEnd}
-            className="hero-stage-enter relative flex min-h-[290px] flex-col items-center justify-end touch-pan-y select-none sm:min-h-[360px] lg:col-span-6 lg:min-h-[430px]"
+            className="hero-stage-enter relative flex min-h-[250px] min-w-0 flex-col items-center justify-end touch-pan-y select-none sm:min-h-[350px] lg:col-span-6 lg:min-h-[430px]"
           >
             <div aria-hidden="true" className="pointer-events-none absolute inset-4 rounded-full border border-violet-400/14 sm:inset-6" />
             <span aria-hidden="true" className="pointer-events-none absolute top-4 left-6 h-4 w-4 border-t border-l border-violet-400/35 sm:top-6 sm:left-8" />
             <span aria-hidden="true" className="pointer-events-none absolute top-4 right-6 h-4 w-4 border-t border-r border-[#00C896]/45 sm:top-6 sm:right-8" />
 
-            <div className="relative z-10 mt-auto flex flex-col items-center pb-2 text-center">
+            <div className="relative z-10 mt-auto flex max-w-full flex-col items-center px-2 pb-2 text-center">
               <SynoracleBrandLockup size="hero" animateLetters />
-              <div className="mt-3 flex items-center justify-center gap-2.5 text-[11px] text-[#E8E8F0]/85">
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-[#E8E8F0]/85">
                 <span>
                   <span className="lg:hidden">Swipe to rotate globe</span>
                   <span className="hidden lg:inline">Interactive 3D Core</span>
@@ -263,7 +263,7 @@ export function HeroSection({
                   key={card.id}
                   type="button"
                   onClick={() => handlePillarClick(card.id)}
-                  className={`hero-card-enter group relative flex min-h-[176px] flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left shadow-[inset_0_1px_0_0_rgba(232,232,240,0.12),0_18px_40px_-24px_rgba(3,2,8,0.9)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[inset_0_1px_0_0_rgba(232,232,240,0.22),0_22px_48px_-20px_rgba(124,58,237,0.42)] cursor-pointer sm:min-h-[192px] sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${card.cardClass}`}
+                  className={`hero-card-enter group relative flex min-h-[176px] min-w-0 flex-col justify-between overflow-hidden rounded-2xl border p-5 text-left shadow-[inset_0_1px_0_0_rgba(232,232,240,0.12),0_18px_40px_-24px_rgba(3,2,8,0.9)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[inset_0_1px_0_0_rgba(232,232,240,0.22),0_22px_48px_-20px_rgba(124,58,237,0.42)] cursor-pointer sm:min-h-[192px] sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${card.cardClass}`}
                   style={{ animationDelay: `${0.08 + idx * 0.05}s` }}
                 >
                   <span

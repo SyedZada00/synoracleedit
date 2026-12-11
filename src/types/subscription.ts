@@ -10,6 +10,7 @@ export interface PlanTier {
   tagline: string;
   audience: string;
   monthlyPrice: number | null; // null indicates custom enterprise quote
+  installationCharge?: number;
   yearlyMonthlyEquivalent: number | null;
   yearlyTotal: number | null;
   annualSavingsAmount: number | null;
@@ -26,14 +27,7 @@ export interface PlanTier {
 
 export interface ComparisonRow {
   id: string;
-  category:
-    | 'Number of users'
-    | 'Number of branches'
-    | 'Software features'
-    | 'Reports and analytics'
-    | 'Customer support'
-    | 'Integrations'
-    | 'Data backup';
+  category: string;
   metric: string;
   starter: string;
   professional: string;
@@ -124,6 +118,8 @@ export interface CheckoutHandoffPayload {
   accountId: string;
   returnUrl: string;
   cancelUrl: string;
-  estimatedAmountUsd: number;
+  currency: 'PKR';
+  estimatedAmountPkr: number;
+  installationChargePkr: number;
   discountAppliedPercent: number;
 }

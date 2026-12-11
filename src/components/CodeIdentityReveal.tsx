@@ -13,7 +13,7 @@ interface RainGlyph {
 }
 
 const DEFAULT_CODE_TOKENS = ['01', '0x4F', 'SYNC', 'NODE', 'API', 'Λ', 'TLS', 'AES', '0x7C', 'ERP'] as const;
-const DEFAULT_GLYPH_COLORS = ['#8B5CF6', '#4F46E5', '#A78BFA', '#22D3EE', '#C4B5FD'] as const;
+const DEFAULT_GLYPH_COLORS = ['#8B5CF6', '#4F46E5', '#C952EC', '#F6DFB8', '#A8A5E8'] as const;
 
 export interface FallingCodeBackdropProps {
   tokens?: readonly string[];
@@ -166,20 +166,20 @@ export function CodeIdentityReveal() {
   const [sequenceKey, setSequenceKey] = useState(0);
 
   return (
-    <div className="syn-glass-featured relative overflow-hidden rounded-3xl p-5 sm:p-7">
+    <div className="relative overflow-hidden rounded-3xl border border-[#a72ef0]/40 bg-gradient-to-br from-[#160543]/95 via-[#17093B]/96 to-[#0B0819]/98 p-5 shadow-[0_24px_60px_-18px_rgba(167,46,240,0.34),inset_0_1px_0_0_rgba(232,232,240,0.2)] sm:p-7">
       <FallingCodeBackdrop resetKey={sequenceKey} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(167,139,250,0.35)_1px,transparent_1px),linear-gradient(to_bottom,rgba(79,70,229,0.35)_1px,transparent_1px)] bg-[length:28px_28px] opacity-[0.08]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(168,165,232,0.35)_1px,transparent_1px),linear-gradient(to_bottom,rgba(201,82,236,0.3)_1px,transparent_1px)] bg-[length:28px_28px] opacity-[0.08]"
       />
 
-      <div className="relative z-10 flex items-center justify-between gap-2 border-b border-violet-500/20 pb-3 text-[11px]">
-        <span className="font-mono-tabular text-violet-300">synoracle.identity // 0x4F46E5</span>
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#a72ef0]/25 pb-3 text-[11px]">
+        <span className="font-mono-tabular min-w-0 break-all text-[#DDA7FF] min-[360px]:break-normal">synoracle.identity // 0x4F46E5</span>
         {!prefersReducedMotion && (
           <button
             type="button"
             onClick={() => setSequenceKey((prev) => prev + 1)}
-            className="inline-flex items-center gap-1.5 rounded-md border border-violet-400/25 bg-[#0B071C]/90 px-2.5 py-1 text-[11px] font-medium text-violet-200 transition-colors hover:border-violet-400/60 hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[#F6DFB8]/35 bg-[#0B071C]/90 px-2.5 py-1 text-[11px] font-medium text-[#F6DFB8] transition-colors hover:border-[#DDA7FF]/70 hover:text-white cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Replay Reveal</span>
@@ -198,16 +198,19 @@ export function CodeIdentityReveal() {
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
-            className="animate-[fadeIn_1.9s_ease-out_both] pointer-events-none absolute right-4 left-4 h-[2px] bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent shadow-[0_0_16px_rgba(34,211,238,0.85)]"
+            className="animate-[fadeIn_1.9s_ease-out_both] pointer-events-none absolute right-4 left-4 h-[2px] bg-gradient-to-r from-transparent via-[#DDA7FF] to-transparent shadow-[0_0_16px_rgba(201,82,236,0.75)]"
             style={{ animationName: 'fadeSlideDown', top: '50%' }}
           />
         )}
 
-        <div className="animate-fade-slide-up mt-5" style={{ animationDelay: '0.72s' }}>
-          <div className="font-display text-sm font-bold tracking-[0.22em] text-white sm:text-base">
-            SYNORACLE <span className="syn-gradient-text">TECHNOLOGIES</span>
+        <div className="animate-fade-slide-up mt-5 max-w-full px-1" style={{ animationDelay: '0.72s' }}>
+          <div className="font-display text-xs font-bold tracking-[0.14em] text-white min-[375px]:text-sm min-[375px]:tracking-[0.22em] sm:text-base">
+            SYNORACLE{' '}
+            <span className="bg-gradient-to-r from-[#FFFFFF] via-[#DDA7FF] to-[#F6DFB8] bg-clip-text text-transparent">
+              TECHNOLOGIES
+            </span>
           </div>
-          <p className="font-mono-tabular mt-1.5 text-[11px] tracking-wider text-violet-300/90">
+          <p className="font-mono-tabular mt-1.5 text-[10px] tracking-wider text-[#A8A5E8]/90 min-[375px]:text-[11px]">
             UNIFIED CLOUD OPERATIONS ARCHITECTURE
           </p>
         </div>

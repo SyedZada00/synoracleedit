@@ -26,7 +26,7 @@ const ROUTE_SEO: Record<AppRoute, { title: string; description: string; keywords
   '/about': { title: 'About Synoracle | Retail Technology', description: 'Learn about Synoracle and our software for point of sale, retail operations, branch management, and subscriptions.', keywords: 'about Synoracle, retail technology, POS company' },
   '/solutions': { title: 'Retail POS & Operations Solutions | Synoracle', description: 'Explore Synoracle solutions for point of sale, inventory, branch operations, and subscription management.', keywords: 'retail POS solutions, point of sale, inventory software' },
   '/features': { title: 'POS & Retail Operations Features | Synoracle', description: 'Explore Synoracle features for POS checkout, inventory control, retail branches, and subscription operations.', keywords: 'POS features, retail inventory management' },
-  '/pricing': { title: 'Synoracle Plans & Pricing | Retail POS Software', description: 'Compare Synoracle Starter, Professional, and Enterprise plans and choose monthly or yearly billing.', keywords: 'Synoracle pricing, POS software pricing' },
+  '/pricing': { title: 'Synoracle Plans & Pricing | Retail POS Software', description: 'Compare Synoracle Silver and Gold POS packages in PKR (Rs.) with monthly subscriptions and one-time installation charges.', keywords: 'Synoracle pricing, POS software pricing, PKR' },
   '/download': { title: 'Download Synoracle POS | POS Software for Retail', description: 'Download Synoracle POS installers for supported devices.', keywords: 'Synoracle POS download, POS software download' },
   '/faq': { title: 'Synoracle FAQ | POS, Plans & Subscriptions', description: 'Find answers about Synoracle POS, retail operations software, and onboarding.', keywords: 'Synoracle FAQ, POS software questions' },
   '/contact': { title: 'Contact Synoracle | POS Sales & Enterprise Plans', description: 'Contact Synoracle about POS software, enterprise plans, and retail deployment.', keywords: 'contact Synoracle, POS sales, enterprise POS' },
@@ -78,7 +78,7 @@ function updatePageMetadata(path: AppRoute) {
 function AppContent() {
   const { currentPath, searchParams, navigate, clearSearch } = useRouter();
   const { resize } = useSmoothScroll();
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>('yearly');
+  const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
 
   useEffect(() => {
     updatePageMetadata(currentPath);

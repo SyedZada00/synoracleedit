@@ -57,10 +57,18 @@ export function MagneticButton({
     setEnergyBoost(0);
   };
 
+  const hasFullWidth = /\bw-full\b/.test(className);
+  const hasSmAuto = /\bsm:w-auto\b/.test(className);
+  const wrapperWidthClass = hasFullWidth
+    ? hasSmAuto
+      ? 'w-full max-w-full sm:w-auto'
+      : 'w-full max-w-full'
+    : 'inline-block max-w-full';
+
   const baseStyles =
     variant === 'primary'
-      ? 'syn-btn-primary relative inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 disabled:opacity-50 disabled:cursor-not-allowed'
-      : 'relative inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-violet-500/30 bg-[#0B0719]/85 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-violet-400/60 hover:text-white whitespace-nowrap shrink-0 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:opacity-50 disabled:cursor-not-allowed';
+      ? 'syn-btn-primary relative inline-flex max-w-full min-h-[46px] items-center justify-center gap-2 rounded-xl px-4 py-3 text-center text-sm font-semibold text-white whitespace-normal cursor-pointer min-[375px]:px-6 min-[400px]:whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 disabled:opacity-50 disabled:cursor-not-allowed'
+      : 'relative inline-flex max-w-full min-h-[46px] items-center justify-center gap-2 rounded-xl border border-violet-500/30 bg-[#0B0719]/85 px-4 py-3 text-center text-sm font-semibold text-slate-200 transition-colors hover:border-violet-400/60 hover:text-white whitespace-normal cursor-pointer min-[375px]:px-6 min-[400px]:whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:opacity-50 disabled:cursor-not-allowed';
 
   return (
     <div
@@ -69,7 +77,7 @@ export function MagneticButton({
       onPointerEnter={handleEnter}
       onPointerLeave={handleLeave}
       style={style}
-      className="inline-block"
+      className={wrapperWidthClass}
     >
       {href ? (
         <a

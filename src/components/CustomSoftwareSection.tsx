@@ -69,7 +69,7 @@ export function CustomSoftwareSection({ onInquireCustom }: CustomSoftwareSection
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
+          <div className="min-w-0 max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-amber-300 sm:text-sm">
               Custom Software <span aria-hidden="true">·</span> Tailored Digital Solutions
             </p>
@@ -82,7 +82,7 @@ export function CustomSoftwareSection({ onInquireCustom }: CustomSoftwareSection
             </p>
           </div>
 
-          <div className="shrink-0">
+          <div className="max-w-full lg:shrink-0">
             <MagneticButton
               variant="secondary"
               onClick={onInquireCustom}
@@ -115,9 +115,9 @@ export function CustomSoftwareSection({ onInquireCustom }: CustomSoftwareSection
               : 'bg-amber-500/15 border-amber-400/30 text-amber-300';
 
             return (
-              <ScrollStaggerItem key={item.id} className="h-full">
+              <ScrollStaggerItem key={item.id} className="h-full min-w-0">
                 <article
-                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 sm:p-6 ${cardClass}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">

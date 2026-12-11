@@ -154,7 +154,7 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
           </p>
         </RevealBlock>
 
-        <div role="tablist" aria-label="Storytelling stages" className="no-scrollbar mt-8 flex items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
+        <div role="tablist" aria-label="Storytelling stages" className="no-scrollbar mt-8 flex max-w-full min-w-0 items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap">
           {STORYTELLING_STAGES.map((stage, idx) => {
             const isCurrent = idx === activeIndex;
             return (
@@ -167,7 +167,7 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
         </div>
 
         <div ref={containerRef} className="relative mt-10 grid items-start gap-8 md:grid-cols-12 md:gap-8 lg:mt-14 lg:gap-12">
-          <div className="sticky top-[62px] z-20 rounded-xl border border-violet-500/25 bg-[#080711]/95 px-4 py-2.5 shadow-[0_12px_30px_-14px_rgba(3,2,8,0.95)] md:hidden">
+          <div className="sticky top-[57px] z-20 rounded-xl border border-violet-500/25 bg-[#080711]/95 px-4 py-2.5 shadow-[0_12px_30px_-14px_rgba(3,2,8,0.95)] min-[375px]:top-[60px] sm:top-[64px] md:hidden">
             <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tabular">
               <span className="font-semibold text-violet-200">{activeStage.number}. {activeStage.phase}</span>
               <span className="text-[#00C896]">0{activeIndex + 1} / 0{STORYTELLING_STAGES.length}</span>
@@ -183,25 +183,25 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
               const isCurrent = idx === activeIndex;
               return (
                 <div key={stage.id} data-index={idx} ref={(el) => { chapterRefs.current[idx] = el; }}>
-                  <article onClick={() => handleJumpToStage(idx)} className={`group relative rounded-3xl border p-6 transition-all duration-300 cursor-pointer sm:p-8 ${isCurrent ? 'syn-glass-featured border-violet-400/60' : 'syn-glass border-violet-500/15 opacity-85 hover:opacity-100 hover:border-violet-400/35'}`}>
+                  <article onClick={() => handleJumpToStage(idx)} className={`group relative rounded-3xl border p-5 transition-all duration-300 cursor-pointer sm:p-7 lg:p-8 ${isCurrent ? 'syn-glass-featured border-violet-400/60' : 'syn-glass border-violet-500/15 opacity-85 hover:opacity-100 hover:border-violet-400/35'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <div className={`flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${isCurrent ? 'border-[#00C896]/50 bg-[#00C896]/15 text-[#00C896]' : 'border-violet-500/20 bg-[#120D28] text-violet-300'}`}>
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${isCurrent ? 'border-[#00C896]/50 bg-[#00C896]/15 text-[#00C896]' : 'border-violet-500/20 bg-[#120D28] text-violet-300'}`}>
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </div>
-                        <div>
+                        <div className="min-w-0">
                           <div className="font-mono-tabular text-xs font-semibold text-violet-300">{stage.number}. {stage.phase}</div>
                           <div className="text-xs text-slate-400">{stage.deliverable}</div>
                         </div>
                       </div>
-                      <div className="text-right">
+                      <div className="min-w-0 sm:text-right">
                         <div className="text-[11px] text-slate-400">{stage.metricLabel}</div>
                         <div className="font-mono-tabular text-xs font-semibold text-[#00C896]">{stage.metricValue}</div>
                       </div>
                     </div>
                     <h3 className="mt-5 font-display text-xl font-bold leading-snug text-white sm:text-2xl [text-wrap:balance]">{stage.headline}</h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#E8E8F0]/80 sm:text-base">{stage.summary}</p>
-                    <div className="mt-6 flex items-center justify-between border-t border-violet-500/15 pt-4">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-violet-500/15 pt-4">
                       <a href={stage.targetRoute} onClick={(e) => { e.stopPropagation(); e.preventDefault(); onNavigate(stage.targetRoute); }} className="inline-flex items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white sm:text-sm">
                         <span>{stage.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -215,26 +215,26 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
           </div>
 
           <div className="hidden min-w-0 md:col-span-6 md:block md:sticky md:top-24">
-            <div className="relative overflow-hidden rounded-3xl border border-violet-400/35 bg-[#080711]/75 p-6 shadow-[0_24px_60px_-18px_rgba(124,58,237,0.3)] sm:p-7 lg:p-9">
+            <div className="relative overflow-hidden rounded-3xl border border-violet-400/35 bg-[#080711]/75 p-5 shadow-[0_24px_60px_-18px_rgba(124,58,237,0.3)] lg:p-9">
               <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 transition-colors duration-500" style={{ background: `radial-gradient(circle, ${activeStage.glowRgba} 0%, transparent 72%)` }} />
               <div className="relative z-10 flex items-center justify-between gap-3 border-b border-violet-500/20 pb-4">
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-violet-200">
-                  <ActiveStageIcon className="h-4 w-4 text-[#00C896]" aria-hidden="true" />
-                  <span className="font-mono-tabular">{activeStage.number}. {activeStage.phase}</span>
+                <div className="flex min-w-0 items-center gap-2.5 text-xs font-semibold text-violet-200">
+                  <ActiveStageIcon className="h-4 w-4 shrink-0 text-[#00C896]" aria-hidden="true" />
+                  <span className="font-mono-tabular truncate">{activeStage.number}. {activeStage.phase}</span>
                 </div>
-                <span className="font-mono-tabular text-xs text-slate-300">{activeStage.metricValue}</span>
+                <span className="font-mono-tabular shrink-0 text-xs text-slate-300">{activeStage.metricValue}</span>
               </div>
-              <div className="relative z-10 flex min-h-[220px] flex-col items-center justify-end py-5 lg:min-h-[270px]">
-                <div ref={outerRingRef} aria-hidden="true" className="pointer-events-none absolute top-[44%] left-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-400/30 will-change-transform lg:h-60 lg:w-60">
+              <div className="relative z-10 flex min-h-[200px] flex-col items-center justify-end py-4 lg:min-h-[260px] lg:py-5">
+                <div ref={outerRingRef} aria-hidden="true" className="pointer-events-none absolute top-[43%] left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full border border-violet-400/30 will-change-transform lg:h-56 lg:w-56">
                   <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full shadow-[0_0_16px_rgba(0,200,150,0.85)] transition-colors duration-300" style={{ backgroundColor: activeStage.accentHex }} />
                   <span className="absolute bottom-4 left-6 h-2 w-2 rounded-full bg-[#00C896] shadow-[0_0_12px_rgba(0,200,150,0.8)]" />
                 </div>
-                <div ref={innerRingRef} aria-hidden="true" className="pointer-events-none absolute top-[44%] left-1/2 h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-indigo-300/35 will-change-transform lg:h-44 lg:w-44" />
+                <div ref={innerRingRef} aria-hidden="true" className="pointer-events-none absolute top-[43%] left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-indigo-300/35 will-change-transform lg:h-40 lg:w-40" />
                 <div ref={nodesRef} aria-hidden="true" className="pointer-events-none absolute inset-2 will-change-transform">
-                  <div className="absolute top-2 left-1 text-[11px] font-mono-tabular text-slate-400">Stage {activeStage.number}</div>
-                  <div className="absolute top-2 right-1 text-[11px] font-mono-tabular text-[#00C896]/90">{activeStage.deliverable}</div>
+                  <div className="absolute top-1 left-0 text-[10px] font-mono-tabular text-slate-400 lg:text-[11px]">Stage {activeStage.number}</div>
+                  <div className="absolute top-1 right-0 max-w-[56%] truncate text-right text-[10px] font-mono-tabular text-[#00C896]/90 lg:text-[11px]">{activeStage.deliverable}</div>
                 </div>
-                <div className="relative z-20 mt-auto pt-24 lg:pt-32">
+                <div className="relative z-20 mt-auto max-w-full pt-20 lg:pt-28">
                   <SynoracleBrandLockup size="compact" />
                 </div>
               </div>

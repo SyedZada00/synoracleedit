@@ -31,7 +31,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-violet-500/15 bg-[#080711]/95">
-      <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2.5 min-[360px]:gap-2 min-[360px]:px-3 sm:gap-5 sm:px-6 lg:px-6 xl:px-8">
         {/* Zone 1: Official Synoracle Logo */}
         <a
           href="/"
@@ -45,7 +45,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         {/* Zone 2: Desktop Multi-page Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-7 text-sm font-medium"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-7 text-[13px] xl:text-sm font-medium"
         >
           {NAV_LINKS.map((item) => {
             const isActive = currentPath === item.path;
@@ -73,12 +73,12 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         </nav>
 
         {/* Zone 3: Contact Sales CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1.5 min-[360px]:gap-2 sm:gap-3 shrink-0">
           <a
             href="/contact"
             onClick={(e) => handleNav(e, '/contact')}
             aria-current={isContactActive ? 'page' : undefined}
-            className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all sm:min-h-[40px] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
+            className={`inline-flex min-h-[36px] items-center justify-center gap-1 rounded-lg px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap shrink-0 transition-all min-[375px]:min-h-[38px] min-[375px]:gap-1.5 min-[375px]:px-3 min-[375px]:text-xs sm:min-h-[40px] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
               isContactActive
                 ? 'border border-[#00C896]/60 bg-violet-600/35 text-white shadow-[0_0_20px_rgba(124,58,237,0.35)]'
                 : 'syn-btn-primary text-white'
@@ -94,7 +94,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-violet-500/25 bg-[#0B0818] text-slate-200 lg:hidden hover:border-violet-400/50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-violet-500/25 bg-[#0B0818] text-slate-200 lg:hidden hover:border-violet-400/50 cursor-pointer min-[375px]:h-10 min-[375px]:w-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -110,7 +110,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         aria-hidden={!mobileOpen}
       >
         <div className="overflow-hidden">
-          <div className="border-t border-violet-500/15 bg-[#080711]/98 px-4 py-4">
+          <div className="max-h-[calc(100dvh-60px)] overflow-y-auto overscroll-contain border-t border-violet-500/15 bg-[#080711]/98 px-4 py-4">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_LINKS.map((item) => {
                 const isActive = currentPath === item.path;

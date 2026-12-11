@@ -217,7 +217,7 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
+          <div className="min-w-0 max-w-3xl">
             <p className="text-xs font-semibold tracking-wide text-[#c952ec] sm:text-sm">
               Flagship Product <span aria-hidden="true" className="text-[#F6DFB8]/80">·</span>{' '}
               <span className="text-[#e7e4f2]">Upcoming Launch</span>
@@ -232,11 +232,11 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="flex min-w-0 flex-wrap items-center gap-3 lg:shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('/download')}
-              className="syn-btn-primary inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#c952ec]/35 px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c952ec]"
+              className="syn-btn-primary inline-flex max-w-full min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#c952ec]/35 px-4 py-2.5 text-center text-sm font-semibold text-white whitespace-normal min-[375px]:px-5 min-[375px]:whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c952ec]"
             >
               <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>POS Downloads</span>
@@ -244,7 +244,7 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
             <button
               type="button"
               onClick={onInquirePos}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#c952ec]/40 bg-[#1B0C40]/75 px-5 py-2.5 text-sm font-semibold text-[#f2f1f3] shadow-[inset_0_1px_0_0_rgba(232,232,240,0.14)] backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#c952ec]/80 hover:bg-[#2A1462]/90 hover:text-white whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c952ec]"
+              className="inline-flex max-w-full min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[#c952ec]/40 bg-[#1B0C40]/75 px-4 py-2.5 text-center text-sm font-semibold text-[#f2f1f3] shadow-[inset_0_1px_0_0_rgba(232,232,240,0.14)] backdrop-blur-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-[#c952ec]/80 hover:bg-[#2A1462]/90 hover:text-white whitespace-normal min-[375px]:px-5 min-[375px]:whitespace-nowrap cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c952ec]"
             >
               <span>Request POS Access</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -255,17 +255,18 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
         {/* Top Asymmetric Product Spotlight */}
         <RevealBlock delay={0.06} className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
           {/* Luminous Brand Violet-Indigo Product Card with Subtle Warm Champagne Highlights */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[#A78BFA]/45 bg-gradient-to-br from-[#4F46E5] via-[#6D28D9] to-[#5B21B6] p-6 text-white shadow-[0_24px_56px_-22px_rgba(124,58,237,0.45)] sm:p-8 lg:col-span-5">
-            <div>
-              <div className="flex items-center justify-between gap-3 border-b border-white/20 pb-5">
-                <div className="flex items-center gap-3 bg-transparent">
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-[#A78BFA]/45 bg-gradient-to-br from-[#4F46E5] via-[#6D28D9] to-[#5B21B6] p-5 text-white shadow-[0_24px_56px_-22px_rgba(124,58,237,0.45)] sm:p-8 lg:col-span-5">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-white/20 pb-5">
+                <div className="flex min-w-0 items-center gap-3 bg-transparent">
                   <SynoracleBrandLockup
                     size="compact"
                     animateLetters
                     accent="violet"
+                    shadow
                   />
                 </div>
-                <span className="font-mono-tabular text-xs font-semibold text-[#F6DFB8]">
+                <span className="font-mono-tabular shrink-0 text-xs font-semibold text-[#F6DFB8]">
                   {latestRelease ? `Release ${latestRelease.version}` : 'POS Suite'}
                 </span>
               </div>
@@ -333,12 +334,12 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
           </div>
 
           {/* Bright Lavender-White Interactive POS Capability Panel */}
-          <div className="flex flex-col justify-between rounded-3xl border border-[#DDD7F4] bg-white/95 p-6 shadow-[0_20px_48px_-26px_rgba(124,58,237,0.18)] sm:p-8 lg:col-span-7">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between rounded-3xl border border-[#DDD7F4] bg-white/95 p-5 shadow-[0_20px_48px_-26px_rgba(124,58,237,0.18)] sm:p-8 lg:col-span-7">
+            <div className="min-w-0">
               <div
                 role="tablist"
                 aria-label="Synoracle POS capabilities"
-                className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap"
+                className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto pb-2 sm:flex-wrap"
               >
                 {POS_CAPABILITIES.map((cat) => {
                   const selected = cat.id === activeCategory.id;
@@ -460,11 +461,11 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
               : 'bg-white/90 text-[#6D28D9] border-[#DCD3FA]';
 
             return (
-              <ScrollStaggerItem key={item.id} className={spanClass}>
+              <ScrollStaggerItem key={item.id} className={`${spanClass} min-w-0`}>
                 <button
                   type="button"
                   onClick={() => setActiveId(item.id)}
-                  className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-6 text-left text-[#120D2A] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${surfaceClass}`}
+                  className={`group flex h-full w-full min-w-0 flex-col justify-between rounded-2xl border p-5 text-left text-[#120D2A] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] ${surfaceClass}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">

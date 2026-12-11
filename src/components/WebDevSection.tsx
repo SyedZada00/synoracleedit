@@ -63,7 +63,7 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <RevealBlock className="lg:col-span-7">
+          <RevealBlock className="min-w-0 lg:col-span-7">
             <p className="text-xs font-semibold tracking-wide text-[#4F46E5] sm:text-sm">
               Website Development <span aria-hidden="true" className="text-[#7C3AED]">·</span> Web Platforms
             </p>
@@ -79,11 +79,11 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
             </p>
           </RevealBlock>
 
-          <RevealBlock delay={0.06} className="flex lg:col-span-5 lg:justify-end">
+          <RevealBlock delay={0.06} className="flex min-w-0 lg:col-span-5 lg:justify-end">
             <button
               type="button"
               onClick={onInquireWeb}
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(79,70,229,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]"
+              className="inline-flex max-w-full min-h-[46px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] px-5 py-3 text-center text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(79,70,229,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 cursor-pointer whitespace-normal min-[375px]:px-6 min-[375px]:whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F46E5]"
             >
               <span>Discuss Your Website</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
 
         {/* Mixed Blue-Periwinkle Card Hierarchy + Multi-Viewport Responsive Architecture Preview */}
         <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
-          <ScrollStaggerGroup className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+          <ScrollStaggerGroup className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-8">
             {WEB_CAPABILITIES.map((item) => {
               const Icon = item.icon;
               const isPeriwinkleIndigo = item.variant === 'periwinkle-indigo';
@@ -119,9 +119,9 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
                   : 'bg-[#EEF0FC] border-[#C5C9F5] text-[#7C3AED]';
 
               return (
-                <ScrollStaggerItem key={item.id} className="h-full">
+                <ScrollStaggerItem key={item.id} className="h-full min-w-0">
                   <article
-                    className={`flex h-full flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardStyle}`}
+                    className={`flex h-full flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 sm:p-6 ${cardStyle}`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
@@ -151,8 +151,8 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
           </ScrollStaggerGroup>
 
           {/* Architectural Multi-Viewport Web Showcase Panel */}
-          <RevealBlock delay={0.08} className="lg:col-span-4">
-            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#C5C9F5] bg-white/95 p-6 shadow-[0_20px_48px_-24px_rgba(79,70,229,0.2)] sm:p-7">
+          <RevealBlock delay={0.08} className="min-w-0 lg:col-span-4">
+            <div className="flex h-full flex-col justify-between rounded-3xl border border-[#C5C9F5] bg-white/95 p-5 shadow-[0_20px_48px_-24px_rgba(79,70,229,0.2)] sm:p-7">
               <div>
                 <p className="text-xs font-semibold text-[#4F46E5]">
                   Multi-Screen Web Architecture
@@ -166,8 +166,8 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
                 </p>
 
                 {/* Crisp Pure-CSS Browser + Mobile Layout Illustration (Soft Periwinkle / Indigo / Platinum) */}
-                <div className="mt-6 rounded-2xl border border-[#C5C9F5] bg-[#F1F2FC] p-4">
-                  <div className="flex items-center justify-between border-b border-[#C5C9F5] pb-2.5 text-[11px] font-mono-tabular text-[#4A4572]">
+                <div className="mt-6 rounded-2xl border border-[#C5C9F5] bg-[#F1F2FC] p-3.5 sm:p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5C9F5] pb-2.5 text-[11px] font-mono-tabular text-[#4A4572]">
                     <span>synoracle.web.build</span>
                     <span className="font-semibold text-[#4F46E5]">Responsive Grid</span>
                   </div>

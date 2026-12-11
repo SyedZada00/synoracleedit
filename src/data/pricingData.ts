@@ -8,7 +8,7 @@ import {
   WhySynoracleItem,
 } from '../types/subscription';
 
-export const YEARLY_DISCOUNT_PERCENT = 0;
+export const YEARLY_DISCOUNT_PERCENT = 10;
 
 // Installation charge is separate from the monthly subscription.
 type PricingPlan = PlanTier & {
@@ -24,9 +24,9 @@ export const PLAN_TIERS: PricingPlan[] = [
 
     monthlyPrice: 3000,
     installationCharge: 4000,
-    yearlyMonthlyEquivalent: null,
-    yearlyTotal: null,
-    annualSavingsAmount: null,
+    yearlyMonthlyEquivalent: 2700,
+    yearlyTotal: 32400,
+    annualSavingsAmount: 3600,
 
     limits: {
       users: '1 manager account',
@@ -54,9 +54,9 @@ export const PLAN_TIERS: PricingPlan[] = [
 
     monthlyPrice: 6000,
     installationCharge: 5000,
-    yearlyMonthlyEquivalent: null,
-    yearlyTotal: null,
-    annualSavingsAmount: null,
+    yearlyMonthlyEquivalent: 5400,
+    yearlyTotal: 64800,
+    annualSavingsAmount: 7200,
 
     highlighted: true,
     highlightLabel: 'Recommended',
@@ -214,10 +214,10 @@ export const WHY_SYNORACLE_ITEMS: WhySynoracleItem[] = [
   {
     id: 'transparent-billing',
     title: 'Transparent Pricing',
-    metric: 'Monthly',
-    metricContext: 'Subscription billing',
+    metric: 'Monthly & Yearly',
+    metricContext: '10% off yearly billing',
     description:
-      'View your monthly subscription and one-time installation charges separately.',
+      'View your monthly or yearly subscription and one-time installation charges separately.',
     span: 'standard',
   },
   {
@@ -266,7 +266,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'billing-cycles',
     question: 'How much does each POS package cost?',
     answer:
-      'Silver costs Rs. 3,000 per month with a one-time installation charge of Rs. 4,000. Gold costs Rs. 6,000 per month with a one-time installation charge of Rs. 5,000.',
+      'Silver costs Rs. 3,000/month or Rs. 32,400/year (10% off Rs. 36,000) plus a one-time installation charge of Rs. 4,000. Gold costs Rs. 6,000/month or Rs. 64,800/year (10% off Rs. 72,000) plus a one-time installation charge of Rs. 5,000.',
   },
   {
     id: 'installation',

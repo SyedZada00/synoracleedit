@@ -149,9 +149,9 @@ export function IndustriesWhySection({
             {INDUSTRY_CARDS.map((card) => {
               const Icon = card.icon;
               return (
-                <ScrollStaggerItem key={card.id} className="h-full">
+                <ScrollStaggerItem key={card.id} className="h-full min-w-0">
                   <article
-                    className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-[0_14px_30px_-24px_rgba(15,23,42,0.2)] transition-all duration-200 hover:-translate-y-0.5 ${card.cardClass}`}
+                    className={`flex h-full flex-col justify-between rounded-2xl border p-5 shadow-[0_14px_30px_-24px_rgba(15,23,42,0.2)] transition-all duration-200 hover:-translate-y-0.5 sm:p-6 ${card.cardClass}`}
                   >
                     <div>
                       <div className="flex items-center justify-between gap-3">
@@ -188,7 +188,7 @@ export function IndustriesWhySection({
       >
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <RevealBlock className="lg:col-span-5">
+            <RevealBlock className="min-w-0 lg:col-span-5">
               <p className="text-xs font-semibold tracking-wide text-[#C4B5FD] sm:text-sm">
                 Why Synoracle
               </p>
@@ -202,11 +202,11 @@ export function IndustriesWhySection({
                 technology partner.
               </p>
 
-              <div className="mt-7 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <MagneticButton
                   variant="primary"
                   onClick={() => onNavigate('/about')}
-                  className="min-h-[44px]"
+                  className="min-h-[44px] w-full sm:w-auto"
                 >
                   <Compass className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>About Synoracle</span>
@@ -214,7 +214,7 @@ export function IndustriesWhySection({
                 <MagneticButton
                   variant="secondary"
                   onClick={onInquireProject}
-                  className="min-h-[44px]"
+                  className="min-h-[44px] w-full sm:w-auto"
                 >
                   <span>Work With Us</span>
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -233,7 +233,7 @@ export function IndustriesWhySection({
               </div>
             </RevealBlock>
 
-            <ScrollStaggerGroup className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            <ScrollStaggerGroup className="grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-7">
               {WHY_STRENGTHS.map((item) => {
                 const isFeatured = item.variant === 'featured-violet';
                 const isPlatinumDark = item.variant === 'platinum-dark';
@@ -248,9 +248,9 @@ export function IndustriesWhySection({
                 const bodyClass = isFeatured ? 'text-violet-50/90' : 'text-[#E8E8F0]/80';
 
                 return (
-                  <ScrollStaggerItem key={item.id} className="h-full">
+                  <ScrollStaggerItem key={item.id} className="h-full min-w-0">
                     <article
-                      className={`flex h-full flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardClass}`}
+                      className={`flex h-full flex-col justify-between rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 sm:p-6 ${cardClass}`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">

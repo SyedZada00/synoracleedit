@@ -119,7 +119,7 @@ interface TiltCard3DProps {
 export function TiltCard3D({ children, className = '' }: TiltCard3DProps) {
   return (
     <div
-      className={`transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:-translate-y-0.5 ${className}`}
+      className={`w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hover:-translate-y-0.5 ${className}`}
     >
       {children}
     </div>

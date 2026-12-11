@@ -215,9 +215,9 @@ export const CATEGORIZED_FAQS: CategorizedFaqItem[] = [
   {
     id: 'billing-cycles',
     category: 'Billing & Plans',
-    question: 'How do Monthly and Yearly subscription plans work?',
+    question: 'How much do the Synoracle POS subscription packages cost?',
     answer:
-      'Subscribe month-to-month or choose Yearly billing for an automatic 15% discount. Both include managed hosting, updates, and automated backups.',
+      'Silver costs Rs. 3,000/month or Rs. 32,400/year (10% off Rs. 36,000) plus a Rs. 4,000 one-time installation charge. Gold costs Rs. 6,000/month or Rs. 64,800/year (10% off Rs. 72,000) plus a Rs. 5,000 one-time installation charge. Installation charges are the same for both billing options.',
   },
   {
     id: 'no-lifetime',
