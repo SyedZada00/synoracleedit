@@ -12,7 +12,13 @@ interface AboutPageProps { onNavigate: (path: AppRoute) => void; }
 
 export function AboutPage({ onNavigate }: AboutPageProps) {
   const heroRef = useRef<HTMLElement | null>(null);
+  const storyRef = useRef<HTMLElement | null>(null);
+  const whyRef = useRef<HTMLElement | null>(null);
+  const ctaRef = useRef<HTMLElement | null>(null);
   useGlobeViewportZone('about-hero', heroRef);
+  useGlobeViewportZone('about-story', storyRef);
+  useGlobeViewportZone('about-why', whyRef);
+  useGlobeViewportZone('about-cta', ctaRef);
 
   return (
     <div className="relative overflow-x-clip">
@@ -85,7 +91,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="border-b border-violet-500/15 bg-[#080711]/90 py-16 lg:py-20">
+      <section ref={storyRef} className="border-b border-violet-500/15 bg-[#080711]/90 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealBlock className="max-w-2xl"><p className="text-sm font-medium text-[#c952ec]">Our Story</p><h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl [text-wrap:balance]">Built from real operational bottlenecks</h2></RevealBlock>
           <div className="relative mt-10">
@@ -167,7 +173,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="border-b border-violet-500/15 bg-[#080711]/86 py-16 lg:py-20">
+      <section ref={whyRef} className="border-b border-violet-500/15 bg-[#080711]/86 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <RevealBlock className="min-w-0 lg:col-span-5">
@@ -227,7 +233,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section ref={ctaRef} className="py-16 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <RevealBlock>
             <div className="rounded-3xl border border-[#c952ec]/40 bg-gradient-to-br from-[#160543] via-[#210D59] to-[#120D28] p-6 text-center shadow-[0_26px_64px_-22px_rgba(167,46,240,0.45)] sm:p-12">

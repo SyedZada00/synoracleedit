@@ -30,17 +30,28 @@ type QualityTier = 'high' | 'balanced' | 'low';
 const SYN_PALETTE_HEX = ['#4f46e5', '#6366f1', '#7c3aed', '#8b5cf6', '#a78bfa', '#00c896'];
 const STORY_STAGE_ACCENTS = ['#4f46e5', '#00c896', '#3b82f6', '#f59e0b', '#7c3aed'];
 
+const STORY_STAGE_COLOR_OBJS = STORY_STAGE_ACCENTS.map((hex) => new Color(hex));
+
+let cachedSoftwareGl: boolean | null = null;
 function detectSoftwareWebGL(): boolean {
+  if (cachedSoftwareGl !== null) return cachedSoftwareGl;
   try {
     const probeCanvas = document.createElement('canvas');
     const gl = probeCanvas.getContext('webgl2') || probeCanvas.getContext('webgl');
-    if (!gl) return true;
+    if (!gl) {
+      cachedSoftwareGl = true;
+      return true;
+    }
     const ext = gl.getExtension('WEBGL_debug_renderer_info');
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param) || '');
     gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-  } catch { return true; }
+    cachedSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+    return cachedSoftwareGl;
+  } catch {
+    cachedSoftwareGl = true;
+    return true;
+  }
 }
 
 function resolveQualityTier(isSoftwareGl: boolean, isMobileViewport: boolean): QualityTier {
@@ -100,7 +111,8 @@ export function mountNeuralCoreScene(
   const renderer = new WebGLRenderer({ antialias: tier !== 'low', alpha: false, powerPreference: tier === 'low' ? 'default' : 'high-performance', preserveDrawingBuffer: false });
   renderer.outputColorSpace = SRGBColorSpace; renderer.toneMapping = ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
   const baseDpr = resolvePixelRatio(tier, cachedIsMobile, false); renderer.setPixelRatio(baseDpr); renderer.setSize(cachedWidth, cachedHeight);
-  renderer.shadowMap.enabled = false; renderer.domElement.style.display = 'block'; renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  renderer.shadowMap.enabled = false; renderer.domElement.setAttribute('data-webgl-canvas', 'true');
+  renderer.domElement.style.display = 'block'; renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
   container.appendChild(renderer.domElement);
 
   const scene = new Scene(); scene.background = new Color('#080711'); scene.fog = new FogExp2('#080711', 0.042);
@@ -362,26 +374,44 @@ export function mountNeuralCoreScene(
   let currentCamX = initialPreset.cameraTargetX, currentCamY = initialPreset.cameraTargetY, currentCamDist = initialPreset.cameraDistance;
   let emaFrameMs = cachedIsMobile ? 33 : 16.6, slowFrameStreak = 0;
 
+  const presetAccentColor = new Color(initialPreset.accentColor);
+  const presetEmissiveColor = new Color(initialPreset.emissiveColor);
+  let lastAccentHex = initialPreset.accentColor;
+  let lastEmissiveHex = initialPreset.emissiveColor;
+
+  if (!isSoftwareGl) {
+    renderer.compile(scene, camera);
+  }
+
+  let resizeRafId = 0;
   const updateScrollBounds = () => { cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); lastScrollY = window.scrollY; scrollProgress = Math.min(1, Math.max(0, lastScrollY / cachedMaxScroll)); };
   const handlePointerMove = (e: PointerEvent) => { if (e.pointerType === 'touch' || cachedWidth <= 0 || cachedHeight <= 0) return; pointerX = (e.clientX / cachedWidth) * 2 - 1; pointerY = -((e.clientY / cachedHeight) * 2 - 1); pointerHoverStrength = 1; lastPointerMoveAt = performance.now(); };
   const handlePointerLeave = () => { pointerHoverStrength = 0; };
   const handleScroll = () => { const nextY = window.scrollY; const delta = Math.abs(nextY - lastScrollY); lastScrollY = nextY; scrollProgress = Math.min(1, Math.max(0, nextY / cachedMaxScroll)); scrollVelocity = Math.min(1.4, scrollVelocity + delta * 0.002); };
-  const handleResize = () => { cachedWidth = container.clientWidth || window.innerWidth; cachedHeight = container.clientHeight || window.innerHeight; cachedIsMobile = cachedWidth < 768; cachedIsNarrow = cachedWidth < 1024; camera.aspect = cachedWidth / cachedHeight; camera.updateProjectionMatrix(); const nextDpr = resolvePixelRatio(tier, cachedIsMobile, adaptiveSteppedDown); renderer.setSize(cachedWidth, cachedHeight); renderer.setPixelRatio(nextDpr); globeUniforms.uPixelRatio.value = nextDpr; updateScrollBounds(); };
+  const applyResize = () => {
+    resizeRafId = 0;
+    if (disposed) return;
+    cachedWidth = container.clientWidth || window.innerWidth; cachedHeight = container.clientHeight || window.innerHeight;
+    cachedIsMobile = cachedWidth < 768; cachedIsNarrow = cachedWidth < 1024;
+    camera.aspect = cachedWidth / cachedHeight; camera.updateProjectionMatrix();
+    const nextDpr = resolvePixelRatio(tier, cachedIsMobile, adaptiveSteppedDown);
+    renderer.setSize(cachedWidth, cachedHeight); renderer.setPixelRatio(nextDpr); globeUniforms.uPixelRatio.value = nextDpr;
+    updateScrollBounds();
+  };
+  const handleResize = () => { if (resizeRafId === 0) resizeRafId = requestAnimationFrame(applyResize); };
   const handleLost = (e: Event) => { e.preventDefault(); onContextLost?.(); };
   const handleRestored = () => { onContextRestored?.(); };
 
   if (hasFinePointer) { window.addEventListener('pointermove', handlePointerMove, { passive: true }); window.addEventListener('pointerleave', handlePointerLeave, { passive: true }); }
-  window.addEventListener('scroll', handleScroll, { passive: true }); window.addEventListener('resize', handleResize);
+  window.addEventListener('scroll', handleScroll, { passive: true }); window.addEventListener('resize', handleResize, { passive: true });
   renderer.domElement.addEventListener('webglcontextlost', handleLost); renderer.domElement.addEventListener('webglcontextrestored', handleRestored);
 
-  // 🚨 REMOVED ResizeObserver: It was causing 40ms forced reflow!
-  
   let disposed = false, frameId = 0, timeoutId = 0, lastTime = performance.now(), hasRenderedOnce = false, elapsed = 0;
   const canRenderNow = () => !disposed && !document.hidden && viewportActive;
   const scheduleNextFrame = () => { if (!canRenderNow()) return; if (prefersReducedMotion && isSoftwareGl) return; if (isSoftwareGl) { afterDraw(() => stepFrame(performance.now())); } else { frameId = requestAnimationFrame(stepFrame); } };
   function afterDraw(cb: () => void) { const gl = renderer.getContext() as WebGL2RenderingContext; if (typeof gl.fenceSync === 'function') { const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); const poll = () => { if (!canRenderNow()) return; const status = sync ? gl.getSyncParameter(sync, gl.SYNC_STATUS) : gl.SIGNALED; if (status === gl.UNSIGNALED) timeoutId = window.setTimeout(poll, 6); else { if (sync) gl.deleteSync(sync); timeoutId = window.setTimeout(cb, 85); } }; timeoutId = window.setTimeout(poll, 6); } else { timeoutId = window.setTimeout(cb, 95); } }
   const startOrResumeLoop = () => { if (!canRenderNow()) return; if (frameId === 0 && timeoutId === 0) { lastTime = performance.now(); hasRenderedOnce = false; frameId = requestAnimationFrame(stepFrame); } };
-  const pauseLoop = () => { cancelAnimationFrame(frameId); clearTimeout(timeoutId); frameId = 0; timeoutId = 0; };
+  const pauseLoop = () => { cancelAnimationFrame(frameId); clearTimeout(timeoutId); frameId = 0; timeoutId = 0; scrollVelocity = 0; };
 
   function stepFrame(now: number) {
     frameId = 0; if (!canRenderNow()) return;
@@ -394,8 +424,12 @@ export function mountNeuralCoreScene(
     currentScroll = MathUtils.damp(currentScroll, scrollProgress, 5.2, dt); scrollVelocity = MathUtils.damp(scrollVelocity, 0, 5.5, dt);
     const storyBoost = storyProgress > 0.01 ? 0.16 + storyStageIndex * 0.04 : 0; const targetSpeed = activePreset.rotationSpeed + activeEnergy * 0.38 + storyBoost + scrollVelocity * 0.55 * motionFactor; currentRotSpeed = MathUtils.damp(currentRotSpeed, targetSpeed, 4.2, dt); currentSpread = MathUtils.damp(currentSpread, activePreset.morphSpread + Math.min(0.22, scrollVelocity * 0.22 * motionFactor), 3.8, dt);
     const mobileOffset = cachedIsNarrow ? 0 : activePreset.cameraTargetX; currentCamX = MathUtils.damp(currentCamX, mobileOffset, 3.6, dt); currentCamY = MathUtils.damp(currentCamY, activePreset.cameraTargetY, 3.6, dt); currentCamDist = MathUtils.damp(currentCamDist, activePreset.cameraDistance, 3.6, dt);
-    const stageAccentHex = activePreset.route === '/' && storyProgress > 0.05 ? STORY_STAGE_ACCENTS[storyStageIndex % STORY_STAGE_ACCENTS.length] : activePreset.accentColor;
-    _targetAccentColor.set(stageAccentHex); _targetEmissiveColor.set(activePreset.emissiveColor); const colorAlpha = 1 - Math.exp(-3.5 * dt);
+    const useStoryColor = activePreset.route === '/' && storyProgress > 0.05;
+    if (activePreset.accentColor !== lastAccentHex) { lastAccentHex = activePreset.accentColor; presetAccentColor.set(lastAccentHex); }
+    if (activePreset.emissiveColor !== lastEmissiveHex) { lastEmissiveHex = activePreset.emissiveColor; presetEmissiveColor.set(lastEmissiveHex); }
+    _targetAccentColor.copy(useStoryColor ? STORY_STAGE_COLOR_OBJS[storyStageIndex % STORY_STAGE_COLOR_OBJS.length] : presetAccentColor);
+    _targetEmissiveColor.copy(presetEmissiveColor);
+    const colorAlpha = 1 - Math.exp(-3.5 * dt);
     globeUniforms.uAccentColor.value.lerp(_targetAccentColor, colorAlpha); globeUniforms.uEmissiveColor.value.lerp(_targetEmissiveColor, colorAlpha); globeUniforms.uTime.value = elapsed; globeUniforms.uSpread.value = currentSpread; globeUniforms.uEnergy.value = MathUtils.damp(globeUniforms.uEnergy.value, activeEnergy + storyBoost, 4.5, dt); ring2Mat.color.lerp(_targetAccentColor, colorAlpha);
     const scrollArcX = Math.sin(currentScroll * Math.PI * 1.2) * 0.35 * motionFactor; const targetGroupX = cachedIsNarrow ? 0 : currentCamX - scrollArcX; const targetGroupY = (cachedIsNarrow ? 0.45 : currentCamY) + Math.sin(elapsed * 0.85) * 0.08 - Math.sin(currentScroll * Math.PI) * 0.22 * motionFactor; const isVeryNarrow = cachedWidth < 400; const isShortLandscape = cachedHeight < 460; const targetScale = isShortLandscape ? 0.54 : isVeryNarrow ? 0.56 : cachedIsNarrow ? 0.68 : activePreset.route === '/' ? 1.0 : 0.82;
     globeGroup.scale.setScalar(MathUtils.damp(globeGroup.scale.x, targetScale, 4.2, dt)); globeGroup.position.x = MathUtils.damp(globeGroup.position.x, targetGroupX, 4.2, dt); globeGroup.position.y = MathUtils.damp(globeGroup.position.y, targetGroupY, 4.2, dt);
@@ -405,7 +439,7 @@ export function mountNeuralCoreScene(
     coreAura.position.x = globeGroup.position.x; coreAura.position.y = globeGroup.position.y; auraMat.opacity = 0.52 + Math.sin(elapsed * 1.2) * 0.07;
     if (dustField) { dustField.rotation.y = elapsed * 0.025 + smoothPointerX * 0.06 + currentScroll * 0.25; dustField.rotation.x = smoothPointerY * 0.04; dustField.position.y = currentScroll * 0.9 * motionFactor; }
     camera.position.x = MathUtils.damp(camera.position.x, smoothPointerX * 0.32, 3.4, dt); camera.position.y = MathUtils.damp(camera.position.y, smoothPointerY * 0.22 - currentScroll * 0.45 * motionFactor, 3.4, dt); camera.position.z = MathUtils.damp(camera.position.z, currentCamDist - Math.sin(currentScroll * Math.PI) * 0.55 * motionFactor, 3.4, dt); camera.lookAt(0, -currentScroll * 0.18 * motionFactor, 0);
-    if (globeUniforms.uPointerActive.value > 0.01) { _pointerNdc.set(smoothPointerX, smoothPointerY); _raycaster.setFromCamera(_pointerNdc, camera); globeGroup.updateMatrixWorld(); _sphereCenterWorld.copy(globeGroup.position); _raySphere.center.copy(_sphereCenterWorld); _raySphere.radius = GLOBE_RADIUS * globeGroup.scale.x * 1.28; if (_raycaster.ray.intersectSphere(_raySphere, _localHit)) { _invGroupMatrix.copy(nanoPoints.matrixWorld).invert(); _localHit.applyMatrix4(_invGroupMatrix).normalize(); globeUniforms.uPointerLocal.value.lerp(_localHit, 0.35); } }
+    if (globeUniforms.uPointerActive.value > 0.02) { _pointerNdc.set(smoothPointerX, smoothPointerY); camera.updateMatrixWorld(); _raycaster.setFromCamera(_pointerNdc, camera); nanoPoints.updateWorldMatrix(true, false); _sphereCenterWorld.copy(globeGroup.position); _raySphere.center.copy(_sphereCenterWorld); _raySphere.radius = GLOBE_RADIUS * globeGroup.scale.x * 1.28; if (_raycaster.ray.intersectSphere(_raySphere, _localHit)) { _invGroupMatrix.copy(nanoPoints.matrixWorld).invert(); _localHit.applyMatrix4(_invGroupMatrix).normalize(); globeUniforms.uPointerLocal.value.lerp(_localHit, 0.35); } }
     renderer.render(scene, camera); scheduleNextFrame();
   }
 
@@ -420,7 +454,7 @@ export function mountNeuralCoreScene(
     applyTouchImpulse(impulse: GlobeTouchImpulse) { isTouchDragging = impulse.isDragging; if (impulse.isDragging) { touchDragAngleY += impulse.dx * 0.0085; touchDragAngleX = MathUtils.clamp(touchDragAngleX + impulse.dy * 0.006, -0.65, 0.65); touchVelY = MathUtils.clamp(impulse.dx * 0.14, -4.5, 4.5); touchVelX = MathUtils.clamp(impulse.dy * 0.09, -2.5, 2.5); pointerHoverStrength = 0.85; lastPointerMoveAt = performance.now(); } },
     setViewportActive(active: boolean) { if (viewportActive === active) return; viewportActive = active; if (active) startOrResumeLoop(); else pauseLoop(); },
     dispose() {
-      disposed = true; pauseLoop(); document.removeEventListener('visibilitychange', handleVisibilityChange);
+      disposed = true; cancelAnimationFrame(resizeRafId); pauseLoop(); document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (hasFinePointer) { window.removeEventListener('pointermove', handlePointerMove); window.removeEventListener('pointerleave', handlePointerLeave); }
       window.removeEventListener('scroll', handleScroll); window.removeEventListener('resize', handleResize);
       renderer.domElement.removeEventListener('webglcontextlost', handleLost); renderer.domElement.removeEventListener('webglcontextrestored', handleRestored);

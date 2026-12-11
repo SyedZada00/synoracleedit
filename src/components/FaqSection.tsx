@@ -1,13 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useGlobeViewportZone } from '../context/SceneContext';
 import { FAQ_ITEMS } from '../data/pricingData';
 import { RevealBlock } from './MotionPrimitives';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState<string>(FAQ_ITEMS[0].id);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useGlobeViewportZone('faq-section', sectionRef);
 
   return (
-    <section id="faq" className="border-t border-violet-500/15 bg-[#080711]/92 py-16 lg:py-24">
+    <section ref={sectionRef} id="faq" className="border-t border-violet-500/15 bg-[#080711]/92 py-16 lg:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="text-center">
           <p className="text-sm font-medium text-[#F6DFB8]">Frequently Asked Questions</p>

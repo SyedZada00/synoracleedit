@@ -5,22 +5,11 @@ import path from 'path';
 import { defineConfig } from 'vite';
 
 export default defineConfig(() => {
+  const rootDir = import.meta.dirname;
   return {
     plugins: [
       react(),
       tailwindcss(),
-      {
-        name: 'preload-critical-fonts',
-        transformIndexHtml(html: string) {
-          return html.replace(
-            '</head>',
-            `  <link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-</head>`
-          );
-        },
-      },
       {
         name: 'inline-css',
         apply: 'build',
@@ -57,8 +46,8 @@ export default defineConfig(() => {
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) return;
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
@@ -67,7 +56,7 @@ export default defineConfig(() => {
       },
     ],
     resolve: {
-      alias: { '@': path.resolve(__dirname, '.') },
+      alias: { '@': path.resolve(rootDir, '.') },
     },
     build: {
       target: 'es2020',

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Check, ArrowRight, Sparkles, Layers, ShieldCheck } from 'lucide-react';
 import { PLAN_TIERS, YEARLY_DISCOUNT_PERCENT } from '../data/pricingData';
+import { useGlobeViewportZone } from '../context/SceneContext';
 import { BillingCycle, PlanId, PlanTier } from '../types/subscription';
 import { TiltCard3D, RevealBlock, useIsMobileViewport } from './MotionPrimitives';
 
@@ -32,18 +33,28 @@ function createGlowSprite(coreColor: string, haloColor: string, dim = 28): HTMLC
   return sprite;
 }
 
-function createCardEmber(width: number, height: number, initial = false): CardEmber {
+function resetCardEmber(p: CardEmber, width: number, height: number, initial = false): CardEmber {
   const roll = Math.random(); let kind: CardEmber['kind'] = 'ash';
   if (roll > 0.85) kind = 'glow'; else if (roll > 0.56) kind = 'cyan'; else if (roll > 0.3) kind = 'blue';
   const angle = Math.random() * Math.PI * 2; const speed = 0.16 + Math.random() * 0.28; const maxLife = 160 + Math.random() * 180;
-  return { x: Math.random() * width, y: Math.random() * height, vx: Math.cos(angle) * speed * 0.85, vy: Math.sin(angle) * speed * 0.65 - 0.15, size: kind === 'glow' ? 14 + Math.random() * 6 : 8 + Math.random() * 6, alpha: initial ? Math.random() * 0.45 : 0, maxAlpha: kind === 'glow' ? 0.82 : kind === 'ash' ? 0.42 : 0.65, life: initial ? Math.random() * maxLife : 0, maxLife, kind, phase: Math.random() * Math.PI * 2, phaseSpeed: 0.014 + Math.random() * 0.02 };
+  p.x = Math.random() * width; p.y = Math.random() * height;
+  p.vx = Math.cos(angle) * speed * 0.85; p.vy = Math.sin(angle) * speed * 0.65 - 0.15;
+  p.size = kind === 'glow' ? 14 + Math.random() * 6 : 8 + Math.random() * 6;
+  p.alpha = initial ? Math.random() * 0.45 : 0;
+  p.maxAlpha = kind === 'glow' ? 0.82 : kind === 'ash' ? 0.42 : 0.65;
+  p.life = initial ? Math.random() * maxLife : 0; p.maxLife = maxLife; p.kind = kind;
+  p.phase = Math.random() * Math.PI * 2; p.phaseSpeed = 0.014 + Math.random() * 0.02;
+  return p;
 }
 
 export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPlan, onContactSales }: PricingSectionProps) {
   const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isMobile = useIsMobileViewport();
+  const sectionRef = useRef<HTMLElement | null>(null);
   const gridWrapperRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useGlobeViewportZone('pricing-cards', sectionRef);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -51,8 +62,8 @@ export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPla
     if (!canvas || !wrapper) return;
     const ctx = canvas.getContext('2d'); if (!ctx) return;
 
-    let frameId = 0; let isInView = true;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5);
+    let frameId = 0; let resizeRafId = 0; let isInView = true; let lastDrawTime = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.15 : 1.5);
     const padX = isMobile ? 0 : 40; const padY = isMobile ? 10 : 32;
     let width = Math.max(100, wrapper.offsetWidth + padX * 2); let height = Math.max(100, wrapper.offsetHeight + padY * 2);
 
@@ -63,51 +74,67 @@ export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPla
       glow: createGlowSprite('rgba(246, 223, 184, 1)', 'rgba(245, 158, 11, 0.45)', 34),
     };
 
-    const resize = () => {
-      if (!wrapper || !canvas) return;
-      width = Math.max(100, wrapper.offsetWidth + padX * 2); height = Math.max(100, wrapper.offsetHeight + padY * 2);
+    const applySize = (w: number, h: number) => {
+      if (!canvas) return;
+      width = Math.max(100, w + padX * 2); height = Math.max(100, h + padY * 2);
       canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
+    applySize(wrapper.offsetWidth, wrapper.offsetHeight);
 
-    const count = isMobile ? 10 : 24; const particles: CardEmber[] = Array.from({ length: count }, () => createCardEmber(width, height, true));
+    const count = isMobile ? 10 : 24;
+    const particles: CardEmber[] = Array.from({ length: count }, () =>
+      resetCardEmber({ x: 0, y: 0, vx: 0, vy: 0, size: 10, alpha: 0, maxAlpha: 0.5, life: 0, maxLife: 180, kind: 'ash', phase: 0, phaseSpeed: 0.02 }, width, height, true)
+    );
 
-    const tick = () => {
+    const tick = (now: number) => {
       frameId = 0; if (!isInView || document.hidden) return;
+      if (isMobile && lastDrawTime !== 0 && now - lastDrawTime < 30) {
+        frameId = requestAnimationFrame(tick); return;
+      }
+      lastDrawTime = now;
       ctx.clearRect(0, 0, width, height);
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i]; p.life += 1; p.phase += p.phaseSpeed; p.x += p.vx + Math.sin(p.phase) * 0.14; p.y += p.vy + Math.cos(p.phase * 0.85) * 0.09;
         const progress = p.life / p.maxLife;
         if (progress < 0.2) p.alpha = (progress / 0.2) * p.maxAlpha; else if (progress > 0.72) p.alpha = Math.max(0, ((1 - progress) / 0.28) * p.maxAlpha); else p.alpha = p.maxAlpha;
-        if (p.life >= p.maxLife || p.x < 0 || p.x > width || p.y < 0 || p.y > height) { particles[i] = createCardEmber(width, height, false); continue; }
+        if (p.life >= p.maxLife || p.x < 0 || p.x > width || p.y < 0 || p.y > height) { resetCardEmber(p, width, height, false); continue; }
         ctx.globalAlpha = p.alpha; const halfSize = p.size * 0.5; ctx.drawImage(sprites[p.kind], p.x - halfSize, p.y - halfSize, p.size, p.size);
       }
       ctx.globalAlpha = 1; frameId = requestAnimationFrame(tick);
     };
 
-    const startLoop = () => { if (frameId === 0 && isInView && !document.hidden) frameId = requestAnimationFrame(tick); };
+    const startLoop = () => { if (frameId === 0 && isInView && !document.hidden) { lastDrawTime = 0; frameId = requestAnimationFrame(tick); } };
     const stopLoop = () => { if (frameId !== 0) { cancelAnimationFrame(frameId); frameId = 0; } };
 
-    let io: IntersectionObserver | null = new IntersectionObserver((entries) => {
+    const io = new IntersectionObserver((entries) => {
       isInView = Boolean(entries[0]?.isIntersecting);
       if (isInView && !document.hidden) startLoop(); else stopLoop();
     }, { rootMargin: '120px' });
     io.observe(wrapper);
 
     const handleVisibility = () => { if (document.hidden) stopLoop(); else startLoop(); };
-    let ro: ResizeObserver | null = new ResizeObserver(resize); ro.observe(wrapper);
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect || resizeRafId !== 0) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = 0;
+        applySize(rect.width, rect.height);
+      });
+    });
+    ro.observe(wrapper);
 
     document.addEventListener('visibilitychange', handleVisibility); startLoop();
     return () => {
-      stopLoop(); io?.disconnect(); ro?.disconnect();
+      stopLoop(); if (resizeRafId !== 0) cancelAnimationFrame(resizeRafId);
+      io.disconnect(); ro.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
     };
   }, [isMobile, prefersReducedMotion]);
 
   return (
-    <section id="pricing" className="relative overflow-x-clip py-12 sm:py-16 lg:py-20">
+    <section id="pricing" ref={sectionRef} className="relative overflow-x-clip py-12 sm:py-16 lg:py-20">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="mx-auto max-w-3xl text-center">
           <h2 className="font-display text-[clamp(1.6rem,4.5vw,2.5rem)] font-bold tracking-tight text-white [text-wrap:balance]">Flexible plans for every growth stage</h2>

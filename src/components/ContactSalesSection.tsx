@@ -1,4 +1,4 @@
-import { useEffect, useState, FormEvent } from 'react';
+import { useEffect, useRef, useState, FormEvent } from 'react';
 import {
   CheckCircle2,
   Send,
@@ -12,6 +12,7 @@ import {
 import { PLAN_TIERS, YEARLY_DISCOUNT_PERCENT } from '../data/pricingData';
 import { getPlanAmount, subscriptionService } from '../services/subscriptionService';
 import { BillingCycle, PlanId } from '../types/subscription';
+import { useGlobeViewportZone } from '../context/SceneContext';
 import { MagneticButton } from './MagneticButton';
 import { RevealBlock } from './MotionPrimitives';
 
@@ -59,6 +60,8 @@ export function ContactSalesSection({
   onChangeTopic,
   sectionId = 'contact-sales',
 }: ContactSalesSectionProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useGlobeViewportZone(sectionId, sectionRef);
   const effectiveCycle = selectedCycle ?? defaultBillingCycle;
   const activePlan = selectedPlanId
     ? PLAN_TIERS.find((p) => p.id === selectedPlanId) ?? null
@@ -184,6 +187,7 @@ export function ContactSalesSection({
 
   return (
     <section
+      ref={sectionRef}
       id={sectionId}
       className="overflow-x-clip border-t border-violet-500/15 bg-[#080711]/90 py-14 lg:py-20"
     >

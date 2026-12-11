@@ -53,7 +53,7 @@ export function WebDevSection({ onInquireWeb }: WebDevSectionProps) {
     <section
       id="website-development"
       aria-label="Website Development Solutions"
-      className="relative overflow-x-clip border-b border-[#C5C9F5] bg-gradient-to-b from-[#F5F6FE] via-[#ECEEFC] to-[#E8E8F0] py-16 text-[#13102E] lg:py-24"
+      className="cv-auto relative overflow-x-clip border-b border-[#C5C9F5] bg-gradient-to-b from-[#F5F6FE] via-[#ECEEFC] to-[#E8E8F0] py-16 text-[#13102E] lg:py-24"
     >
       {/* Subtle reflective Periwinkle & Lavender Blue glow */}
       <div

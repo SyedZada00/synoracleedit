@@ -339,18 +339,6 @@
   animation: synLoaderAura 2.4s ease-in-out infinite;
 }
 
-.syn-logo-spark {
-  animation: synLoaderSpark 2.2s ease-in-out infinite;
-}
-
-.syn-logo-spark-delayed {
-  animation-delay: 0.65s;
-}
-
-.syn-logo-spark-alt {
-  animation-delay: 1.15s;
-}
-
 @keyframes synEmblemFloat {
   0%,
   100% {
@@ -366,8 +354,21 @@
   animation: synEmblemFloat 4.2s ease-in-out infinite;
 }
 
-.syn-page-enter {
-  animation: none !important;
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+}
+
+.accordion-content.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -377,7 +378,6 @@
 
   .syn-logo-loader-mark,
   .syn-logo-loader-aura,
-  .syn-logo-spark,
   .syn-emblem-float,
   .animate-fade-in,
   .animate-fade-slide-up,
@@ -387,6 +387,10 @@
   .hero-stage-enter,
   .hero-card-enter {
     animation: none !important;
+  }
+
+  .accordion-content {
+    transition: none !important;
   }
 
   .syn-btn-primary,

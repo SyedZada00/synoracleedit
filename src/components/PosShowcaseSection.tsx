@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BarChart3,
@@ -171,20 +171,48 @@ const VERIFIED_POS_EDITIONS = [
 export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSectionProps) {
   const [activeId, setActiveId] = useState<PosCapabilityCategory['id']>('sales');
   const [latestRelease, setLatestRelease] = useState<PosRelease | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let active = true;
-    fetchPosReleases()
-      .then((payload) => {
-        if (active && payload.releases[0]) {
-          setLatestRelease(payload.releases[0]);
+    let triggered = false;
+
+    const loadLatest = () => {
+      if (triggered) return;
+      triggered = true;
+      fetchPosReleases()
+        .then((payload) => {
+          if (active && payload.releases[0]) {
+            setLatestRelease(payload.releases[0]);
+          }
+        })
+        .catch(() => {
+          // Keep static verified edition details cleanly if release API is unavailable
+        });
+    };
+
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      loadLatest();
+      return () => {
+        active = false;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadLatest();
         }
-      })
-      .catch(() => {
-        // Keep static verified edition details cleanly if release API is unavailable
-      });
+      },
+      { rootMargin: '400px 0px' }
+    );
+    observer.observe(el);
+
     return () => {
       active = false;
+      observer.disconnect();
     };
   }, []);
 
@@ -194,6 +222,7 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
 
   return (
     <section
+      ref={sectionRef}
       id="synoracle-pos"
       aria-label="Synoracle POS Flagship Product"
       className="relative overflow-x-clip border-b border-[#DDD8F0] bg-[#160543] bg-[linear-gradient(180deg,#090616_0px,#160543_150px,#240E5C_310px,#5E45A8_470px,#EAE5FA_640px,#F5F3FC_800px,#E8E8F0_100%)] py-16 text-[#0D0821] lg:py-24"

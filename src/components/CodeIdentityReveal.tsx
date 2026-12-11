@@ -52,55 +52,67 @@ export function FallingCodeBackdrop({
     if (!ctx) return;
 
     let rafId = 0;
+    let resizeRafId = 0;
     let isInView = true;
     let width = Math.max(240, container.clientWidth);
     let height = Math.max(200, container.clientHeight);
-    const isSmall = window.innerWidth < 640;
-    const dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.5);
+    let isSmall = window.innerWidth < 640;
+    let dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.5);
     const [minAlpha, spanAlpha] = alphaRange;
 
-    const resize = () => {
-      if (!container || !canvas) return;
-      width = Math.max(240, container.clientWidth);
-      height = Math.max(200, container.clientHeight);
+    const applyCanvasSize = (nextW: number, nextH: number) => {
+      width = Math.max(240, nextW);
+      height = Math.max(200, nextH);
+      isSmall = window.innerWidth < 640;
+      dpr = Math.min(window.devicePixelRatio || 1, isSmall ? 1.25 : 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textBaseline = 'top';
+      ctx.font = `600 ${isSmall ? 9 : 10.5}px "JetBrains Mono", ui-monospace, monospace`;
     };
-    resize();
+    applyCanvasSize(width, height);
 
-    const makeGlyph = (startAtTop: boolean): RainGlyph => ({
-      x: 16 + Math.random() * Math.max(40, width - 32),
-      y: startAtTop ? -Math.random() * 70 : Math.random() * height,
-      speed: (0.55 + Math.random() * 1.15) * speedMultiplier,
-      text: tokens[Math.floor(Math.random() * tokens.length)],
-      alpha: minAlpha + Math.random() * spanAlpha,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: isSmall ? 9 : 10.5,
-    });
+    const resetGlyph = (g: RainGlyph, startAtTop: boolean) => {
+      g.x = 16 + Math.random() * Math.max(40, width - 32);
+      g.y = startAtTop ? -Math.random() * 70 : Math.random() * height;
+      g.speed = (0.55 + Math.random() * 1.15) * speedMultiplier;
+      g.text = tokens[Math.floor(Math.random() * tokens.length)];
+      g.alpha = minAlpha + Math.random() * spanAlpha;
+      g.color = colors[Math.floor(Math.random() * colors.length)];
+      g.size = isSmall ? 9 : 10.5;
+    };
 
     const glyphCount = isSmall ? mobileCount : desktopCount;
-    const glyphs: RainGlyph[] = Array.from({ length: glyphCount }, () => makeGlyph(false));
+    const glyphs: RainGlyph[] = Array.from({ length: glyphCount }, () => {
+      const g: RainGlyph = { x: 0, y: 0, speed: 1, text: tokens[0], alpha: minAlpha, color: colors[0], size: 10 };
+      resetGlyph(g, false);
+      return g;
+    });
     const startTime = performance.now();
+    let lastDrawTime = 0;
 
     const tick = (now: number) => {
       rafId = 0;
       if (!isInView || document.hidden) return;
+      if (isSmall && lastDrawTime !== 0 && now - lastDrawTime < 30) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+      lastDrawTime = now;
       const elapsed = now - startTime;
       const intensity = fadeAfterIntro ? (elapsed < 2400 ? 1 : 0.42) : 1;
       const speedFactor = fadeAfterIntro ? (elapsed < 2200 ? 1.25 : 0.72) : 0.78;
 
       ctx.clearRect(0, 0, width, height);
-      ctx.textBaseline = 'top';
-      ctx.font = `600 ${isSmall ? 9 : 10.5}px "JetBrains Mono", ui-monospace, monospace`;
 
       for (let i = 0; i < glyphs.length; i += 1) {
         const g = glyphs[i];
         g.y += g.speed * speedFactor;
         if (g.y > height + 16) {
-          glyphs[i] = makeGlyph(true);
+          resetGlyph(g, true);
           continue;
         }
         const edgeFade =
@@ -118,7 +130,10 @@ export function FallingCodeBackdrop({
     };
 
     const startLoop = () => {
-      if (rafId === 0 && isInView && !document.hidden) rafId = requestAnimationFrame(tick);
+      if (rafId === 0 && isInView && !document.hidden) {
+        lastDrawTime = 0;
+        rafId = requestAnimationFrame(tick);
+      }
     };
     const stopLoop = () => {
       if (rafId !== 0) {
@@ -141,7 +156,14 @@ export function FallingCodeBackdrop({
       if (document.hidden) stopLoop();
       else startLoop();
     };
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect;
+      if (!rect || resizeRafId !== 0) return;
+      resizeRafId = requestAnimationFrame(() => {
+        resizeRafId = 0;
+        applyCanvasSize(rect.width, rect.height);
+      });
+    });
     ro.observe(container);
 
     document.addEventListener('visibilitychange', handleVisibility);
@@ -149,6 +171,7 @@ export function FallingCodeBackdrop({
 
     return () => {
       stopLoop();
+      if (resizeRafId !== 0) cancelAnimationFrame(resizeRafId);
       io.disconnect();
       ro.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -173,9 +196,8 @@ export function CodeIdentityReveal() {
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(168,165,232,0.35)_1px,transparent_1px),linear-gradient(to_bottom,rgba(201,82,236,0.3)_1px,transparent_1px)] bg-[length:28px_28px] opacity-[0.08]"
       />
 
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-[#a72ef0]/25 pb-3 text-[11px]">
-        <span className="font-mono-tabular min-w-0 break-all text-[#DDA7FF] min-[360px]:break-normal">synoracle.identity // 0x4F46E5</span>
-        {!prefersReducedMotion && (
+      {!prefersReducedMotion && (
+        <div className="relative z-10 flex flex-wrap items-center justify-end gap-2 border-b border-[#a72ef0]/25 pb-3 text-[11px]">
           <button
             type="button"
             onClick={() => setSequenceKey((prev) => prev + 1)}
@@ -184,8 +206,8 @@ export function CodeIdentityReveal() {
             <RotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Replay Reveal</span>
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       <div
         key={sequenceKey}
@@ -198,8 +220,8 @@ export function CodeIdentityReveal() {
         {!prefersReducedMotion && (
           <div
             aria-hidden="true"
-            className="animate-[fadeIn_1.9s_ease-out_both] pointer-events-none absolute right-4 left-4 h-[2px] bg-gradient-to-r from-transparent via-[#DDA7FF] to-transparent shadow-[0_0_16px_rgba(201,82,236,0.75)]"
-            style={{ animationName: 'fadeSlideDown', top: '50%' }}
+            className="animate-fade-slide-down pointer-events-none absolute right-4 left-4 h-[2px] bg-gradient-to-r from-transparent via-[#DDA7FF] to-transparent shadow-[0_0_16px_rgba(201,82,236,0.75)]"
+            style={{ top: '50%' }}
           />
         )}
 

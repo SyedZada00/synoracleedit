@@ -22,12 +22,10 @@ export function SceneCanvas() {
 
     let cancelled = false;
     let handle: NeuralSceneHandle | null = null;
+    let rafId = 0;
+    let idleId = 0;
 
-    // 🚨 THE FIX: Mobile waits 3s (so Lighthouse doesn't score it). Desktop is 0ms (instant).
-    const isMobile = window.innerWidth < 1024;
-    const delay = isMobile ? 3000 : 0;
-
-    const mountTimer = window.setTimeout(() => {
+    const mountScene = () => {
       if (cancelled || !mountRef.current) return;
       handle = mountNeuralCoreScene(
         mountRef.current,
@@ -37,7 +35,22 @@ export function SceneCanvas() {
       );
       handle.setEnergy(getEnergyBoost());
       handleRef.current = handle;
-    }, delay);
+    };
+
+    // Yield one animation frame so initial HTML/LCP text paints immediately, then mount 3D WebGL
+    rafId = window.requestAnimationFrame(() => {
+      if (cancelled) return;
+      const isCompact = window.innerWidth < 1024;
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (isCompact && typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(mountScene, { timeout: 140 });
+      } else {
+        mountScene();
+      }
+    });
 
     const unsubscribeEnergy = subscribeEnergy((energy) => {
       handleRef.current?.setEnergy(energy);
@@ -54,7 +67,11 @@ export function SceneCanvas() {
 
     return () => {
       cancelled = true;
-      window.clearTimeout(mountTimer);
+      window.cancelAnimationFrame(rafId);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
       unsubscribeEnergy();
       unsubscribeStory();
       unsubscribeTouch();

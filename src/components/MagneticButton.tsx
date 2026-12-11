@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useScene } from '../context/SceneContext';
 import { useCanHoverTilt } from './MotionPrimitives';
 
@@ -27,9 +27,16 @@ export function MagneticButton({
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
   const rectRef = useRef<DOMRect | null>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
+  const rafRef = useRef<number>(0);
+  const offsetRef = useRef<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
   const canHoverTilt = useCanHoverTilt();
   const { setEnergyBoost } = useScene();
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const handleEnter = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled || e.pointerType === 'touch') return;
@@ -43,17 +50,31 @@ export function MagneticButton({
     if (!canHoverTilt || disabled || e.pointerType === 'touch' || !ref.current) return;
     const rect = rectRef.current ?? ref.current.getBoundingClientRect();
     rectRef.current = rect;
-    
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
-    
-    // Use native CSS transforms instead of Framer Motion springs
-    setStyle({ transform: `translate3d(${dx}px, ${dy}px, 0)`, transition: 'none' });
+
+    offsetRef.current.dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+    offsetRef.current.dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+
+    if (rafRef.current === 0) {
+      rafRef.current = requestAnimationFrame(() => {
+        rafRef.current = 0;
+        if (ref.current) {
+          ref.current.style.transition = 'none';
+          ref.current.style.transform = `translate3d(${offsetRef.current.dx}px, ${offsetRef.current.dy}px, 0)`;
+        }
+      });
+    }
   };
 
   const handleLeave = () => {
     rectRef.current = null;
-    setStyle({ transform: 'translate3d(0px, 0px, 0)', transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)' });
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = 0;
+    }
+    if (ref.current) {
+      ref.current.style.transition = 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)';
+      ref.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
     setEnergyBoost(0);
   };
 
@@ -76,7 +97,6 @@ export function MagneticButton({
       onPointerMove={handleMove}
       onPointerEnter={handleEnter}
       onPointerLeave={handleLeave}
-      style={style}
       className={wrapperWidthClass}
     >
       {href ? (

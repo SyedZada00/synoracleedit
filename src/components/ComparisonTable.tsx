@@ -49,7 +49,7 @@ export function ComparisonTable() {
   const visibleRows = selectedCategory === 'All' ? ALL_COMPARISON_ROWS : ALL_COMPARISON_ROWS.filter((row) => row.category === selectedCategory);
 
   return (
-    <section id="comparison" className="overflow-x-clip border-t border-[#DDD8F0] bg-gradient-to-b from-[#FAF9FE] via-[#F2EFFC] to-[#E8E8F0] py-16 text-[#120D2A] lg:py-24">
+    <section id="comparison" className="cv-auto overflow-x-clip border-t border-[#DDD8F0] bg-gradient-to-b from-[#FAF9FE] via-[#F2EFFC] to-[#E8E8F0] py-16 text-[#120D2A] lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">

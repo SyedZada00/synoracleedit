@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronDown, Search, ArrowRight } from 'lucide-react';
 import { CATEGORIZED_FAQS, CategorizedFaqItem } from '../data/pagesData';
 import { useGlobeViewportZone } from '../context/SceneContext';
@@ -35,8 +34,7 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
   const [category, setCategory] = useState<'All' | CategorizedFaqItem['category']>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [openId, setOpenId] = useState<string>(CATEGORIZED_FAQS[0].id);
-  const prefersReducedMotion = useReducedMotion();
-  const heroRef = useRef<HTMLDivElement | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
   useGlobeViewportZone('faq-hero', heroRef);
 
   const filtered = CATEGORIZED_FAQS.filter((item) => {
@@ -51,13 +49,13 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
 
   return (
     <div className="relative overflow-x-clip">
-      <section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <section ref={heroRef} className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 left-1/2 h-80 w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,82,236,0.18)_0%,rgba(79,70,229,0.14)_46%,rgba(245,158,11,0.06)_74%,transparent_90%)]"
         />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div ref={heroRef}>
+          <div>
             <RevealBlock className="text-center">
             <p className="text-sm font-medium text-[#c952ec]">Help &amp; Frequently Asked Questions</p>
             <h1 className="mt-3 font-display text-[clamp(1.85rem,5.2vw,3rem)] font-bold leading-[1.12] tracking-tight text-white syn-text-glow [text-wrap:balance]">
@@ -147,22 +145,13 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
                         />
                       </button>
 
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            key="answer"
-                            initial={prefersReducedMotion ? false : { opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={prefersReducedMotion ? undefined : { opacity: 0, height: 0 }}
-                            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <p className="mt-3 pr-2 text-sm leading-relaxed text-[#E8E8F0]/85 sm:pr-6">
-                              {item.answer}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      <div className={`accordion-content ${isOpen ? 'open' : ''}`}>
+                        <div className="accordion-inner">
+                          <p className="mt-3 pr-2 text-sm leading-relaxed text-[#E8E8F0]/85 sm:pr-6">
+                            {item.answer}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   );
                 })

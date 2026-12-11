@@ -164,7 +164,7 @@ export function SynoracleBrandLockup({
             return (
               <span
                 key={`${ch}-${idx}`}
-                className="animate-letter-drop inline-flex items-baseline will-change-transform"
+                className="animate-letter-drop inline-flex items-baseline"
                 style={{ animationDelay: `${0.08 + idx * 0.036}s` }}
               >
                 {inner}

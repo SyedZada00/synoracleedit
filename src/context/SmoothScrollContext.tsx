@@ -1,9 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextValue {
   scrollTo: (
@@ -21,7 +17,6 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    // 1. Initialize Lenis with YOUR desired settings
     const lenis = new Lenis({
       lerp: 0.075,
       smoothWheel: true,
@@ -29,25 +24,49 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       syncTouch: false,
       syncTouchLerp: 0.075,
       touchMultiplier: 1.2,
-      autoRaf: false, 
-      // 🚨 THE FIX: Force Lenis to stay smooth even if OS has Reduce Motion ON
-      respectReducedMotion: false, 
+      autoRaf: false,
+      respectReducedMotion: false,
     });
 
     lenisRef.current = lenis;
 
-    // 2. Keep ScrollTrigger perfectly synced with Lenis
-    lenis.on('scroll', ScrollTrigger.update);
-
-    // 3. Drive Lenis using GSAP's ticker (single RAF loop, buttery smooth)
-    const tickerCallback = (time: number) => {
-      lenis.raf(time * 1000);
+    let rafId = 0;
+    const raf = (time: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
     };
-    gsap.ticker.add(tickerCallback);
-    gsap.ticker.lagSmoothing(0);
+
+    const startRaf = () => {
+      if (rafId === 0 && !document.hidden) {
+        rafId = requestAnimationFrame(raf);
+      }
+    };
+
+    const stopRaf = () => {
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopRaf();
+      } else {
+        startRaf();
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    startRaf();
 
     return () => {
-      gsap.ticker.remove(tickerCallback);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      stopRaf();
       lenis.destroy();
       lenisRef.current = null;
     };

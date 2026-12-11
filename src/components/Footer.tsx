@@ -75,7 +75,7 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
   };
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-violet-500/15 bg-[#05040C]/98 pt-14 pb-8 sm:pt-16 sm:pb-10">
+    <footer className="cv-auto relative z-10 overflow-hidden border-t border-violet-500/15 bg-[#05040C]/98 pt-14 pb-8 sm:pt-16 sm:pb-10">
       {/* Subtle atmospheric indigo-emerald floor radiance (pure radial falloff, zero CSS blur) */}
       <div
         aria-hidden="true"

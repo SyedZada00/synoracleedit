@@ -42,8 +42,9 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
 
     let rafId = 0;
     let isVisible = false;
+    let cachedWindowHeight = window.innerHeight;
+    let lastProgress = -1;
 
-    // 1. Handle Active Chapter State
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -63,21 +64,20 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
       if (el) observer.observe(el);
     });
 
-    // 2. Handle Scroll-Driven Progress Bars & Rotations (Native rAF)
     const updateScroll = () => {
       rafId = 0;
       if (!container || !isVisible) return;
 
       const rect = container.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      
-      // Calculate progress: 0 when top of container hits bottom of screen, 1 when bottom hits top
-      const start = rect.top - windowHeight;
+      const start = rect.top - cachedWindowHeight;
       const end = rect.bottom;
       const total = end - start;
+      if (total <= 0) return;
       const progress = Math.max(0, Math.min(1, (0 - start) / total));
 
-      // Only update DOM directly (no React re-render)
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
+
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${Math.max(0.04, progress)})`;
       }
@@ -94,7 +94,6 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
         nodesRef.current.style.transform = `translateY(${(0.5 - progress) * 26}px)`;
       }
 
-      // Update 3D Scene energy
       const inRange = progress > 0.05 && progress < 0.95;
       setEnergyBoost(inRange ? 0.2 + activeIndexRef.current * 0.12 : 0);
       setStoryState(activeIndexRef.current, inRange ? progress : 0);
@@ -106,25 +105,33 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
       }
     };
 
-    // 3. Only run scroll math when section is in view
+    const onResize = () => {
+      cachedWindowHeight = window.innerHeight;
+      lastProgress = -1;
+      onScroll();
+    };
+
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible) updateScroll();
+        if (isVisible) {
+          lastProgress = -1;
+          updateScroll();
+        }
       },
       { rootMargin: '100px' }
     );
     visibilityObserver.observe(container);
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', onResize, { passive: true });
     updateScroll();
 
     return () => {
       observer.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', onResize);
       if (rafId) cancelAnimationFrame(rafId);
       setStoryState(0, 0);
       setEnergyBoost(0);

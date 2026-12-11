@@ -71,7 +71,11 @@ const FEATURE_CARD_STYLES: Record<
 export function FeaturesPage({ onNavigate }: FeaturesPageProps) {
   const [group, setGroup] = useState<'All' | FeatureDetail['group']>('All');
   const heroRef = useRef<HTMLElement | null>(null);
+  const featuresGridRef = useRef<HTMLElement | null>(null);
+  const benefitsRef = useRef<HTMLElement | null>(null);
   useGlobeViewportZone('features-hero', heroRef);
+  useGlobeViewportZone('features-grid', featuresGridRef);
+  useGlobeViewportZone('features-benefits', benefitsRef);
 
   const visibleFeatures = group === 'All' ? PLATFORM_FEATURES : PLATFORM_FEATURES.filter((f) => f.group === group);
 
@@ -105,7 +109,7 @@ export function FeaturesPage({ onNavigate }: FeaturesPageProps) {
         </div>
       </section>
 
-      <section className="border-b border-violet-500/15 py-16 lg:py-20">
+      <section ref={featuresGridRef} className="border-b border-violet-500/15 py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleFeatures.map((feat, idx) => {
@@ -164,7 +168,7 @@ export function FeaturesPage({ onNavigate }: FeaturesPageProps) {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20">
+      <section ref={benefitsRef} className="py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealBlock className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="min-w-0"><p className="text-sm font-medium text-[#c952ec]">Included Benefits</p><h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white">Built into every recurring plan</h2></div>
