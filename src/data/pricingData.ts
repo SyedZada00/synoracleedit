@@ -29,7 +29,7 @@ export const PLAN_TIERS: PricingPlan[] = [
     annualSavingsAmount: 3600,
 
     limits: {
-      users: '1 manager account',
+      users: 'Manager account and POS module',
       branches: 'Not specified',
       supportSla: 'Email and WhatsApp support',
     },
@@ -120,7 +120,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     category: 'Data Backup',
     metric: 'Automated backups',
     starter: 'Daily automated backups',
-    professional: 'Not specified',
+    professional: 'Daily automated backups',
     enterprise: '—',
   },
   {
@@ -128,7 +128,7 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
     category: 'Offline Operations',
     metric: 'POS offline availability',
     starter: 'Supported',
-    professional: 'Not specified',
+    professional: 'Supported',
     enterprise: '—',
   },
   {
