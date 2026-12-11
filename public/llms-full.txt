@@ -1,0 +1,83 @@
+# Synoracle Technologies — Complete Product & Pricing Reference
+
+> Official structured reference derived from verified site pages at https://synoracle.com.
+
+## Overview
+
+Synoracle Technologies engineers unified retail software and custom digital platforms:
+1. **Synoracle POS**: Flagship multi-terminal retail point-of-sale suite across Desktop POS, Inventory & Warehouse Sync, Manager Console, and Android Owner Companion.
+2. **Website Development**: Fast, responsive corporate websites, online stores, and web portals.
+3. **Custom Software**: Bespoke internal tools, workflow automation, API bridges, and operational dashboards.
+
+## Synoracle POS Packages & Pricing (PKR)
+
+All prices are listed in Pakistani Rupees (`PKR`, displayed as `Rs.`). Yearly billing applies a **10% discount** to the recurring subscription price; one-time installation charges remain unchanged across both billing options.
+
+### Silver Package (`starter`)
+- **Audience**: Small and single-location businesses
+- **Monthly Subscription**: Rs. 3,000 / month
+- **Yearly Subscription (10% off Rs. 36,000)**: Rs. 32,400 / year (Rs. 2,700 / mo equivalent · Save Rs. 3,600)
+- **One-Time Installation Charge**: Rs. 4,000
+- **Users & Access**: Manager account and POS module
+- **Support**: Email and WhatsApp support
+- **Included Features**:
+  - 2 POS terminals
+  - Manager account
+  - Email and WhatsApp support
+  - Daily automated backups
+  - Offline POS support
+  - Standard sales reports
+  - Advanced analytics dashboard
+
+### Gold Package (`professional`, Recommended)
+- **Audience**: Growing and multi-branch businesses
+- **Monthly Subscription**: Rs. 6,000 / month
+- **Yearly Subscription (10% off Rs. 72,000)**: Rs. 64,800 / year (Rs. 5,400 / mo equivalent · Save Rs. 7,200)
+- **One-Time Installation Charge**: Rs. 5,000
+- **Branches**: Up to 3 branches
+- **Users & Access**: Dedicated owner and manager accounts
+- **Support**: Priority support (4-hour response)
+- **Included Features**:
+  - Up to 3 branches
+  - Unlimited POS terminals
+  - Dedicated owner permissions and management app
+  - Dedicated manager account
+  - Priority support (4-hour response)
+  - Custom analytics dashboard
+  - WhatsApp marketing tool
+  - API integration
+
+## Solutions Catalog (`/solutions`)
+
+- **Retail & POS Core** (Recommended: Starter): Barcode billing, split tenders, offline-resilient counter billing, multi-warehouse stock transfers, and serial/batch/expiry tracking.
+- **Ledger & Tax Engine** (Recommended: Professional): Double-entry accounting, live consolidated P&L, recurring invoices, and digital receipt schemas.
+- **Workforce & Payroll** (Recommended: Professional): Branch attendance logs, shift rosters, commissions/tax rules, and downloadable digital payslips.
+- **Executive BI & Forecasting** (Recommended: Enterprise): Branch margin benchmarks, 90-day demand projections, REST API, and webhooks.
+
+## Platform Capabilities (`/features`)
+
+- **Real-Time Ledger Sync**: < 180ms regional sync latency across checkouts and stock transfers.
+- **Granular Role Policies**: Branch-scoped permissions for cashiers, warehouse leads, and auditors.
+- **REST API & Webhooks**: 99.98% API uptime with signed JSON webhooks.
+- **Enterprise ERP Bridges**: Connectors for SAP, NetSuite, SQL databases, and regional payment processors.
+- **Point-in-Time Backups**: Automated daily backups and encrypted snapshots (up to 365-day Enterprise retention).
+- **SAML 2.0 SSO & Audit Trails**: TLS 1.3 and AES-256 encryption with centralized identity integration.
+
+## Frequently Asked Questions (`/faq`)
+
+- **How much do the Synoracle POS subscription packages cost?**
+  Silver costs Rs. 3,000/month or Rs. 32,400/year (10% off Rs. 36,000) plus a Rs. 4,000 one-time installation charge. Gold costs Rs. 6,000/month or Rs. 64,800/year (10% off Rs. 72,000) plus a Rs. 5,000 one-time installation charge. Installation charges are the same for both billing options.
+- **Are installation charges recurring?**
+  No. Installation charges are one-time charges, separate from the subscription.
+- **Does Synoracle offer one-time purchases or lifetime licenses?**
+  No. Synoracle uses a recurring cloud subscription model for continuous updates, security patches, and support.
+- **Can we upgrade or downgrade our plan later?**
+  Yes. Contact the Synoracle billing team to upgrade with prorated adjustments or schedule a tier change for the next renewal cycle.
+- **What happens if we cancel our subscription?**
+  You may cancel through the billing desk with no exit fees; access continues through your paid cycle with full ledger and invoice exports.
+
+## Routes & Contact (`/contact`)
+
+- Public pages: `/`, `/about`, `/solutions`, `/features`, `/pricing`, `/download`, `/faq`, `/contact`
+- Sales & Project Desk: `enterprise@synoracle.example`
+- Direct Engineering Contact: `+1 (800) 555-0194` (Mon–Sat, 09:00–20:00 UTC)

@@ -43,7 +43,16 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
     let rafId = 0;
     let isVisible = false;
     let cachedWindowHeight = window.innerHeight;
+    let cachedTop = 0;
+    let cachedHeight = 0;
     let lastProgress = -1;
+
+    const measureContainer = () => {
+      const rect = container.getBoundingClientRect();
+      cachedWindowHeight = window.innerHeight;
+      cachedHeight = rect.height;
+      cachedTop = rect.top + window.scrollY;
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -66,11 +75,12 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
 
     const updateScroll = () => {
       rafId = 0;
-      if (!container || !isVisible) return;
+      if (!container || !isVisible || cachedHeight <= 0) return;
 
-      const rect = container.getBoundingClientRect();
-      const start = rect.top - cachedWindowHeight;
-      const end = rect.bottom;
+      const rectTop = cachedTop - window.scrollY;
+      const rectBottom = rectTop + cachedHeight;
+      const start = rectTop - cachedWindowHeight;
+      const end = rectBottom;
       const total = end - start;
       if (total <= 0) return;
       const progress = Math.max(0, Math.min(1, (0 - start) / total));
@@ -106,15 +116,26 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
     };
 
     const onResize = () => {
-      cachedWindowHeight = window.innerHeight;
+      measureContainer();
       lastProgress = -1;
       onScroll();
     };
+
+    const layoutObserver = new ResizeObserver(() => {
+      measureContainer();
+      lastProgress = -1;
+      if (isVisible && !rafId) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    });
+    layoutObserver.observe(container);
+    layoutObserver.observe(document.body);
 
     const visibilityObserver = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
         if (isVisible) {
+          measureContainer();
           lastProgress = -1;
           updateScroll();
         }
@@ -125,10 +146,12 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
 
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
+    measureContainer();
     updateScroll();
 
     return () => {
       observer.disconnect();
+      layoutObserver.disconnect();
       visibilityObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
@@ -190,7 +213,7 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
               const isCurrent = idx === activeIndex;
               return (
                 <div key={stage.id} data-index={idx} ref={(el) => { chapterRefs.current[idx] = el; }}>
-                  <article onClick={() => handleJumpToStage(idx)} className={`group relative rounded-3xl border p-5 transition-all duration-300 cursor-pointer sm:p-7 lg:p-8 ${isCurrent ? 'syn-glass-featured border-violet-400/60' : 'syn-glass border-violet-500/15 opacity-85 hover:opacity-100 hover:border-violet-400/35'}`}>
+                  <article className={`group relative rounded-3xl border p-5 transition-all duration-300 sm:p-7 lg:p-8 ${isCurrent ? 'syn-glass-featured border-violet-400/60' : 'syn-glass border-violet-500/15 opacity-85 hover:opacity-100 hover:border-violet-400/35'}`}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
                         <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-colors ${isCurrent ? 'border-[#00C896]/50 bg-[#00C896]/15 text-[#00C896]' : 'border-violet-500/20 bg-[#120D28] text-violet-300'}`}>
@@ -206,10 +229,19 @@ export function ScrollStorytellingSection({ onNavigate }: ScrollStorytellingSect
                         <div className="font-mono-tabular text-xs font-semibold text-[#00C896]">{stage.metricValue}</div>
                       </div>
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-bold leading-snug text-white sm:text-2xl [text-wrap:balance]">{stage.headline}</h3>
+                    <h3 className="mt-5 font-display text-xl font-bold leading-snug text-white sm:text-2xl [text-wrap:balance]">
+                      <button
+                        type="button"
+                        onClick={() => handleJumpToStage(idx)}
+                        aria-current={isCurrent ? 'step' : undefined}
+                        className="w-full text-left cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                      >
+                        {stage.headline}
+                      </button>
+                    </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#E8E8F0]/80 sm:text-base">{stage.summary}</p>
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-violet-500/15 pt-4">
-                      <a href={stage.targetRoute} onClick={(e) => { e.stopPropagation(); e.preventDefault(); onNavigate(stage.targetRoute); }} className="inline-flex items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white sm:text-sm">
+                      <a href={stage.targetRoute} onClick={(e) => { e.preventDefault(); onNavigate(stage.targetRoute); }} className="inline-flex items-center gap-2 text-xs font-semibold text-violet-300 transition-colors hover:text-white sm:text-sm">
                         <span>{stage.ctaLabel}</span>
                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </a>

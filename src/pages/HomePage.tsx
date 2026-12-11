@@ -1,11 +1,13 @@
 import { lazy, Suspense, useCallback, useState } from 'react';
 import { HeroSection } from '../components/HeroSection';
-import { PosShowcaseSection } from '../components/PosShowcaseSection';
 import type { InquiryTopic } from '../components/ContactSalesSection';
 import { SynoracleLogoLoader } from '../components/SynoracleLogoLoader';
 import { useSmoothScroll } from '../context/SmoothScrollContext';
 import { AppRoute } from '../hooks/useRouter';
 
+const PosShowcaseSection = lazy(() =>
+  import('../components/PosShowcaseSection').then((m) => ({ default: m.PosShowcaseSection }))
+);
 const WebDevSection = lazy(() =>
   import('../components/WebDevSection').then((m) => ({ default: m.WebDevSection }))
 );
@@ -60,23 +62,33 @@ export function HomePage({ onNavigate }: HomePageProps) {
       />
 
       {/* SECTION 2 — FLAGSHIP PRODUCT: SYNORACLE POS (Lavender / Refined Violet / Platinum Identity) */}
-      <PosShowcaseSection
-        onNavigate={onNavigate}
-        onInquirePos={() => jumpToInquiry('pos')}
-      />
+      <Suspense
+        fallback={
+          <section
+            id="synoracle-pos"
+            className="min-h-[1060px] border-b border-[#DDD8F0] bg-[#160543]"
+            aria-hidden="true"
+          />
+        }
+      >
+        <PosShowcaseSection
+          onNavigate={onNavigate}
+          onInquirePos={() => jumpToInquiry('pos')}
+        />
+      </Suspense>
 
       {/* SECTION 3 — WEBSITE DEVELOPMENT (Periwinkle / Indigo / Platinum Identity) */}
-      <Suspense fallback={<div id="website-development" className="min-h-[540px] bg-[#ECEEFC]" aria-hidden="true" />}>
+      <Suspense fallback={<div id="website-development" className="min-h-[760px] bg-[#ECEEFC]" aria-hidden="true" />}>
         <WebDevSection onInquireWeb={() => jumpToInquiry('web')} />
       </Suspense>
 
       {/* SECTION 4 — CUSTOM SOFTWARE & DIGITAL SOLUTIONS (Dark Midnight + Warm Amber) */}
-      <Suspense fallback={<div id="custom-software" className="min-h-[460px] bg-[#080711]/86" aria-hidden="true" />}>
+      <Suspense fallback={<div id="custom-software" className="min-h-[560px] bg-[#080711]/86" aria-hidden="true" />}>
         <CustomSoftwareSection onInquireCustom={() => jumpToInquiry('custom')} />
       </Suspense>
 
       {/* SECTION 5 — INDUSTRIES & BUSINESS SOLUTIONS (Light Platinum) + SECTION 6 — WHY SYNORACLE (Dark Violet/Indigo/Platinum) */}
-      <Suspense fallback={<div id="industries" className="min-h-[680px] bg-[#F6F6FB]" aria-hidden="true" />}>
+      <Suspense fallback={<div id="industries" className="min-h-[1240px] bg-[#F6F6FB]" aria-hidden="true" />}>
         <IndustriesWhySection
           onNavigate={onNavigate}
           onInquireProject={() => jumpToInquiry('custom')}
@@ -84,12 +96,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </Suspense>
 
       {/* PRESERVED INTERACTIVE 3D SCROLL STORYTELLING STAGE */}
-      <Suspense fallback={<SynoracleLogoLoader variant="section" label="Loading narrative stage" />}>
+      <Suspense fallback={<div className="min-h-[1680px]"><SynoracleLogoLoader variant="section" label="Loading narrative stage" /></div>}>
         <ScrollStorytellingSection onNavigate={onNavigate} />
       </Suspense>
 
       {/* SECTION 7 — CONTACT / PROJECT INQUIRY */}
-      <Suspense fallback={<div id="contact-inquiry" className="min-h-[540px] bg-[#080711]/90" aria-hidden="true" />}>
+      <Suspense fallback={<div id="contact-inquiry" className="min-h-[680px] bg-[#080711]/90" aria-hidden="true" />}>
         <ContactSalesSection
           defaultBillingCycle="monthly"
           selectedTopic={inquiryTopic}

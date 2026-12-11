@@ -3,33 +3,8 @@
   "host": {
     "displayName": "Synoracle",
     "identifier": "did:web:synoracle.com",
-    "documentationUrl": "https://synoracle.com/docs",
+    "documentationUrl": "https://synoracle.com/llms.txt",
     "logoUrl": "https://synoracle.com/assets/synoracle-logo.webp"
   },
-  "entries": [
-    {
-      "identifier": "urn:air:synoracle.com:server:pos-api",
-      "displayName": "Synoracle POS API",
-      "type": "application/mcp-server-card+json",
-      "url": "https://synoracle.com/.well-known/mcp-server-card.json",
-      "description": "API for managing point-of-sale transactions, inventory sync, and branch operations.",
-      "representativeQueries": [
-        "Sync inventory across multiple retail branches",
-        "Process a point-of-sale checkout transaction",
-        "Query real-time stock levels for a product"
-      ]
-    },
-    {
-      "identifier": "urn:air:synoracle.com:agent:billing",
-      "displayName": "Synoracle Billing Agent",
-      "type": "application/a2a-agent-card+json",
-      "url": "https://synoracle.com/.well-known/agent-card.json",
-      "description": "Agent for querying subscription plans, billing cycles, and upgrade options.",
-      "representativeQueries": [
-        "What are the available subscription plans for retail POS?",
-        "How much does the Professional tier cost with yearly billing?",
-        "Can I upgrade my plan mid-cycle?"
-      ]
-    }
-  ]
+  "entries": []
 }

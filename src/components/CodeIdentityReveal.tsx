@@ -38,9 +38,12 @@ export function FallingCodeBackdrop({
   resetKey = 0,
   className = 'pointer-events-none absolute inset-0 h-full w-full',
 }: FallingCodeBackdropProps) {
-  const prefersReducedMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -184,9 +187,12 @@ export function FallingCodeBackdrop({
 }
 
 export function CodeIdentityReveal() {
-  const prefersReducedMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [sequenceKey, setSequenceKey] = useState(0);
+
+  useEffect(() => {
+    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-[#a72ef0]/40 bg-gradient-to-br from-[#160543]/95 via-[#17093B]/96 to-[#0B0819]/98 p-5 shadow-[0_24px_60px_-18px_rgba(167,46,240,0.34),inset_0_1px_0_0_rgba(232,232,240,0.2)] sm:p-7">

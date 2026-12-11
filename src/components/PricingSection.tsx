@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, ArrowRight, Sparkles, Layers, ShieldCheck } from 'lucide-react';
 import { PLAN_TIERS, YEARLY_DISCOUNT_PERCENT } from '../data/pricingData';
 import { useGlobeViewportZone } from '../context/SceneContext';
@@ -48,7 +48,10 @@ function resetCardEmber(p: CardEmber, width: number, height: number, initial = f
 }
 
 export function PricingSection({ billingCycle, onChangeBillingCycle, onSelectPlan, onContactSales }: PricingSectionProps) {
-  const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  useEffect(() => {
+    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
   const isMobile = useIsMobileViewport();
   const sectionRef = useRef<HTMLElement | null>(null);
   const gridWrapperRef = useRef<HTMLDivElement | null>(null);

@@ -24,6 +24,7 @@ export function SceneCanvas() {
     let handle: NeuralSceneHandle | null = null;
     let rafId = 0;
     let idleId = 0;
+    let fallbackTimerId = 0;
 
     const mountScene = () => {
       if (cancelled || !mountRef.current) return;
@@ -37,7 +38,7 @@ export function SceneCanvas() {
       handleRef.current = handle;
     };
 
-    // Yield one animation frame so initial HTML/LCP text paints immediately, then mount 3D WebGL
+    // Yield one animation frame so initial HTML/LCP text paints immediately, then schedule 3D WebGL on both desktop & mobile
     rafId = window.requestAnimationFrame(() => {
       if (cancelled) return;
       const isCompact = window.innerWidth < 1024;
@@ -45,10 +46,10 @@ export function SceneCanvas() {
         requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
         cancelIdleCallback?: (id: number) => void;
       };
-      if (isCompact && typeof win.requestIdleCallback === 'function') {
-        idleId = win.requestIdleCallback(mountScene, { timeout: 140 });
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(mountScene, { timeout: isCompact ? 140 : 120 });
       } else {
-        mountScene();
+        fallbackTimerId = window.setTimeout(mountScene, 16);
       }
     });
 
@@ -71,6 +72,9 @@ export function SceneCanvas() {
       const win = window as Window & { cancelIdleCallback?: (id: number) => void };
       if (idleId && typeof win.cancelIdleCallback === 'function') {
         win.cancelIdleCallback(idleId);
+      }
+      if (fallbackTimerId) {
+        window.clearTimeout(fallbackTimerId);
       }
       unsubscribeEnergy();
       unsubscribeStory();
@@ -129,6 +133,8 @@ export function SceneCanvas() {
           <img
             src="/assets/synoracle-banner.webp"
             alt="Synoracle Technologies brand visual"
+            width={1279}
+            height={720}
             referrerPolicy="no-referrer"
             className="max-h-96 w-auto rounded-2xl object-contain opacity-75"
           />

@@ -1,10 +1,15 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { useGlobeViewportZone } from '../context/SceneContext';
 import { PricingSection } from '../components/PricingSection';
-import { ComparisonTable } from '../components/ComparisonTable';
-import { FaqSection } from '../components/FaqSection';
 import { RevealBlock } from '../components/MotionPrimitives';
 import { BillingCycle, PlanTier } from '../types/subscription';
+
+const ComparisonTable = lazy(() =>
+  import('../components/ComparisonTable').then((m) => ({ default: m.ComparisonTable }))
+);
+const FaqSection = lazy(() =>
+  import('../components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
 
 interface PricingPageProps {
   billingCycle: BillingCycle;
@@ -58,9 +63,29 @@ export function PricingPage({
         onContactSales={onContactSales}
       />
 
-      <ComparisonTable />
+      <Suspense
+        fallback={
+          <section
+            id="comparison"
+            className="min-h-[760px] border-t border-[#DDD8F0] bg-[#FAF9FE]"
+            aria-hidden="true"
+          />
+        }
+      >
+        <ComparisonTable />
+      </Suspense>
 
-      <FaqSection />
+      <Suspense
+        fallback={
+          <section
+            id="faq"
+            className="min-h-[620px] border-t border-violet-500/15 bg-[#080711]/92"
+            aria-hidden="true"
+          />
+        }
+      >
+        <FaqSection />
+      </Suspense>
     </div>
   );
 }

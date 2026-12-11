@@ -27,14 +27,25 @@ function normalizePath(rawPath: string): AppRoute {
   return (VALID_ROUTES.includes(cleaned as AppRoute) ? cleaned : '/') as AppRoute;
 }
 
+function getInitialPath(): AppRoute {
+  if (typeof window !== 'undefined') {
+    return normalizePath(window.location.pathname);
+  }
+  const ssrPath = (globalThis as { __SYN_SSR_PATH__?: string }).__SYN_SSR_PATH__;
+  return normalizePath(ssrPath ?? '/');
+}
+
+function getInitialSearchParams(): URLSearchParams {
+  if (typeof window !== 'undefined') {
+    return new URLSearchParams(window.location.search);
+  }
+  return new URLSearchParams();
+}
+
 export function useRouter() {
   const { scrollToTop } = useSmoothScroll();
-  const [currentPath, setCurrentPath] = useState<AppRoute>(() =>
-    normalizePath(window.location.pathname)
-  );
-  const [searchParams, setSearchParams] = useState<URLSearchParams>(
-    () => new URLSearchParams(window.location.search)
-  );
+  const [currentPath, setCurrentPath] = useState<AppRoute>(getInitialPath);
+  const [searchParams, setSearchParams] = useState<URLSearchParams>(getInitialSearchParams);
 
   useEffect(() => {
     const handlePopState = () => {

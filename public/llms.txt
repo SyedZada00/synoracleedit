@@ -1,16 +1,18 @@
 # Synoracle
 
-> Synoracle is a unified cloud software platform for retail POS, inventory, branch operations, and subscription management.
+> Synoracle Technologies builds unified software for retail point of sale (Synoracle POS), website and e-commerce engineering, and custom multi-branch business systems.
+
+## Full Context
+
+- [Synoracle Full Reference](https://synoracle.com/llms-full.txt): Complete pricing in PKR (Rs.), installation charges, feature comparisons, product modules, and FAQs.
 
 ## Core Pages
 
-- [Home](https://synoracle.com/): Overview of Synoracle retail software.
-- [Features](https://synoracle.com/features): Platform capabilities, APIs, and automated continuity.
-- [Pricing](https://synoracle.com/pricing): Subscription plans and billing details.
-- [Solutions](https://synoracle.com/solutions): Modular cloud software for POS, finance, and workforce.
-- [FAQ](https://synoracle.com/faq): Billing, scaling, and support clarity.
-
-## Documentation
-
-- [About](https://synoracle.com/about): Engineering unified cloud software for modern multi-branch businesses.
-- [Download](https://synoracle.com/download): POS software installers for supported devices.
+- [Home](https://synoracle.com/): Overview of Synoracle POS, website development, custom software, and industry workflows.
+- [About](https://synoracle.com/about): Company mission, engineering principles, and milestones since 2021.
+- [Solutions](https://synoracle.com/solutions): Product modules covering Retail & POS Core, Ledger & Tax Engine, Workforce & Payroll, and Executive BI.
+- [Features](https://synoracle.com/features): Core platform architecture, API integrations, and security & continuity controls.
+- [Pricing](https://synoracle.com/pricing): Silver and Gold POS packages in PKR (Rs.) with Monthly and 10%-discounted Yearly billing plus one-time installation charges.
+- [Download](https://synoracle.com/download): Synoracle POS desktop and mobile installers across Windows and Android.
+- [FAQ](https://synoracle.com/faq): Answers on billing cycles, Silver/Gold packages, scaling, migration, and security.
+- [Contact](https://synoracle.com/contact): Sales, POS onboarding, website proposals, and custom software scoping.

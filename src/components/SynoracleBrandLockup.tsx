@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { SynoracleSymbolSvg } from './SynoracleSymbolSvg';
 
 interface SynoracleBrandLockupProps {
@@ -19,8 +19,12 @@ export function SynoracleBrandLockup({
   className = '',
 }: SynoracleBrandLockupProps) {
   const uid = useId().replace(/:/g, '');
-  const prefersReducedMotion =
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setPrefersReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
+
   const shouldAnimate = animateLetters && !prefersReducedMotion;
 
   const dimensions =

@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Mail, PhoneCall } from 'lucide-react';
 import { AppRoute } from '../hooks/useRouter';
 
@@ -44,13 +44,16 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
   const [imgError, setImgError] = useState(false);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | null>(null);
-  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(() => {
+  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
+
+  useEffect(() => {
     try {
-      return localStorage.getItem(UPDATES_STORAGE_KEY);
+      const saved = localStorage.getItem(UPDATES_STORAGE_KEY);
+      if (saved) setSubscribedEmail(saved);
     } catch {
-      return null;
+      // Ignore storage access errors
     }
-  });
+  }, []);
 
   const handleNav = (e: React.MouseEvent, path: AppRoute) => {
     e.preventDefault();
@@ -157,6 +160,7 @@ export function Footer({ currentPath, onNavigate }: FooterProps) {
                   <input
                     id="footer-updates-email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your work email"

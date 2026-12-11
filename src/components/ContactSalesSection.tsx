@@ -388,6 +388,7 @@ export function ContactSalesSection({
                       <input
                         id="sales-name"
                         type="text"
+                        autoComplete="name"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
@@ -401,6 +402,7 @@ export function ContactSalesSection({
                       <input
                         id="sales-email"
                         type="email"
+                        autoComplete="email"
                         required
                         value={workEmail}
                         onChange={(e) => setWorkEmail(e.target.value)}
@@ -417,6 +419,7 @@ export function ContactSalesSection({
                       <input
                         id="sales-company"
                         type="text"
+                        autoComplete="organization"
                         required
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
@@ -430,6 +433,7 @@ export function ContactSalesSection({
                       <input
                         id="sales-phone"
                         type="tel"
+                        autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="mt-1.5 w-full rounded-lg border border-violet-500/25 bg-[#0D0920]/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-violet-400 focus:outline-none"
