@@ -9,6 +9,8 @@ interface SmoothScrollContextValue {
   scrollToTop: (immediate?: boolean) => void;
   resize: () => void;
   getScrollY: () => number;
+  stop: () => void;
+  start: () => void;
 }
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null);
@@ -118,8 +120,16 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     return lenisRef.current?.scroll ?? window.scrollY;
   }, []);
 
+  const stop = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+
+  const start = useCallback(() => {
+    lenisRef.current?.start();
+  }, []);
+
   return (
-    <SmoothScrollContext.Provider value={{ scrollTo, scrollToTop, resize, getScrollY }}>
+    <SmoothScrollContext.Provider value={{ scrollTo, scrollToTop, resize, getScrollY, stop, start }}>
       {children}
     </SmoothScrollContext.Provider>
   );
@@ -139,6 +149,8 @@ export function useSmoothScroll(): SmoothScrollContextValue {
       },
       resize: () => {},
       getScrollY: () => window.scrollY,
+      stop: () => {},
+      start: () => {},
     };
   }
   return ctx;

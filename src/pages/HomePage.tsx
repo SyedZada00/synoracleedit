@@ -66,7 +66,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         fallback={
           <section
             id="synoracle-pos"
-            className="min-h-[1060px] border-b border-[#DDD8F0] bg-[#160543]"
+            className="min-h-[1520px] border-b border-[#DDD8F0] bg-[#160543]"
             aria-hidden="true"
           />
         }

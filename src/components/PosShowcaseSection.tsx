@@ -15,6 +15,7 @@ import { AppRoute } from '../hooks/useRouter';
 import { fetchPosReleases, type PosRelease } from '../services/posReleasesService';
 import { FallingCodeBackdrop } from './CodeIdentityReveal';
 import { RevealBlock, ScrollStaggerGroup, ScrollStaggerItem } from './MotionPrimitives';
+import { LivePosShowcase } from './showcase/LivePosShowcase';
 import { SynoracleBrandLockup } from './SynoracleBrandLockup';
 
 interface PosShowcaseSectionProps {
@@ -225,7 +226,7 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
       ref={sectionRef}
       id="synoracle-pos"
       aria-label="Synoracle POS Flagship Product"
-      className="relative overflow-x-clip border-b border-[#DDD8F0] bg-[#160543] bg-[linear-gradient(180deg,#090616_0px,#160543_150px,#240E5C_310px,#5E45A8_470px,#EAE5FA_640px,#F5F3FC_800px,#E8E8F0_100%)] py-16 text-[#0D0821] lg:py-24"
+      className="relative overflow-x-clip border-b border-[#DDD8F0] bg-[#160543] bg-[linear-gradient(180deg,#090616_0px,#160543_230px,#240E5C_520px,#5E45A8_740px,#EAE5FA_960px,#F5F3FC_1120px,#E8E8F0_100%)] py-16 text-[#0D0821] lg:py-24"
     >
       {/* Subtle luminous orchid-violet canopy glow */}
       <div
@@ -279,6 +280,11 @@ export function PosShowcaseSection({ onNavigate, onInquirePos }: PosShowcaseSect
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
+        </RevealBlock>
+
+        {/* Live Interactive Animated Product Launch Showcase */}
+        <RevealBlock delay={0.04}>
+          <LivePosShowcase />
         </RevealBlock>
 
         {/* Top Asymmetric Product Spotlight */}
